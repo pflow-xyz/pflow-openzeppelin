@@ -34,9 +34,12 @@ Adapter JSON (adapters/<N>.json):
   divergences   ruled differences (see below)
 Divergence: {id, when:{transition?, violation?, no_error?}, what, and one of
   oz:"success", state:"unchanged"|"changed", truncate?   OZ succeeds
+  when.valid: true   the rule is about a step the net accepts (default: refusals)
+  when.eq: [[expr, expr]]  both sides equal (e.g. ["shareOwner", "address(0)"])
   when.holds / when.not_holds: expressions (place[binding]..) that must be truthy / falsy
   oz:"skip"                                              net refusal has no OZ call
   oz:{"revert":"ErrName"}                                OZ reverts with another error
+  oz:{"revert_any":["A","B"]}                            OZ reverts with one of these (an order-of-checks difference)
 }
 """
 import json, re, sys, pathlib, collections, itertools
@@ -154,10 +157,12 @@ def main(name):
         e = step["expect"]
         for r in rules:
             w = r["when"]
+            if e["valid"] != bool(w.get("valid", False)): continue
             if "transition" in w and w["transition"] != step["transition"]: continue
             if "violation" in w and w["violation"] != e.get("violation"): continue
             if w.get("no_error") and e.get("error"): continue
             if "error" in w and w["error"] != e.get("error"): continue
+            if any(str(ev(x, mk, step["bindings"], P)).lower() != str(ev(y, mk, step["bindings"], P)).lower() for x, y in w.get("eq", [])): continue
             if any(not ev(x, mk, step["bindings"], P) for x in w.get("holds", [])): continue
             if any(ev(x, mk, step["bindings"], P) for x in w.get("not_holds", [])): continue
             return r
@@ -313,8 +318,8 @@ def main(name):
             if not e["valid"] and not e.get("error"):
                 dv = match_div(s, mk)
                 if not dv: die(f"{tag}: refusal ({e.get('violation')}) has no OZ error and no ruled divergence")
-            elif not e["valid"]:
-                dv = match_div(s, mk)   # a rule may also claim a step that has a net error
+            else:
+                dv = match_div(s, mk)   # a rule may also claim a step the net answers
             if dv and dv["oz"] == "skip":
                 tally.setdefault(dv["id"], []).append(tag)
                 body.append(f"        // step {si} {tr}: RULED DIVERGENCE {dv['id']}, not replayed (no OZ call expresses it)")
@@ -338,13 +343,29 @@ def main(name):
                     body.append(f"          _etchReceiver({sol_lit(recv,'address')}, {'true' if b[bname] else 'false'});")
             data = f'abi.encodeWithSignature("{call["sig"]}"' + "".join(", " + a for a in args) + ")"
             body.append(f"          (bool ok, bytes memory ret) = _send({sol_lit(b['caller'],'address')}, {data});")
-            if e["valid"]:
+            if e["valid"] and dv and isinstance(dv["oz"], dict):
+                tally.setdefault(dv["id"], []).append(tag)
+                if s["marking"] != mk and not dv.get("truncate"): die(f"{tag}: net changes state but OZ reverts; the rule needs truncate")
+                body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
+                body.append(f'          assertFalse(ok, "{tag}: ruled divergence {dv["id"]} expects an OZ revert");')
+                if "revert" in dv["oz"]:
+                    ifc = ad["errors"][dv["oz"]["revert"]]
+                    body.append(f'          assertEq(bytes4(ret), {ifc}.{dv["oz"]["revert"]}.selector, "{tag}: OZ error");')
+                exercised["divergence:" + dv["id"]] += 1
+            elif e["valid"]:
                 body.append(f'          assertTrue(ok, "{tag}: net says valid, OZ reverted"); ret;')
                 mk = s["marking"]; exercised["valid"] += 1
             elif dv and dv["oz"] == "success":
                 tally.setdefault(dv["id"], []).append(tag)
                 body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
                 body.append(f'          assertTrue(ok, "{tag}: ruled divergence {dv["id"]} expects OZ success"); ret;')
+                exercised["divergence:" + dv["id"]] += 1
+            elif dv and isinstance(dv["oz"], dict) and "revert_any" in dv["oz"]:
+                tally.setdefault(dv["id"], []).append(tag)
+                body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
+                body.append(f'          assertFalse(ok, "{tag}: ruled divergence {dv["id"]} expects an OZ revert");')
+                conds = " || ".join(f'bytes4(ret) == {ad["errors"][n]}.{n}.selector' for n in dv["oz"]["revert_any"])
+                body.append(f'          assertTrue({conds}, "{tag}: OZ error not in the ruled set");')
                 exercised["divergence:" + dv["id"]] += 1
             elif dv and isinstance(dv["oz"], dict):
                 tally.setdefault(dv["id"], []).append(tag)
