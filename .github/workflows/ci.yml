@@ -30,4 +30,6 @@ jobs:
       - uses: leanprover/lean-action@v1
         with: { lake-package-directory: lean, build-args: "", use-github-cache: false }
       - name: the Lean model is the net's arcs, and no proof uses sorry
-        run: python3 tools/check_lean_model.py && grep -rn sorry lean/PflowOz && exit 1 || true
+        run: |
+          python3 tools/check_lean_model.py
+          if grep -rnw sorry lean/PflowOz; then echo "sorry found"; exit 1; fi
