@@ -1,0 +1,223 @@
+{
+  "id": "pflow/PaymentSplitter",
+  "includes": [],
+  "provenance": [
+    "OpenZeppelin Contracts v4.9.6 (MIT), commit dc44c9f1a4c3b10af99492eed84f83ed244203f6, finance/PaymentSplitter.sol: release, shares, errors. Removed upstream in v5.0."
+  ],
+  "refs": [
+    "https://docs.openzeppelin.com/contracts/4.x/api/finance#PaymentSplitter"
+  ],
+  "schema": {
+    "actions": [
+      {
+        "event_bindings": {
+          "amount": "amount"
+        },
+        "event_id": "PaymentReceived",
+        "guard": "amount >= 0",
+        "id": "fund"
+      },
+      {
+        "errors": [
+          {
+            "args": [
+              "\"PaymentSplitter: account has no shares\""
+            ],
+            "clause": 2,
+            "error": "RequireNoShares"
+          },
+          {
+            "args": [
+              "\"PaymentSplitter: account is not due payment\""
+            ],
+            "clause": 3,
+            "error": "RequireNotDue"
+          }
+        ],
+        "event_bindings": {
+          "amount": "payment",
+          "to": "account"
+        },
+        "event_id": "ERC20PaymentReleased",
+        "guard": "payment == (walletBalance + totalReleased) * shares[account] / totalShares - released[account] && shares[account] > 0 && payment != 0",
+        "id": "release"
+      }
+    ],
+    "arcs": [
+      {
+        "source": "fund",
+        "target": "walletBalance",
+        "value": "amount"
+      },
+      {
+        "source": "fund",
+        "target": "totalFunded",
+        "value": "amount"
+      },
+      {
+        "source": "walletBalance",
+        "target": "release",
+        "value": "payment"
+      },
+      {
+        "source": "release",
+        "target": "totalReleased",
+        "value": "payment"
+      },
+      {
+        "keys": [
+          "account"
+        ],
+        "source": "release",
+        "target": "released",
+        "value": "payment"
+      },
+      {
+        "keys": [
+          "account"
+        ],
+        "source": "release",
+        "target": "balances",
+        "value": "payment"
+      },
+      {
+        "keys": [
+          "account"
+        ],
+        "source": "shares",
+        "target": "release",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "id": "RequireNoShares",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "signature": "Error(string)"
+      },
+      {
+        "id": "RequireNotDue",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "signature": "Error(string)"
+      }
+    ],
+    "events": [
+      {
+        "id": "PaymentReceived",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "signature": "PaymentReceived(uint256)"
+      },
+      {
+        "id": "ERC20PaymentReleased",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "signature": "ERC20PaymentReleased(address,uint256)"
+      }
+    ],
+    "genesis": [
+      {
+        "name": "payee1",
+        "type": "address"
+      },
+      {
+        "name": "payee2",
+        "type": "address"
+      },
+      {
+        "name": "shares1",
+        "type": "uint256"
+      },
+      {
+        "name": "shares2",
+        "type": "uint256"
+      },
+      {
+        "name": "totalShares",
+        "type": "uint256"
+      }
+    ],
+    "name": "PaymentSplitter",
+    "states": [
+      {
+        "exported": true,
+        "id": "payee1",
+        "initial": "$payee1",
+        "type": "address"
+      },
+      {
+        "exported": true,
+        "id": "payee2",
+        "initial": "$payee2",
+        "type": "address"
+      },
+      {
+        "exported": true,
+        "id": "shares",
+        "initial": {
+          "$payee1": "$shares1",
+          "$payee2": "$shares2"
+        },
+        "type": "map[address]uint256"
+      },
+      {
+        "exported": true,
+        "id": "totalShares",
+        "initial": "$totalShares",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "walletBalance",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "totalFunded",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "totalReleased",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "released",
+        "type": "map[address]uint256"
+      },
+      {
+        "exported": true,
+        "id": "balances",
+        "type": "map[address]uint256"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "title": "PaymentSplitter (OpenZeppelin v4.9.6): pull payments in fixed shares"
+}

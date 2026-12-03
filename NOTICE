@@ -5,6 +5,13 @@ https://github.com/OpenZeppelin/openzeppelin-contracts, MIT) is pulled in as the
 git submodule lib/openzeppelin-contracts, unmodified. The adapter contracts in
 src/ import it; the generated tests run against it.
 
+PaymentSplitter was removed from OpenZeppelin Contracts in v5.0, so it is modelled from the last release that
+has it: v4.9.6 (commit dc44c9f1a4c3b10af99492eed84f83ed244203f6), the second submodule
+lib/openzeppelin-contracts-4.9, unmodified, remapped as oz49/ and used only by src/PflowPaymentSplitter.sol.
+
+mutants/support/ holds generated copies of OpenZeppelin files (v5.1.0, and v4.9.6 for PaymentSplitter) with seeded bugs,
+for mutation testing only (MIT, headers kept). They are never deployed and nothing in src/ imports them.
+
 forge-std (MIT/Apache-2.0) is the submodule lib/forge-std.
 
 The nets and conformance traces under nets/ and conformance/ are sliced from

@@ -1,0 +1,198 @@
+{
+  "net": "pflow/Governor",
+  "contract": "PflowGovernor",
+  "py": "def gstate(m, i, now):\n    g = lambda p: (m.get(p) or {}).get(str(i), 0)\n    if g('executed'): return 7\n    if g('canceled'): return 2\n    if g('snapshot') >= now: return 0\n    if g('deadline') >= now: return 1\n    ok = m['quorumVotes'] <= g('forVotes') + g('abstainVotes') and g('forVotes') > g('againstVotes')\n    return 4 if ok else 3\n",
+  "constructor": [
+    {
+      "value_of_place": "votingDelay",
+      "type": "uint48"
+    },
+    {
+      "value_of_place": "votingPeriod",
+      "type": "uint32"
+    },
+    {
+      "value_of_place": "proposalThreshold",
+      "type": "uint256"
+    },
+    {
+      "value_of_place": "quorumVotes",
+      "type": "uint256"
+    }
+  ],
+  "calls": {
+    "propose": {
+      "sig": "pPropose(uint256,uint256)",
+      "args": [
+        "id",
+        "proposerVotes"
+      ]
+    },
+    "castVote": {
+      "sig": "pVote(uint256,uint8,uint256)",
+      "args": [
+        "id",
+        "support",
+        "weight"
+      ]
+    },
+    "cancel": {
+      "sig": "pCancel(uint256)",
+      "args": [
+        "id"
+      ]
+    },
+    "execute": {
+      "sig": "pExecute(uint256)",
+      "args": [
+        "id"
+      ]
+    }
+  },
+  "places": {
+    "proposer": {
+      "getter": "proposalProposer",
+      "keys": [
+        "uint256"
+      ],
+      "val": "address"
+    },
+    "snapshot": {
+      "getter": "proposalSnapshot",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    },
+    "deadline": {
+      "getter": "proposalDeadline",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    },
+    "executed": {
+      "getter": "executedOf",
+      "keys": [
+        "uint256"
+      ],
+      "val": "bool"
+    },
+    "canceled": {
+      "getter": "canceledOf",
+      "keys": [
+        "uint256"
+      ],
+      "val": "bool"
+    },
+    "forVotes": {
+      "getter": "forOf",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    },
+    "againstVotes": {
+      "getter": "againstOf",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    },
+    "abstainVotes": {
+      "getter": "abstainOf",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    },
+    "hasVoted": {
+      "getter": "hasVoted",
+      "keys": [
+        "uint256",
+        "address"
+      ],
+      "val": "bool"
+    }
+  },
+  "errors": {
+    "GovernorNonexistentProposal": "IGovernor",
+    "GovernorUnexpectedProposalState": "IGovernor",
+    "GovernorInsufficientProposerVotes": "IGovernor",
+    "GovernorAlreadyCastVote": "IGovernor",
+    "GovernorInvalidVoteType": "IGovernor",
+    "GovernorOnlyProposer": "IGovernor"
+  },
+  "imports": [
+    "@openzeppelin/contracts/governance/IGovernor.sol"
+  ],
+  "divergences": [
+    {
+      "id": "support-wider-than-uint8",
+      "when": {
+        "py": "b.get('support', 0) > 255"
+      },
+      "oz": {
+        "empty_revert": true
+      },
+      "state": "unchanged",
+      "what": "The net's `support` is an integer; OZ's castVote takes a uint8. A value above 255 does not fit: the ABI decoder reverts with no data before any check runs, where the net applies its own order and names an error (or accepts nothing). Any other value above 2 is GovernorInvalidVoteType in both."
+    },
+    {
+      "id": "stale-derived-binding",
+      "when": {
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's propose and castVote carry values OZ computes itself (the snapshot and deadline, and the weight split into For / Against / Abstain) and the guard pins them; a wrong claim is refused. OZ's functions take none of them, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+    },
+    {
+      "id": "int64-bound",
+      "when": {
+        "violation": "overflow"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256 (uint48 / uint32 for the schedule). A vote weight past int64 max is the net's overflow, OZ's success. The trace ends here."
+    },
+    {
+      "id": "int64-guard-arithmetic",
+      "when": {
+        "violation": "guard_error"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "Guard arithmetic (now + votingDelay, snapshot + votingPeriod, forVotes + abstainVotes) leaves int64 in the net; OZ adds in uint256. The trace ends here."
+    }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/governance/Governor.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/governance/extensions/GovernorCountingSimple.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/governance/extensions/GovernorSettings.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/governance/extensions/GovernorVotes.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
+  ]
+}

@@ -32,11 +32,27 @@ Adapter JSON (adapters/<N>.json):
   callbacks     binding -> {arg: call-arg name}  (receiver hook: the arg's
                 address gets etched with an accepting / refusing receiver)
   divergences   ruled differences (see below)
+  errors        a net error whose signature is "Error(string)" is Solidity's require(string): the expected revert
+                data is Error(string) with the net's literal message (the clause's args are string literals)
+  ctor entries  also {"value_of_map": [place, place_holding_the_key], "type": ...} and also {"value_of_place": p, "type": "uint256"} (a typed value) and
+                {"holder_of_role": r, "except_place": p} (the holder that is not the address place p holds)
+  deploy_at     place whose address value is where the DUT is deployed (deployCodeTo): for a contract that
+                must act as one of the net's accounts (TimelockController administers itself).
+                _newDut then takes the address first; mutants override it with their own artifact.
+  artifact      "File.sol:Contract" deployCodeTo uses for the DUT (deploy_at only)
+  py            Python source defining helpers (run once); an error-arg expression "py:<expr>" is evaluated with
+                b (the step's bindings) and m (the marking before it): for a value the net's expressions cannot
+                compute (Governor's state enum)
+  clock bindings: when the binding's `call` says block.number the test does vm.roll, else vm.warp; before a step whose action declares a `clock` binding the test does vm.warp(binding).
 Divergence: {id, when:{transition?, violation?, no_error?}, what, and one of
   oz:"success", state:"unchanged"|"changed", truncate?   OZ succeeds
   when.valid: true   the rule is about a step the net accepts (default: refusals)
   when.eq: [[expr, expr]]  both sides equal (e.g. ["shareOwner", "address(0)"])
   when.holds / when.not_holds: expressions (place[binding]..) that must be truthy / falsy
+  when.py: a Python expression over b (the step's bindings) and m (the marking before it), for conditions the
+           expression forms above cannot say (arithmetic over the schedule)
+  oz:{"empty_revert":true}                               OZ reverts with no data (an ABI decode failure: a value too wide for its type)
+  oz:{"panic":17}                                        OZ reverts with Panic(uint256) code 17 (checked arithmetic)
   oz:"skip"                                              net refusal has no OZ call
   oz:{"revert":"ErrName"}                                OZ reverts with another error
   oz:{"revert_any":["A","B"]}                            OZ reverts with one of these (an order-of-checks difference)
@@ -49,6 +65,8 @@ ZERO20 = "0x" + "00" * 20
 HEX40 = re.compile(r"^0x[0-9a-fA-F]{40}$")
 HEX64 = re.compile(r"^0x[0-9a-fA-F]{64}$")
 KEYARR = {"address": "ADDR", "bytes32": "B32"}
+PYENV = {}      # helpers an adapter's "py" defines
+ROLES = {}      # declared role name -> bytes32 id, for error-arg expressions
 REMAP = False   # adapters with remap_addresses: trace address N is vm.addr(N), so a step can be signed
 
 def die(m): print("gen_trace_tests: " + m, file=sys.stderr); sys.exit(1)
@@ -89,14 +107,20 @@ def read(marking, place, keys, spec):
 def ev(expr, marking, b, places):
     """error-arg expressions: literal | binding | place[k]..[k] | binding[...]"""
     expr = expr.strip()
+    if expr.startswith("py:"): return eval(expr[3:], PYENV, {"b": b, "m": marking})
     if re.fullmatch(r"-?\d+", expr): return int(expr)
     if expr == "address(0)": return ZERO20
+    mb = re.fullmatch(r"bytes32\((\d+)\)", expr)
+    if mb: return "0x%064x" % int(mb.group(1))
+    if re.fullmatch(r"0x[0-9a-fA-F]+", expr): return expr
+    if expr in ROLES: return ROLES[expr]
     m = re.fullmatch(r"(\w+)((\[[^\]]+\])*)", expr)
     if not m: die(f"error arg expression {expr!r}")
     name, idx = m.group(1), re.findall(r"\[([^\]]+)\]", m.group(2))
     if not idx:
         if name in b: return b[name]
         if name in places and not places[name]["keys"]: return marking.get(name, 0)
+        if name in marking and not isinstance(marking[name], dict): return marking[name]   # a constant place the adapter does not probe
         die(f"unbound {name} in {expr!r}")
     keys = [ev(i, marking, b, places) for i in idx]
     if name in b and isinstance(b[name], list): return b[name][keys[0]]
@@ -115,14 +139,21 @@ def access_error(net, action, b, mk, places, ad):
     else: die(f"role expression {r}")
     return "AccessControlUnauthorizedAccount", [(caller, "address"), (rid, "bytes32")]
 
+ERR_SIG = {}
+def err_is_require(name): return ERR_SIG.get(name) == "Error(string)"
+
 def main(name):
     net = json.loads((root / "nets" / f"{name}.json").read_text())
     conf = json.loads((root / "conformance" / f"{name}.json").read_text())
     ad = json.loads((root / "adapters" / f"{name}.json").read_text())
     schema = net["schema"]
     actions = {a["id"]: a for a in schema["actions"]}
-    global REMAP
+    global REMAP, ROLES, PYENV
     REMAP = bool(ad.get("remap_addresses"))
+    ROLES = {x["name"]: x["id"] for x in schema.get("roles", [])}
+    PYENV = {}
+    if ad.get("py"): exec(ad["py"], PYENV)
+    ERR_SIG.clear(); ERR_SIG.update({e["id"]: e["signature"] for e in schema.get("errors", [])})
     P = ad["places"]
     dut = ad["contract"]
 
@@ -167,6 +198,7 @@ def main(name):
             if w.get("no_error") and e.get("error"): continue
             if "error" in w and w["error"] != e.get("error"): continue
             if any(str(ev(x, mk, step["bindings"], P)).lower() != str(ev(y, mk, step["bindings"], P)).lower() for x, y in w.get("eq", [])): continue
+            if "py" in w and not eval(w["py"], {"b": step["bindings"], "m": mk}): continue
             if any(not ev(x, mk, step["bindings"], P) for x in w.get("holds", [])): continue
             if any(ev(x, mk, step["bindings"], P) for x in w.get("not_holds", [])): continue
             return r
@@ -184,6 +216,8 @@ def main(name):
     for extra in ad.get("src_imports", []): w(f'import {{{extra}}} from "../../src/{extra}.sol";')
     w("")
     nctor = len(ad["constructor"])
+    ctypes = [c.get("type", "address") for c in ad["constructor"]]
+    at_place = ad.get("deploy_at")
     w(f"contract {name}TracesTest is Test {{")
     w(f"    {dut} internal t;")
     for ty in ("address", "bytes32", "uint256"):
@@ -195,14 +229,28 @@ def main(name):
     w("    }")
     w("")
     w("    /// The device under test. Mutation tests override this with a deliberately broken copy.")
-    w(f"    function _newDut({', '.join('address c%d' % i for i in range(nctor))}) internal virtual returns ({dut}) {{")
-    w(f"        return new {dut}({', '.join('c%d' % i for i in range(nctor))});")
-    w("    }")
-    w("")
-    w("    function _deploy(address[] memory ctor) internal {")
-    w("        _universe();")
-    w(f"        t = _newDut({', '.join('ctor[%d]' % i for i in range(nctor))});")
-    w("    }")
+    if at_place:
+        cparams = ", ".join(["address at"] + [f"{ct} c{i}" for i, ct in enumerate(ctypes)])
+        w(f"    function _newDut({cparams}) internal virtual returns ({dut}) {{")
+        w(f"        deployCodeTo(\"{ad['artifact']}\", abi.encode({', '.join('c%d' % i for i in range(nctor))}), at);")
+        w(f"        return {dut}(payable(at));")
+        w("    }")
+        w("")
+        w("    function _deploy(address[] memory ctor, address at) internal {")
+        w("        _universe();")
+        conv = [f"ctor[{i}]" if ct == "address" else f"{ct}(uint160(ctor[{i}]))" for i, ct in enumerate(ctypes)]
+        w(f"        t = _newDut({', '.join(['at'] + conv)});")
+        w("    }")
+    else:
+        w(f"    function _newDut({', '.join('%s c%d' % (ct, i) for i, ct in enumerate(ctypes))}) internal virtual returns ({dut}) {{")
+        w(f"        return new {dut}({', '.join('c%d' % i for i in range(nctor))});")
+        w("    }")
+        w("")
+        w("    function _deploy(address[] memory ctor) internal {")
+        w("        _universe();")
+        conv = [f"ctor[{i}]" if ct == "address" else f"{ct}(uint160(ctor[{i}]))" for i, ct in enumerate(ctypes)]
+        w(f"        t = _newDut({', '.join(conv)});")
+        w("    }")
     w("")
     if REMAP:
         w("    /// trace address N is the account of private key N (zero stays zero): steps can be signed")
@@ -326,14 +374,15 @@ def main(name):
         ctor = []
         for c in ad["constructor"]:
             if "holder_of_role" in c:
-                hs = sorted(h for h, v in init["roles"].get(c["holder_of_role"], {}).items() if v)
+                hs = sorted(h for h, v in init["roles"].get(c["holder_of_role"], {}).items() if v and h != init.get(c.get("except_place", ""), None))
                 if len(hs) != 1: die(f"{t['name']}: role {c['holder_of_role']} has {len(hs)} holders at genesis")
                 ctor.append(hs[0])
             elif "value_of_place" in c: ctor.append(init[c["value_of_place"]])
+            elif "value_of_map" in c: ctor.append(init[c["value_of_map"][0]][init[c["value_of_map"][1]]])
             else: die("constructor spec")
         body = [f"        address[] memory ctor = new address[]({len(ctor)});"]
-        body += [f"        ctor[{i}] = {sol_lit(c,'address')};" for i, c in enumerate(ctor)]
-        body += ["        _deploy(ctor);", f'        _eq({vec(init)}, "{t["name"]} genesis");', f'        _invariants("{t["name"]} genesis");']
+        body += [f"        ctor[{i}] = " + (sol_lit(c, 'address') if ctypes[i] == "address" else f"address(uint160({int(c)}))") + ";" for i, c in enumerate(ctor)]
+        body += [("        _deploy(ctor, %s);" % sol_lit(init[at_place], 'address')) if at_place else "        _deploy(ctor);", f'        _eq({vec(init)}, "{t["name"]} genesis");', f'        _invariants("{t["name"]} genesis");']
         for si, s in enumerate(t["steps"]):
             total += 1; tr = s["transition"]; b = s["bindings"]; e = s["expect"]
             tag = f'{t["name"]} step {si} {tr}'
@@ -371,8 +420,24 @@ def main(name):
             if call.get("kind") == "permit":
                 body.append(f"          vm.warp({int(b['now'])});")
                 data = f"_permitData({sol_lit(b['owner'],'address')}, {sol_lit(b['spender'],'address')}, {int(b['value'])}, {int(b['deadline'])}, {int(b['signer'], 16)})"
+            clk = [d for d in actions[tr].get("bindings", []) if d.get("source") == "clock" and d["name"] in b]
+            if clk and call.get("kind") != "permit":
+                body.append(f"          vm.{'roll' if 'block.number' in clk[0].get('call', '') else 'warp'}({int(b[clk[0]['name']])});")
             body.append(f"          (bool ok, bytes memory ret) = _send({sol_lit(b['caller'],'address')}, {data});")
-            if e["valid"] and dv and isinstance(dv["oz"], dict):
+            if dv and isinstance(dv["oz"], dict) and dv["oz"].get("empty_revert"):
+                tally.setdefault(dv["id"], []).append(tag)
+                body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
+                body.append(f'          assertFalse(ok, "{tag}: ruled divergence {dv["id"]} expects an OZ revert");')
+                body.append(f'          assertEq(ret.length, 0, "{tag}: OZ reverts with no data");')
+                exercised["divergence:" + dv["id"]] += 1
+            elif dv and isinstance(dv["oz"], dict) and "panic" in dv["oz"]:
+                tally.setdefault(dv["id"], []).append(tag)
+                if e["valid"] and s["marking"] != mk and not dv.get("truncate"): die(f"{tag}: net changes state but OZ reverts; the rule needs truncate")
+                body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
+                body.append(f'          assertFalse(ok, "{tag}: ruled divergence {dv["id"]} expects an OZ panic");')
+                body.append(f'          assertEq(ret, abi.encodeWithSignature("Panic(uint256)", {int(dv["oz"]["panic"])}), "{tag}: OZ panic code");')
+                exercised["divergence:" + dv["id"]] += 1
+            elif e["valid"] and dv and isinstance(dv["oz"], dict):
                 tally.setdefault(dv["id"], []).append(tag)
                 if s["marking"] != mk and not dv.get("truncate"): die(f"{tag}: net changes state but OZ reverts; the rule needs truncate")
                 body.append(f"          // RULED DIVERGENCE {dv['id']}: {dv['what'][:100]}")
@@ -414,7 +479,16 @@ def main(name):
                     if eargs is None: die(f"{tag}: no error table entry for {err}")
                     lit = []
                     for ea in eargs:
+                        if err_is_require(err): continue
                         v = ev(ea, mk, b, P); lit.append(sol_lit(v, infer_ty(v)))
+                if err_is_require(err):
+                    msgs = [json.dumps(re.fullmatch(r'"(.*)"', ea).group(1)) for ea in eargs]
+                    body.append(f'          assertFalse(ok, "{tag}: net refuses (require string), OZ succeeded");')
+                    body.append(f'          assertEq(ret, abi.encodeWithSignature("Error(string)", {", ".join(msgs)}), "{tag}: revert data");')
+                    exercised["refused-matching"] += 1
+                    body.append("        }")
+                    body += [f'        _eq({vec(mk)}, "{tag}");', f'        _invariants("{tag}");']
+                    continue
                 ifc = ad["errors"].get(err) or die(f"adapter has no interface for error {err}")
                 body.append(f'          assertFalse(ok, "{tag}: net refuses ({err}), OZ succeeded");')
                 body.append(f'          assertEq(ret, abi.encodeWithSelector({ifc}.{err}.selector{"".join(", " + x for x in lit)}), "{tag}: revert data");')

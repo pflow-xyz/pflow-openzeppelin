@@ -1,0 +1,126 @@
+{
+  "net": "pflow/PaymentSplitter",
+  "contract": "PflowPaymentSplitter",
+  "constructor": [
+    {
+      "value_of_place": "payee1"
+    },
+    {
+      "value_of_map": [
+        "shares",
+        "payee1"
+      ],
+      "type": "uint256"
+    },
+    {
+      "value_of_place": "payee2"
+    },
+    {
+      "value_of_map": [
+        "shares",
+        "payee2"
+      ],
+      "type": "uint256"
+    }
+  ],
+  "calls": {
+    "fund": {
+      "sig": "fund(uint256)",
+      "args": [
+        "amount"
+      ]
+    },
+    "release": {
+      "sig": "releaseToken(address)",
+      "args": [
+        "account"
+      ]
+    }
+  },
+  "places": {
+    "shares": {
+      "getter": "shares",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    },
+    "totalShares": {
+      "getter": "totalShares",
+      "keys": [],
+      "val": "uint256"
+    },
+    "walletBalance": {
+      "getter": "walletBalanceOf",
+      "keys": [],
+      "val": "uint256"
+    },
+    "totalFunded": {
+      "getter": "fundedTotal",
+      "keys": [],
+      "val": "uint256"
+    },
+    "totalReleased": {
+      "getter": "totalReleasedToken",
+      "keys": [],
+      "val": "uint256"
+    },
+    "released": {
+      "getter": "releasedOf",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    },
+    "balances": {
+      "getter": "tokenBalanceOf",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    }
+  },
+  "errors": {},
+  "imports": [],
+  "divergences": [
+    {
+      "id": "stale-derived-binding",
+      "when": {
+        "transition": "release",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's release carries the payment and the guard pins it to OZ's formula; a wrong claim is refused. OZ's release(token, account) takes no amount, it computes it, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+    },
+    {
+      "id": "int64-guard-arithmetic",
+      "when": {
+        "violation": "guard_error"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "(walletBalance + totalReleased) * shares leaves int64 in the net (a guard error); OZ multiplies in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+    },
+    {
+      "id": "int64-bound",
+      "when": {
+        "violation": "overflow"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. The trace ends here."
+    }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/finance/PaymentSplitter.sol",
+      "tag": "v4.9.6",
+      "commit": "dc44c9f1a4c3b10af99492eed84f83ed244203f6",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
+  ]
+}

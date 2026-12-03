@@ -1,0 +1,3413 @@
+{
+  "conformance_version": 6,
+  "initial_markings": [
+    {
+      "marking": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "net": "pflow/PaymentSplitter"
+    }
+  ],
+  "invariants": [
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "shares",
+      "net": "pflow/PaymentSplitter",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "shares",
+          "weight": 1
+        }
+      ],
+      "text": "sum(shares) == 4",
+      "total": 4
+    },
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "walletBalance-totalFunded+balances",
+      "net": "pflow/PaymentSplitter",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "walletBalance",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "totalFunded",
+          "weight": -1
+        },
+        {
+          "agg": "sum",
+          "place": "balances",
+          "weight": 1
+        }
+      ],
+      "text": "sum(walletBalance) - sum(totalFunded) + sum(balances) == 0",
+      "total": 0
+    },
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "walletBalance-totalFunded+released",
+      "net": "pflow/PaymentSplitter",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "walletBalance",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "totalFunded",
+          "weight": -1
+        },
+        {
+          "agg": "sum",
+          "place": "released",
+          "weight": 1
+        }
+      ],
+      "text": "sum(walletBalance) - sum(totalFunded) + sum(released) == 0",
+      "total": 0
+    },
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "walletBalance-totalFunded+totalReleased",
+      "net": "pflow/PaymentSplitter",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "walletBalance",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "totalFunded",
+          "weight": -1
+        },
+        {
+          "agg": "sum",
+          "place": "totalReleased",
+          "weight": 1
+        }
+      ],
+      "text": "sum(walletBalance) - sum(totalFunded) + sum(totalReleased) == 0",
+      "total": 0
+    }
+  ],
+  "invariants_refuted": [],
+  "net": "pflow/PaymentSplitter",
+  "trace_bounds": [
+    {
+      "complete": false,
+      "coverage_keys": 75,
+      "coverage_keys_hit": 75,
+      "edges": 24963,
+      "invariants_checked": 944,
+      "net": "pflow/PaymentSplitter",
+      "outcomes_missing": [],
+      "roots": 3,
+      "states": 236,
+      "steps": 55,
+      "tier": "small",
+      "traces": 6,
+      "valid_edges": 6693,
+      "valid_edges_not_a_call": 0
+    },
+    {
+      "complete": false,
+      "coverage_keys": 120,
+      "coverage_keys_hit": 120,
+      "edges": 11305,
+      "invariants_checked": 484,
+      "net": "pflow/PaymentSplitter",
+      "outcomes_missing": [],
+      "roots": 3,
+      "states": 121,
+      "steps": 92,
+      "tier": "edge",
+      "traces": 8,
+      "valid_edges": 3090,
+      "valid_edges_not_a_call": 0
+    }
+  ],
+  "traces": [
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/probe-funded",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 8
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 7
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 9,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 3,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 9,
+            "totalShares": 4,
+            "walletBalance": 4
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 10,
+            "totalShares": 4,
+            "walletBalance": 3
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 9
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 9
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 12,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/probe-rounding",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 5
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 6,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 6,
+            "totalShares": 4,
+            "walletBalance": 2
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 7,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 6
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 6
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 8,
+            "totalShares": 4,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 0,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 0
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 2,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 2,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 2
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000b0": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000b0": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 2,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 1,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 2,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 2
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/funded/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 8
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/funded/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 11,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 11
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 11,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 9
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 12,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 12,
+            "totalReleased": 3,
+            "totalShares": 4,
+            "walletBalance": 9
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/rounding/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/small/rounding/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 8
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/probe-funded",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 8
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 7
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 9,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 3,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 9,
+            "totalShares": 4,
+            "walletBalance": 4
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 10,
+            "totalShares": 4,
+            "walletBalance": 3
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 9
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3,
+              "0x00000000000000000000000000000000000000b0": 9
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 13,
+            "totalReleased": 12,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/probe-rounding",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 5
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 6,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 6,
+            "totalShares": 4,
+            "walletBalance": 2
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 7,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 6
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 6
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 8,
+            "totalShares": 4,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 0,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 0
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 1,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 2,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 2
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000b0": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000b0": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 2,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 9223372036854775806,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 9223372036854775806
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/02",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 9223372036854775807,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 9223372036854775807
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2305843009213693951
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2305843009213693951
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2305843009213693951
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 9223372036854775807,
+            "totalReleased": 2305843009213693951,
+            "totalShares": 4,
+            "walletBalance": 6917529027641081856
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/03",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 9223372036854775806,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 9223372036854775806
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 2305843009213693951
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2305843009213693951
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2305843009213693951
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 9223372036854775806,
+            "totalReleased": 2305843009213693951,
+            "totalShares": 4,
+            "walletBalance": 6917529027641081855
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/funded/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 7
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 7,
+            "totalShares": 4,
+            "walletBalance": 3
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2,
+              "0x00000000000000000000000000000000000000b0": 7
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 9,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/funded/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 10,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 11,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 11
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 2
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 11,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 9
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 2
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 12,
+            "totalReleased": 2,
+            "totalShares": 4,
+            "walletBalance": 10
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 3
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 3
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 12,
+            "totalReleased": 3,
+            "totalShares": 4,
+            "walletBalance": 9
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/rounding/00",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNotDue",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 1,
+            "totalShares": 4,
+            "walletBalance": 6
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 5
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 5
+            },
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 6,
+            "totalShares": 4,
+            "walletBalance": 1
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "payee1": "0x00000000000000000000000000000000000000a1",
+        "payee2": "0x00000000000000000000000000000000000000b0",
+        "released": {},
+        "shares": {
+          "0x00000000000000000000000000000000000000a1": 1,
+          "0x00000000000000000000000000000000000000b0": 3
+        },
+        "totalFunded": 0,
+        "totalReleased": 0,
+        "totalShares": 4,
+        "walletBalance": 0
+      },
+      "name": "PaymentSplitter/edge/rounding/01",
+      "net": "pflow/PaymentSplitter",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 7,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 7,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 7
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "error": "RequireNoShares",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 9223372036854775806
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000b0",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "payment": 9223372036854775807
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 8,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 8
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000c3",
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "account": "0x0000000000000000000000000000000000000000",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 1
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 3,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "payee1": "0x00000000000000000000000000000000000000a1",
+            "payee2": "0x00000000000000000000000000000000000000b0",
+            "released": {},
+            "shares": {
+              "0x00000000000000000000000000000000000000a1": 1,
+              "0x00000000000000000000000000000000000000b0": 3
+            },
+            "totalFunded": 11,
+            "totalReleased": 0,
+            "totalShares": 4,
+            "walletBalance": 11
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "account": "0x00000000000000000000000000000000000000a1",
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "payment": 0
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    }
+  ]
+}

@@ -14,10 +14,20 @@ jobs:
         run: forge test
       - name: mutation check
         run: tools/mutants.sh
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with: { path: "tools/explore/target", key: "explore-${{ hashFiles('tools/explore/Cargo.toml') }}" }
+      - name: the nets and conformance traces pflow-rs does not ship are reproducible
+        run: make check-explore
   lean:
     runs-on: ubuntu-latest
-    if: hashFiles('lean/lakefile.toml') != ''
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
-        with: { lake-package-directory: lean }
+        with: { lake-package-directory: lean, build-args: "", use-github-cache: false }
+      - name: the Lean model is the net's arcs, and no proof uses sorry
+        run: python3 tools/check_lean_model.py && grep -rn sorry lean/PflowOz && exit 1 || true

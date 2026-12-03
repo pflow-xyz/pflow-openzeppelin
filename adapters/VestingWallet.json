@@ -1,0 +1,184 @@
+{
+  "net": "pflow/VestingWallet",
+  "contract": "PflowVestingWallet",
+  "remap_addresses": false,
+  "constructor": [
+    {
+      "value_of_place": "owner"
+    },
+    {
+      "value_of_place": "start",
+      "type": "uint64"
+    },
+    {
+      "value_of_place": "duration",
+      "type": "uint64"
+    },
+    {
+      "value_of_place": "cliff",
+      "type": "uint64"
+    }
+  ],
+  "calls": {
+    "fund": {
+      "sig": "fund(uint256)",
+      "args": [
+        "amount"
+      ]
+    },
+    "release": {
+      "sig": "releaseToken()",
+      "args": []
+    },
+    "transferOwnership": {
+      "sig": "transferOwnership(address)",
+      "args": [
+        "newOwner"
+      ]
+    },
+    "renounceOwnership": {
+      "sig": "renounceOwnership()",
+      "args": []
+    }
+  },
+  "places": {
+    "owner": {
+      "getter": "owner",
+      "keys": [],
+      "val": "address"
+    },
+    "walletBalance": {
+      "getter": "walletBalanceOf",
+      "keys": [],
+      "val": "uint256"
+    },
+    "released": {
+      "getter": "releasedToken",
+      "keys": [],
+      "val": "uint256"
+    },
+    "totalFunded": {
+      "getter": "fundedTotal",
+      "keys": [],
+      "val": "uint256"
+    },
+    "balances": {
+      "getter": "tokenBalanceOf",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    },
+    "start": {
+      "getter": "start",
+      "keys": [],
+      "val": "uint256"
+    },
+    "duration": {
+      "getter": "duration",
+      "keys": [],
+      "val": "uint256"
+    },
+    "cliff": {
+      "getter": "cliff",
+      "keys": [],
+      "val": "uint256"
+    }
+  },
+  "errors": {
+    "OwnableInvalidOwner": "Ownable",
+    "OwnableUnauthorizedAccount": "Ownable",
+    "ERC20InvalidReceiver": "IERC20Errors"
+  },
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol"
+  ],
+  "divergences": [
+    {
+      "id": "clock-went-backwards",
+      "when": {
+        "transition": "release",
+        "violation": "guard_false",
+        "no_error": true,
+        "py": "m['cliff'] <= b['now'] < m['start']+m['duration'] and (m['walletBalance']+m['released'])*(b['now']-m['start'])//m['duration'] < m['released']"
+      },
+      "oz": {
+        "panic": 17
+      },
+      "state": "unchanged",
+      "what": "The clock is a free binding in the net, so a step can run at a time before an earlier release: the vested amount is then below what was already released. The net's guard cannot subtract (guard error, seen as a refused claimed amount); OZ's `vested - released` is checked arithmetic and panics (0x11). On a real chain block.timestamp never decreases, so this is a property of the net's clock, not of OZ."
+    },
+    {
+      "id": "stale-derived-binding",
+      "when": {
+        "transition": "release",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's release carries the amount (`amount`) and the recipient (`to`) and the guard pins them to OZ's formula and the owner; a wrong claim is refused. OZ's release(token) takes neither: it computes both, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+    },
+    {
+      "id": "release-to-zero-owner",
+      "when": {
+        "transition": "release",
+        "valid": true,
+        "eq": [
+          [
+            "to",
+            "address(0)"
+          ]
+        ],
+        "not_holds": []
+      },
+      "oz": {
+        "revert": "ERC20InvalidReceiver"
+      },
+      "state": "changed",
+      "truncate": true,
+      "what": "After renounceOwnership the owner is address(0). The net lets release credit balances[address(0)]; the ERC-20 refuses a transfer to the zero address (ERC20InvalidReceiver), so OZ's release reverts and the vested tokens stay in the wallet. Only a release with a non-zero amount differs, but the rule claims any."
+    },
+    {
+      "id": "int64-guard-arithmetic",
+      "when": {
+        "violation": "guard_error"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "(walletBalance + released) * (now - start) leaves int64 in the net (a guard error); OZ multiplies in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+    },
+    {
+      "id": "int64-bound",
+      "when": {
+        "violation": "overflow"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. The trace ends here."
+    }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/finance/VestingWallet.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/finance/VestingWalletCliff.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/access/Ownable.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
+  ]
+}

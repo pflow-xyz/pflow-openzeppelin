@@ -1,0 +1,598 @@
+{
+  "id": "pflow/Governor",
+  "includes": [],
+  "provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 governance/Governor.sol, extensions/GovernorCountingSimple.sol, GovernorSettings.sol, GovernorVotes.sol: state function, check order, errors"
+  ],
+  "refs": [
+    "https://docs.openzeppelin.com/contracts/5.x/api/governance#Governor"
+  ],
+  "schema": {
+    "actions": [
+      {
+        "bindings": [
+          {
+            "call": "block.number",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "caller",
+              "proposerVotes",
+              "proposalThreshold"
+            ],
+            "clause": 1,
+            "error": "GovernorInsufficientProposerVotes"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(0)"
+            ],
+            "clause": 2,
+            "error": "GovernorUnexpectedProposalState"
+          }
+        ],
+        "event_bindings": {
+          "proposalId": "id",
+          "proposer": "caller",
+          "voteEnd": "deadNew",
+          "voteStart": "snapNew"
+        },
+        "event_id": "ProposalCreated",
+        "guard": "(proposalThreshold == 0 || proposerVotes >= proposalThreshold) && snapshot[id] == 0 && snapNew == now + votingDelay && deadNew == snapNew + votingPeriod",
+        "id": "propose"
+      },
+      {
+        "bindings": [
+          {
+            "call": "block.number",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "id"
+            ],
+            "clause": 1,
+            "error": "GovernorNonexistentProposal"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(2)"
+            ],
+            "clause": 2,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(2)"
+            ],
+            "clause": 3,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(2)"
+            ],
+            "clause": 4,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(2)"
+            ],
+            "clause": 5,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "caller"
+            ],
+            "clause": 6,
+            "error": "GovernorAlreadyCastVote"
+          },
+          {
+            "args": [],
+            "clause": 7,
+            "error": "GovernorInvalidVoteType"
+          }
+        ],
+        "event_bindings": {
+          "proposalId": "id",
+          "support": "support",
+          "voter": "caller",
+          "weight": "weight"
+        },
+        "event_id": "VoteCast",
+        "guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now > snapshot[id] && now <= deadline[id] && !hasVoted[id][caller] && support <= 2 && ((support == 0 && wAgainst == weight && wFor == 0 && wAbstain == 0) || (support == 1 && wFor == weight && wAgainst == 0 && wAbstain == 0) || (support == 2 && wAbstain == weight && wFor == 0 && wAgainst == 0))",
+        "id": "castVote"
+      },
+      {
+        "bindings": [
+          {
+            "call": "block.number",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "id"
+            ],
+            "clause": 1,
+            "error": "GovernorNonexistentProposal"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(1)"
+            ],
+            "clause": 2,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(1)"
+            ],
+            "clause": 3,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(1)"
+            ],
+            "clause": 4,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "caller"
+            ],
+            "clause": 5,
+            "error": "GovernorOnlyProposer"
+          }
+        ],
+        "event_bindings": {
+          "proposalId": "id"
+        },
+        "event_id": "ProposalCanceled",
+        "guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now <= snapshot[id] && caller == proposer[id]",
+        "id": "cancel"
+      },
+      {
+        "bindings": [
+          {
+            "call": "block.number",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "id"
+            ],
+            "clause": 1,
+            "error": "GovernorNonexistentProposal"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(48)"
+            ],
+            "clause": 2,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(48)"
+            ],
+            "clause": 3,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(48)"
+            ],
+            "clause": 4,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(48)"
+            ],
+            "clause": 5,
+            "error": "GovernorUnexpectedProposalState"
+          },
+          {
+            "args": [
+              "id",
+              "py:gstate(m, b['id'], b['now'])",
+              "bytes32(48)"
+            ],
+            "clause": 6,
+            "error": "GovernorUnexpectedProposalState"
+          }
+        ],
+        "event_bindings": {
+          "proposalId": "id"
+        },
+        "event_id": "ProposalExecuted",
+        "guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now > deadline[id] && quorumVotes <= forVotes[id] + abstainVotes[id] && forVotes[id] > againstVotes[id]",
+        "id": "execute"
+      }
+    ],
+    "arcs": [
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "propose",
+        "target": "snapshot",
+        "value": "snapNew"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "propose",
+        "target": "deadline",
+        "value": "deadNew"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "propose",
+        "target": "proposer",
+        "value": "caller"
+      },
+      {
+        "keys": [
+          "id",
+          "caller"
+        ],
+        "source": "castVote",
+        "target": "hasVoted",
+        "value": "true"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "castVote",
+        "target": "forVotes",
+        "value": "wFor"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "castVote",
+        "target": "againstVotes",
+        "value": "wAgainst"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "castVote",
+        "target": "abstainVotes",
+        "value": "wAbstain"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "cancel",
+        "target": "canceled",
+        "value": "true"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "execute",
+        "target": "executed",
+        "value": "true"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "snapshot",
+        "target": "castVote",
+        "value": "0"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "snapshot",
+        "target": "cancel",
+        "value": "0"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "snapshot",
+        "target": "execute",
+        "value": "0"
+      }
+    ],
+    "errors": [
+      {
+        "id": "GovernorNonexistentProposal",
+        "parameters": [
+          {
+            "name": "proposalId",
+            "type": "uint256"
+          }
+        ],
+        "signature": "GovernorNonexistentProposal(uint256)"
+      },
+      {
+        "id": "GovernorUnexpectedProposalState",
+        "parameters": [
+          {
+            "name": "proposalId",
+            "type": "uint256"
+          },
+          {
+            "name": "current",
+            "type": "uint8"
+          },
+          {
+            "name": "expectedStates",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "GovernorUnexpectedProposalState(uint256,uint8,bytes32)"
+      },
+      {
+        "id": "GovernorInsufficientProposerVotes",
+        "parameters": [
+          {
+            "name": "proposer",
+            "type": "address"
+          },
+          {
+            "name": "votes",
+            "type": "uint256"
+          },
+          {
+            "name": "threshold",
+            "type": "uint256"
+          }
+        ],
+        "signature": "GovernorInsufficientProposerVotes(address,uint256,uint256)"
+      },
+      {
+        "id": "GovernorAlreadyCastVote",
+        "parameters": [
+          {
+            "name": "voter",
+            "type": "address"
+          }
+        ],
+        "signature": "GovernorAlreadyCastVote(address)"
+      },
+      {
+        "id": "GovernorInvalidVoteType",
+        "parameters": [],
+        "signature": "GovernorInvalidVoteType()"
+      },
+      {
+        "id": "GovernorOnlyProposer",
+        "parameters": [
+          {
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "signature": "GovernorOnlyProposer(address)"
+      }
+    ],
+    "events": [
+      {
+        "id": "ProposalCreated",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "proposalId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "name": "proposer",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "voteStart",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "name": "voteEnd",
+            "type": "uint256"
+          }
+        ],
+        "signature": "ProposalCreated(uint256,address,uint256,uint256)"
+      },
+      {
+        "id": "VoteCast",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "voter",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "proposalId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "name": "support",
+            "type": "uint8"
+          },
+          {
+            "indexed": false,
+            "name": "weight",
+            "type": "uint256"
+          }
+        ],
+        "signature": "VoteCast(address,uint256,uint8,uint256)"
+      },
+      {
+        "id": "ProposalCanceled",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "proposalId",
+            "type": "uint256"
+          }
+        ],
+        "signature": "ProposalCanceled(uint256)"
+      },
+      {
+        "id": "ProposalExecuted",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "proposalId",
+            "type": "uint256"
+          }
+        ],
+        "signature": "ProposalExecuted(uint256)"
+      }
+    ],
+    "genesis": [
+      {
+        "name": "votingDelay",
+        "type": "uint256"
+      },
+      {
+        "name": "votingPeriod",
+        "type": "uint256"
+      },
+      {
+        "name": "proposalThreshold",
+        "type": "uint256"
+      },
+      {
+        "name": "quorumVotes",
+        "type": "uint256"
+      }
+    ],
+    "name": "Governor",
+    "states": [
+      {
+        "exported": true,
+        "id": "votingDelay",
+        "initial": "$votingDelay",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "votingPeriod",
+        "initial": "$votingPeriod",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "proposalThreshold",
+        "initial": "$proposalThreshold",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "quorumVotes",
+        "initial": "$quorumVotes",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "proposer",
+        "type": "map[uint256]address"
+      },
+      {
+        "exported": true,
+        "id": "snapshot",
+        "type": "map[uint256]uint256"
+      },
+      {
+        "exported": true,
+        "id": "deadline",
+        "type": "map[uint256]uint256"
+      },
+      {
+        "exported": true,
+        "id": "executed",
+        "type": "map[uint256]bool"
+      },
+      {
+        "exported": true,
+        "id": "canceled",
+        "type": "map[uint256]bool"
+      },
+      {
+        "exported": true,
+        "id": "forVotes",
+        "type": "map[uint256]uint256"
+      },
+      {
+        "exported": true,
+        "id": "againstVotes",
+        "type": "map[uint256]uint256"
+      },
+      {
+        "exported": true,
+        "id": "abstainVotes",
+        "type": "map[uint256]uint256"
+      },
+      {
+        "exported": true,
+        "id": "hasVoted",
+        "type": "map[uint256]map[address]bool"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "title": "Governor (subset): propose, vote, cancel, execute with simple counting"
+}

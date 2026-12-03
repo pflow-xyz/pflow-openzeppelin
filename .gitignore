@@ -3,3 +3,4 @@ cache/
 broadcast/
 .lake/
 lean/.lake/
+tools/explore/target/

@@ -1,0 +1,242 @@
+{
+  "net": "pflow/TimelockController",
+  "contract": "PflowTimelock",
+  "deploy_at": "timelock",
+  "artifact": "PflowTimelock.sol:PflowTimelock",
+  "constructor": [
+    {
+      "value_of_place": "minDelay",
+      "type": "uint256"
+    },
+    {
+      "holder_of_role": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
+    },
+    {
+      "holder_of_role": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63"
+    },
+    {
+      "holder_of_role": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "except_place": "timelock"
+    }
+  ],
+  "calls": {
+    "schedule": {
+      "sig": "schedule(address,uint256,bytes,bytes32,bytes32,uint256)",
+      "args": [
+        {
+          "const": "0x000000000000000000000000000000000000007a",
+          "type": "address"
+        },
+        {
+          "const": 0,
+          "type": "uint256"
+        },
+        {
+          "const": "0x",
+          "type": "bytes"
+        },
+        {
+          "const": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "type": "bytes32"
+        },
+        "id",
+        "delay"
+      ]
+    },
+    "execute": {
+      "sig": "execute(address,uint256,bytes,bytes32,bytes32)",
+      "args": [
+        {
+          "const": "0x000000000000000000000000000000000000007a",
+          "type": "address"
+        },
+        {
+          "const": 0,
+          "type": "uint256"
+        },
+        {
+          "const": "0x",
+          "type": "bytes"
+        },
+        "predecessor",
+        "id"
+      ]
+    },
+    "cancel": {
+      "sig": "cancel(bytes32)",
+      "args": [
+        "id"
+      ]
+    },
+    "updateDelay": {
+      "sig": "updateDelay(uint256)",
+      "args": [
+        "newDelay"
+      ]
+    },
+    "grantRole": {
+      "sig": "grantRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "revokeRole": {
+      "sig": "revokeRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "renounceRole": {
+      "sig": "renounceRole(bytes32,address)",
+      "args": [
+        "role",
+        "callerConfirmation"
+      ]
+    }
+  },
+  "places": {
+    "roles": {
+      "getter": "hasRole",
+      "keys": [
+        "bytes32",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "roleAdmin": {
+      "getter": "getRoleAdmin",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "bytes32"
+    },
+    "timestamps": {
+      "getter": "getTimestamp",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "uint256"
+    },
+    "minDelay": {
+      "getter": "getMinDelay",
+      "keys": [],
+      "val": "uint256"
+    }
+  },
+  "errors": {
+    "AccessControlUnauthorizedAccount": "IAccessControl",
+    "AccessControlBadConfirmation": "IAccessControl",
+    "TimelockUnexpectedOperationState": "TimelockController",
+    "TimelockInsufficientDelay": "TimelockController",
+    "TimelockUnexecutedPredecessor": "TimelockController",
+    "TimelockUnauthorizedCaller": "TimelockController"
+  },
+  "imports": [
+    "@openzeppelin/contracts/access/IAccessControl.sol",
+    "@openzeppelin/contracts/governance/TimelockController.sol"
+  ],
+  "divergences": [
+    {
+      "id": "noop-grant",
+      "when": {
+        "transition": "grantRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+    },
+    {
+      "id": "noop-revoke",
+      "when": {
+        "transition": "revokeRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "noop-renounce",
+      "when": {
+        "transition": "renounceRole",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "stale-read-binding",
+      "when": {
+        "violation": "guard_false",
+        "no_error": true,
+        "transition": "cancel"
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's cancel carries the timestamp it read (`current`) and refuses when it is stale. OZ's cancel(id) has no such argument; the refusal has no OZ counterpart and the step is not replayed."
+    },
+    {
+      "id": "stale-read-binding-execute",
+      "when": {
+        "violation": "guard_false",
+        "no_error": true,
+        "transition": "execute"
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "Same for execute's `current`."
+    },
+    {
+      "id": "stale-read-binding-updateDelay",
+      "when": {
+        "violation": "guard_false",
+        "no_error": true,
+        "transition": "updateDelay"
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "Same for updateDelay's `current` (the old delay)."
+    },
+    {
+      "id": "stale-derived-binding",
+      "when": {
+        "violation": "guard_false",
+        "no_error": true,
+        "transition": "schedule"
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's schedule carries `readyAt` and requires it to equal now + delay; OZ computes block.timestamp + delay itself, so a wrong `readyAt` cannot be sent."
+    },
+    {
+      "id": "int64-guard-arithmetic",
+      "when": {
+        "violation": "guard_error",
+        "transition": "schedule"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "now + delay leaves int64 in the net (a guard error); OZ adds in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+    }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/governance/TimelockController.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/access/AccessControl.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
+  ]
+}

@@ -1,4 +1,20 @@
 {
   "about": "Per net, per P-invariant (ids from conformance/<Name>.json): how far the claim is established. `checked` = held on every state of the bounded reachability graph the conformance traces were cut from and after every replayed step on real OpenZeppelin; `proved` = a Lean theorem, `lean` names it. Nothing is `proved` until a Lean file that builds says so; tools/export_graph.py refuses a `proved` entry whose theorem is not found in lean/.",
-  "invariants": {}
+  "invariants": {
+    "ERC20/totalSupply-balances": {
+      "status": "proved",
+      "lean": "PflowOz.sum_balances_eq_totalSupply",
+      "note": "every reachable state of the net's effect on balances and totalSupply, over any finite account set; lean/PflowOz/Token.lean, model checked against the net by tools/check_lean_model.py"
+    },
+    "ERC2612/totalSupply-balances": {
+      "status": "proved",
+      "lean": "PflowOz.sum_balances_eq_totalSupply",
+      "note": "every reachable state of the net's effect on balances and totalSupply, over any finite account set; lean/PflowOz/Token.lean, model checked against the net by tools/check_lean_model.py"
+    },
+    "ERC1363/totalSupply-balances": {
+      "status": "proved",
+      "lean": "PflowOz.sum_balances_eq_totalSupply",
+      "note": "every reachable state of the net's effect on balances and totalSupply, over any finite account set; lean/PflowOz/Token.lean, model checked against the net by tools/check_lean_model.py"
+    }
+  }
 }

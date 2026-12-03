@@ -33,7 +33,7 @@ ctx = {
 def lean_has(theorem):
     d = root / "lean"
     if not d.exists(): return False
-    pat = re.compile(r"\b(theorem|lemma)\s+" + re.escape(theorem) + r"\b")
+    pat = re.compile(r"\b(theorem|lemma)\s+" + re.escape(theorem.split(".")[-1]) + r"\b")   # declared inside `namespace`
     return any(pat.search(p.read_text()) for p in d.rglob("*.lean") if ".lake" not in p.parts)
 
 def main():

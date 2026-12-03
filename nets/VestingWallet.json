@@ -1,0 +1,249 @@
+{
+  "id": "pflow/VestingWallet",
+  "includes": [
+    {
+      "links": [],
+      "standard": "pflow/Ownable"
+    }
+  ],
+  "provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 finance/VestingWallet.sol and VestingWalletCliff.sol: schedule, release, ownership"
+  ],
+  "refs": [
+    "https://docs.openzeppelin.com/contracts/5.x/api/finance#VestingWallet"
+  ],
+  "schema": {
+    "actions": [
+      {
+        "event_bindings": {
+          "to": "address(0)",
+          "value": "amount"
+        },
+        "event_id": "Transfer",
+        "guard": "amount >= 0",
+        "id": "fund"
+      },
+      {
+        "bindings": [
+          {
+            "call": "block.timestamp",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "event_bindings": {
+          "amount": "amount"
+        },
+        "event_id": "ERC20Released",
+        "guard": "to == owner && ((now < cliff && amount == 0) || (now >= start + duration && amount == walletBalance) || (now >= cliff && now < start + duration && amount == (walletBalance + released) * (now - start) / duration - released))",
+        "id": "release"
+      },
+      {
+        "access": "onlyOwner",
+        "errors": [
+          {
+            "args": [
+              "address(0)"
+            ],
+            "clause": 1,
+            "error": "OwnableInvalidOwner"
+          }
+        ],
+        "event_bindings": {
+          "newOwner": "newOwner",
+          "previousOwner": "caller"
+        },
+        "event_id": "OwnershipTransferred",
+        "guard": "newOwner != address(0)",
+        "id": "transferOwnership"
+      },
+      {
+        "access": "onlyOwner",
+        "event_bindings": {
+          "newOwner": "address(0)",
+          "previousOwner": "caller"
+        },
+        "event_id": "OwnershipTransferred",
+        "id": "renounceOwnership"
+      }
+    ],
+    "arcs": [
+      {
+        "source": "fund",
+        "target": "walletBalance",
+        "value": "amount"
+      },
+      {
+        "source": "fund",
+        "target": "totalFunded",
+        "value": "amount"
+      },
+      {
+        "source": "walletBalance",
+        "target": "release",
+        "value": "amount"
+      },
+      {
+        "source": "release",
+        "target": "released",
+        "value": "amount"
+      },
+      {
+        "keys": [
+          "to"
+        ],
+        "source": "release",
+        "target": "balances",
+        "value": "amount"
+      },
+      {
+        "source": "owner",
+        "target": "transferOwnership"
+      },
+      {
+        "source": "transferOwnership",
+        "target": "owner",
+        "value": "newOwner"
+      },
+      {
+        "source": "owner",
+        "target": "renounceOwnership"
+      }
+    ],
+    "errors": [
+      {
+        "id": "OwnableUnauthorizedAccount",
+        "parameters": [
+          {
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "signature": "OwnableUnauthorizedAccount(address)"
+      },
+      {
+        "id": "OwnableInvalidOwner",
+        "parameters": [
+          {
+            "name": "owner",
+            "type": "address"
+          }
+        ],
+        "signature": "OwnableInvalidOwner(address)"
+      }
+    ],
+    "events": [
+      {
+        "id": "OwnershipTransferred",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "previousOwner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "signature": "OwnershipTransferred(address,address)"
+      },
+      {
+        "id": "ERC20Released",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "signature": "ERC20Released(uint256)"
+      },
+      {
+        "id": "Transfer",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "signature": "Transfer(address,uint256)"
+      }
+    ],
+    "genesis": [
+      {
+        "name": "beneficiary",
+        "type": "address"
+      },
+      {
+        "name": "start",
+        "type": "uint256"
+      },
+      {
+        "name": "duration",
+        "type": "uint256"
+      },
+      {
+        "name": "cliff",
+        "type": "uint256"
+      }
+    ],
+    "name": "VestingWallet",
+    "states": [
+      {
+        "exported": true,
+        "id": "owner",
+        "initial": "$beneficiary",
+        "type": "address"
+      },
+      {
+        "exported": true,
+        "id": "walletBalance",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "released",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "totalFunded",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "balances",
+        "type": "map[address]uint256"
+      },
+      {
+        "exported": true,
+        "id": "start",
+        "initial": "$start",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "duration",
+        "initial": "$duration",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "cliff",
+        "initial": "$cliff",
+        "type": "uint256"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "title": "VestingWallet (+Cliff): linear token vesting to a beneficiary"
+}

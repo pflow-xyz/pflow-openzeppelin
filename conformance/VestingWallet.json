@@ -1,0 +1,5185 @@
+{
+  "conformance_version": 6,
+  "initial_markings": [
+    {
+      "marking": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "net": "pflow/VestingWallet"
+    }
+  ],
+  "invariants": [
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "released-balances",
+      "net": "pflow/VestingWallet",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "released",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "balances",
+          "weight": -1
+        }
+      ],
+      "text": "sum(released) - sum(balances) == 0",
+      "total": 0
+    },
+    {
+      "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+      "id": "walletBalance+released-totalFunded",
+      "net": "pflow/VestingWallet",
+      "terms": [
+        {
+          "agg": "sum",
+          "place": "walletBalance",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "released",
+          "weight": 1
+        },
+        {
+          "agg": "sum",
+          "place": "totalFunded",
+          "weight": -1
+        }
+      ],
+      "text": "sum(walletBalance) + sum(released) - sum(totalFunded) == 0",
+      "total": 0
+    }
+  ],
+  "invariants_refuted": [],
+  "net": "pflow/VestingWallet",
+  "trace_bounds": [
+    {
+      "complete": false,
+      "coverage_keys": 120,
+      "coverage_keys_hit": 120,
+      "edges": 48019,
+      "invariants_checked": 672,
+      "net": "pflow/VestingWallet",
+      "outcomes_missing": [],
+      "roots": 4,
+      "states": 336,
+      "steps": 95,
+      "tier": "small",
+      "traces": 11,
+      "valid_edges": 15491,
+      "valid_edges_not_a_call": 796
+    },
+    {
+      "complete": false,
+      "coverage_keys": 193,
+      "coverage_keys_hit": 192,
+      "edges": 16452,
+      "invariants_checked": 304,
+      "net": "pflow/VestingWallet",
+      "outcomes_missing": [],
+      "roots": 4,
+      "states": 152,
+      "steps": 162,
+      "tier": "edge",
+      "traces": 14,
+      "valid_edges": 4294,
+      "valid_edges_not_a_call": 268
+    }
+  ],
+  "traces": [
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/probe-funded",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 11,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 4,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 8,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 20
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 8,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 14,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 12
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 12,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 12,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 24
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 24,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 13,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/probe-new-owner",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/probe-renounced",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "renounceOwnership"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 2,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 100,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 1,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": -1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 17,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/funded/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 10,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/funded/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 10,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 19,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 10,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 14,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 17,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 14
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 14,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 3
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": -8,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 13,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/funded/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/new-owner/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 10,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/new-owner/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 10,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 19,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 19,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 15,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 10
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 10,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 7
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": -6,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/new-owner/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/renounced/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/small/renounced/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 19,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 10,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 10,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 15,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 10
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 10,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 7
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": -6,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        }
+      ],
+      "tier": "small"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/probe-funded",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 11,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 4,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 8,
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 20
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 8,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 14,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 12
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 12,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 12
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 12,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 24
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 24,
+            "start": 10,
+            "totalFunded": 24,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 13,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/probe-new-owner",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/probe-renounced",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1000,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 0,
+            "walletBalance": 0
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 9223372036854775807
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1000,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 9223372036854775807
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000b0",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_error"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 1,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": -1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 1
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 1,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 9223372036854775806
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 9223372036854775807
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 9223372036854775807,
+            "start": 10,
+            "totalFunded": 9223372036854775807,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/03",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 1
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 1
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 1,
+            "start": 10,
+            "totalFunded": 1,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/04",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 9223372036854775806,
+            "walletBalance": 9223372036854775806
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 9223372036854775806,
+            "walletBalance": 9223372036854775806
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 9223372036854775806
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 9223372036854775806,
+            "start": 10,
+            "totalFunded": 9223372036854775806,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/funded/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 10,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/funded/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 4,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 13
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 3,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 20,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 5
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 5,
+            "start": 10,
+            "totalFunded": 20,
+            "walletBalance": 15
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/funded/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": -12,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000a1": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 1,
+              "0x00000000000000000000000000000000000000a1": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 17,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/new-owner/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 10,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/new-owner/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1000,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 2,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 4,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 13
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 3,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 4
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 4,
+            "start": 10,
+            "totalFunded": 20,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 5
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 5,
+            "start": 10,
+            "totalFunded": 20,
+            "walletBalance": 15
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/new-owner/02",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x00000000000000000000000000000000000000c3": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": -12,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 12,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/new-owner/03",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000c3",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/renounced/00",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "renounceOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 0,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 0,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 16
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 16,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        }
+      ],
+      "tier": "edge"
+    },
+    {
+      "initial": {
+        "balances": {},
+        "cliff": 12,
+        "duration": 8,
+        "owner": "0x00000000000000000000000000000000000000a1",
+        "released": 0,
+        "start": 10,
+        "totalFunded": 0,
+        "walletBalance": 0
+      },
+      "name": "VestingWallet/edge/renounced/01",
+      "net": "pflow/VestingWallet",
+      "steps": [
+        {
+          "bindings": {
+            "amount": 16,
+            "caller": "0x00000000000000000000000000000000000000b0"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x00000000000000000000000000000000000000a1",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 16,
+            "walletBalance": 16
+          },
+          "transition": "renounceOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 0,
+            "to": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "walletBalance",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000c3",
+            "now": 18,
+            "to": "0x00000000000000000000000000000000000000c3"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775806,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 10,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "release",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableUnauthorizedAccount",
+            "valid": false,
+            "violation": "unauthorized"
+          },
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "caller": "0x0000000000000000000000000000000000000000",
+            "newOwner": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "transferOwnership",
+            "error": "OwnableInvalidOwner",
+            "valid": false,
+            "violation": "guard_false"
+          },
+          "not_a_call": [
+            "zero_caller"
+          ],
+          "transition": "transferOwnership"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {},
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 0,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 17
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 17,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 1000,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 17
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 17,
+            "start": 10,
+            "totalFunded": 17,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 9223372036854775807,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "at": "totalFunded",
+            "valid": false,
+            "violation": "overflow"
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": -13,
+            "caller": "0x00000000000000000000000000000000000000b0",
+            "now": 12,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "at": "amount",
+            "valid": false,
+            "violation": "malformed_bindings"
+          },
+          "not_a_call": [
+            "negative_uint"
+          ],
+          "transition": "release"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 17
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 17,
+            "start": 10,
+            "totalFunded": 18,
+            "walletBalance": 1
+          },
+          "transition": "fund"
+        },
+        {
+          "bindings": {
+            "amount": 1,
+            "caller": "0x00000000000000000000000000000000000000a1",
+            "now": 18,
+            "to": "0x0000000000000000000000000000000000000000"
+          },
+          "expect": {
+            "valid": true
+          },
+          "marking": {
+            "balances": {
+              "0x0000000000000000000000000000000000000000": 18
+            },
+            "cliff": 12,
+            "duration": 8,
+            "owner": "0x0000000000000000000000000000000000000000",
+            "released": 18,
+            "start": 10,
+            "totalFunded": 18,
+            "walletBalance": 0
+          },
+          "transition": "release"
+        }
+      ],
+      "tier": "edge"
+    }
+  ]
+}

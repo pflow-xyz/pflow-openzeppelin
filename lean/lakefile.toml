@@ -1,0 +1,8 @@
+name = "PflowOz"
+version = "0.1.0"
+description = "Lean 4 proofs of the P-invariants of the pflow nets for OpenZeppelin contracts. Core Lean only, no Mathlib."
+license = "MIT"
+defaultTargets = ["PflowOz"]
+
+[[lean_lib]]
+name = "PflowOz"

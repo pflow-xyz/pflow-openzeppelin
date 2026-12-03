@@ -245,8 +245,8 @@
    "@type": "oz:Invariant",
    "label": "sum(totalSupply) - sum(balances) == 0",
    "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
-   "oz:evidence": "15 conformance traces on real OpenZeppelin, every step",
-   "oz:status": "checked",
+   "oz:evidence": "PflowOz.sum_balances_eq_totalSupply",
+   "oz:status": "proved",
    "oz:total": 0
   },
   {
@@ -1989,8 +1989,8 @@
    "@type": "oz:Invariant",
    "label": "sum(totalSupply) - sum(balances) == 0",
    "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
-   "oz:evidence": "16 conformance traces on real OpenZeppelin, every step",
-   "oz:status": "checked",
+   "oz:evidence": "PflowOz.sum_balances_eq_totalSupply",
+   "oz:status": "proved",
    "oz:total": 0
   },
   {
@@ -2351,8 +2351,8 @@
    "@type": "oz:Invariant",
    "label": "sum(totalSupply) - sum(balances) == 0",
    "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
-   "oz:evidence": "15 conformance traces on real OpenZeppelin, every step",
-   "oz:status": "checked",
+   "oz:evidence": "PflowOz.sum_balances_eq_totalSupply",
+   "oz:status": "proved",
    "oz:total": 0
   },
   {
@@ -2451,6 +2451,997 @@
    "oz:stepsInTraces": 119,
    "oz:stepsReplayed": 119,
    "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC1363.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:roles",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:minDelay",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timelock"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:schedule",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:execute",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:cancel",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:updateDelay",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/TimelockController#transition:renounceRole"
+   ],
+   "label": "pflow/TimelockController",
+   "oz:provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 governance/TimelockController.sol: state machine, errors, check order"
+   ],
+   "schema:name": "pflow/TimelockController"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps",
+   "@type": "oz:Place",
+   "label": "timestamps",
+   "oz:type": "map[bytes32]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#place:minDelay",
+   "@type": "oz:Place",
+   "label": "minDelay",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#place:timelock",
+   "@type": "oz:Place",
+   "label": "timelock",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:schedule",
+   "@type": "oz:Transition",
+   "label": "schedule",
+   "oz:access": "onlyRole(PROPOSER_ROLE)",
+   "oz:guard": "timestamps[id] == 0 && delay >= minDelay && readyAt == now + delay",
+   "oz:ozError": [
+    "TimelockInsufficientDelay",
+    "TimelockUnexpectedOperationState"
+   ],
+   "oz:solidity": "schedule(address,uint256,bytes,bytes32,bytes32,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:execute",
+   "@type": "oz:Transition",
+   "label": "execute",
+   "oz:guard": "(hasRole(EXECUTOR_ROLE, address(0)) || hasRole(EXECUTOR_ROLE, caller)) && timestamps[id] > 1 && timestamps[id] <= now && (predecessor == \"0x0000000000000000000000000000000000000000000000000000000000000000\" || timestamps[predecessor] == 1) && current == timestamps[id]",
+   "oz:ozError": [
+    "AccessControlUnauthorizedAccount",
+    "TimelockUnexecutedPredecessor",
+    "TimelockUnexpectedOperationState"
+   ],
+   "oz:solidity": "execute(address,uint256,bytes,bytes32,bytes32)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:cancel",
+   "@type": "oz:Transition",
+   "label": "cancel",
+   "oz:access": "onlyRole(CANCELLER_ROLE)",
+   "oz:guard": "timestamps[id] > 1 && current == timestamps[id]",
+   "oz:ozError": [
+    "TimelockUnexpectedOperationState"
+   ],
+   "oz:solidity": "cancel(bytes32)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:timestamps"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:updateDelay",
+   "@type": "oz:Transition",
+   "label": "updateDelay",
+   "oz:guard": "caller == timelock && current == minDelay",
+   "oz:ozError": [
+    "TimelockUnauthorizedCaller"
+   ],
+   "oz:solidity": "updateDelay(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:minDelay"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:minDelay"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/TimelockController#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/TimelockController#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 8,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 7,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 6,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 9,
+   "oz:what": "The net's cancel carries the timestamp it read (`current`) and refuses when it is stale. OZ's cancel(id) has no such argument; the refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding-execute",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding-execute",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 8,
+   "oz:what": "Same for execute's `current`."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding-updateDelay",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding-updateDelay",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 8,
+   "oz:what": "Same for updateDelay's `current` (the old delay)."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 8,
+   "oz:what": "The net's schedule carries `readyAt` and requires it to equal now + delay; OZ computes block.timestamp + delay itself, so a wrong `readyAt` cannot be sent."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:int64-guard-arithmetic",
+   "@type": "oz:Divergence",
+   "label": "int64-guard-arithmetic",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 7,
+   "oz:what": "now + delay leaves int64 in the net (a guard error); OZ adds in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/TimelockController.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "TimelockController.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/TimelockController.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/TimelockController",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding-execute",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-read-binding-updateDelay",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:stale-derived-binding",
+    "https://ontology.pflow.xyz/oz/formalization/TimelockController#divergence:int64-guard-arithmetic"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/TimelockController.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "TimelockController: pflow net as the spec for OpenZeppelin TimelockController",
+   "models": "https://ontology.pflow.xyz/oz/net/TimelockController",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowTimelock.sol",
+   "oz:conformanceTraces": 69,
+   "oz:mutants": 8,
+   "oz:stepsInTraces": 364,
+   "oz:stepsReplayed": 364,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/TimelockController.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/Ownable"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#invariant:released-balances",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#invariant:walletBalance+released-totalFunded"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:owner",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:walletBalance",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:released",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:totalFunded",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:balances",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:start",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:duration",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:cliff"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:fund",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:release",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:transferOwnership",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:renounceOwnership"
+   ],
+   "label": "pflow/VestingWallet",
+   "oz:provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 finance/VestingWallet.sol and VestingWalletCliff.sol: schedule, release, ownership"
+   ],
+   "schema:name": "pflow/VestingWallet"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:owner",
+   "@type": "oz:Place",
+   "label": "owner",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:walletBalance",
+   "@type": "oz:Place",
+   "label": "walletBalance",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:released",
+   "@type": "oz:Place",
+   "label": "released",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:totalFunded",
+   "@type": "oz:Place",
+   "label": "totalFunded",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:start",
+   "@type": "oz:Place",
+   "label": "start",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:duration",
+   "@type": "oz:Place",
+   "label": "duration",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#place:cliff",
+   "@type": "oz:Place",
+   "label": "cliff",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:fund",
+   "@type": "oz:Transition",
+   "label": "fund",
+   "oz:guard": "amount >= 0",
+   "oz:ozError": [],
+   "oz:solidity": "fund(uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:totalFunded",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:walletBalance"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:release",
+   "@type": "oz:Transition",
+   "label": "release",
+   "oz:guard": "to == owner && ((now < cliff && amount == 0) || (now >= start + duration && amount == walletBalance) || (now >= cliff && now < start + duration && amount == (walletBalance + released) * (now - start) / duration - released))",
+   "oz:ozError": [],
+   "oz:solidity": "releaseToken()",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:walletBalance"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:balances",
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:released"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:transferOwnership",
+   "@type": "oz:Transition",
+   "label": "transferOwnership",
+   "oz:access": "onlyOwner",
+   "oz:guard": "newOwner != address(0)",
+   "oz:ozError": [
+    "OwnableInvalidOwner"
+   ],
+   "oz:solidity": "transferOwnership(address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:owner"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:owner"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#transition:renounceOwnership",
+   "@type": "oz:Transition",
+   "label": "renounceOwnership",
+   "oz:access": "onlyOwner",
+   "oz:ozError": [],
+   "oz:solidity": "renounceOwnership()",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/VestingWallet#place:owner"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#invariant:released-balances",
+   "@type": "oz:Invariant",
+   "label": "sum(released) - sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "31 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/VestingWallet#invariant:walletBalance+released-totalFunded",
+   "@type": "oz:Invariant",
+   "label": "sum(walletBalance) + sum(released) - sum(totalFunded) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "31 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:clock-went-backwards",
+   "@type": "oz:Divergence",
+   "label": "clock-went-backwards",
+   "oz:ozBehaviour": "{\"panic\": 17}",
+   "oz:stepsExercised": 2,
+   "oz:what": "The clock is a free binding in the net, so a step can run at a time before an earlier release: the vested amount is then below what was already released. The net's guard cannot subtract (guard error, seen as a refused claimed amount); OZ's `vested - released` is checked arithmetic and panics (0x11). On a real chain block.timestamp never decreases, so this is a property of the net's clock, not of OZ."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 32,
+   "oz:what": "The net's release carries the amount (`amount`) and the recipient (`to`) and the guard pins them to OZ's formula and the owner; a wrong claim is refused. OZ's release(token) takes neither: it computes both, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:release-to-zero-owner",
+   "@type": "oz:Divergence",
+   "label": "release-to-zero-owner",
+   "oz:ozBehaviour": "{\"revert\": \"ERC20InvalidReceiver\"}",
+   "oz:stepsExercised": 10,
+   "oz:what": "After renounceOwnership the owner is address(0). The net lets release credit balances[address(0)]; the ERC-20 refuses a transfer to the zero address (ERC20InvalidReceiver), so OZ's release reverts and the vested tokens stay in the wallet. Only a release with a non-zero amount differs, but the rule claims any."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:int64-guard-arithmetic",
+   "@type": "oz:Divergence",
+   "label": "int64-guard-arithmetic",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 1,
+   "oz:what": "(walletBalance + released) * (now - start) leaves int64 in the net (a guard error); OZ multiplies in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 9,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. The trace ends here."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWallet.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "VestingWallet.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWallet.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWalletCliff.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "VestingWalletCliff.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWalletCliff.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "Ownable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/VestingWallet",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:clock-went-backwards",
+    "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:stale-derived-binding",
+    "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:release-to-zero-owner",
+    "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:int64-guard-arithmetic",
+    "https://ontology.pflow.xyz/oz/formalization/VestingWallet#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWallet.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/finance/VestingWalletCliff.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+   ],
+   "label": "VestingWallet: pflow net as the spec for OpenZeppelin VestingWallet",
+   "models": "https://ontology.pflow.xyz/oz/net/VestingWallet",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowVestingWallet.sol",
+   "oz:conformanceTraces": 31,
+   "oz:mutants": 7,
+   "oz:stepsInTraces": 175,
+   "oz:stepsReplayed": 166,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/VestingWallet.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter",
+   "@type": "oz:Net",
+   "composes": [],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:shares",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+balances",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+released",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+totalReleased"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:payee1",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:payee2",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:shares",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalShares",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:walletBalance",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalFunded",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalReleased",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:released",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:balances"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#transition:fund",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#transition:release"
+   ],
+   "label": "pflow/PaymentSplitter",
+   "oz:provenance": [
+    "OpenZeppelin Contracts v4.9.6 (MIT), commit dc44c9f1a4c3b10af99492eed84f83ed244203f6, finance/PaymentSplitter.sol: release, shares, errors. Removed upstream in v5.0."
+   ],
+   "schema:name": "pflow/PaymentSplitter"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:payee1",
+   "@type": "oz:Place",
+   "label": "payee1",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:payee2",
+   "@type": "oz:Place",
+   "label": "payee2",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:shares",
+   "@type": "oz:Place",
+   "label": "shares",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalShares",
+   "@type": "oz:Place",
+   "label": "totalShares",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:walletBalance",
+   "@type": "oz:Place",
+   "label": "walletBalance",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalFunded",
+   "@type": "oz:Place",
+   "label": "totalFunded",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalReleased",
+   "@type": "oz:Place",
+   "label": "totalReleased",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:released",
+   "@type": "oz:Place",
+   "label": "released",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#transition:fund",
+   "@type": "oz:Transition",
+   "label": "fund",
+   "oz:guard": "amount >= 0",
+   "oz:ozError": [],
+   "oz:solidity": "fund(uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalFunded",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:walletBalance"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#transition:release",
+   "@type": "oz:Transition",
+   "label": "release",
+   "oz:guard": "payment == (walletBalance + totalReleased) * shares[account] / totalShares - released[account] && shares[account] > 0 && payment != 0",
+   "oz:ozError": [
+    "RequireNoShares",
+    "RequireNotDue"
+   ],
+   "oz:solidity": "releaseToken(address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:shares",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:walletBalance"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:balances",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:released",
+    "https://ontology.pflow.xyz/oz/net/PaymentSplitter#place:totalReleased"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:shares",
+   "@type": "oz:Invariant",
+   "label": "sum(shares) == 4",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "18 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 4
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+balances",
+   "@type": "oz:Invariant",
+   "label": "sum(walletBalance) - sum(totalFunded) + sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "18 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+released",
+   "@type": "oz:Invariant",
+   "label": "sum(walletBalance) - sum(totalFunded) + sum(released) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "18 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/PaymentSplitter#invariant:walletBalance-totalFunded+totalReleased",
+   "@type": "oz:Invariant",
+   "label": "sum(walletBalance) - sum(totalFunded) + sum(totalReleased) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "18 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 20,
+   "oz:what": "The net's release carries the payment and the guard pins it to OZ's formula; a wrong claim is refused. OZ's release(token, account) takes no amount, it computes it, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:int64-guard-arithmetic",
+   "@type": "oz:Divergence",
+   "label": "int64-guard-arithmetic",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "(walletBalance + totalReleased) * shares leaves int64 in the net (a guard error); OZ multiplies in uint256 and succeeds. The trace ends: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 5,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. The trace ends here."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/finance/PaymentSplitter.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "PaymentSplitter.sol",
+   "oz:commit": "dc44c9f1a4c3b10af99492eed84f83ed244203f6",
+   "oz:tag": "v4.9.6",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/finance/PaymentSplitter.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:stale-derived-binding",
+    "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:int64-guard-arithmetic",
+    "https://ontology.pflow.xyz/oz/formalization/PaymentSplitter#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/finance/PaymentSplitter.sol"
+   ],
+   "label": "PaymentSplitter: pflow net as the spec for OpenZeppelin PaymentSplitter",
+   "models": "https://ontology.pflow.xyz/oz/net/PaymentSplitter",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowPaymentSplitter.sol",
+   "oz:conformanceTraces": 18,
+   "oz:mutants": 7,
+   "oz:stepsInTraces": 110,
+   "oz:stepsReplayed": 110,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/PaymentSplitter.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor",
+   "@type": "oz:Net",
+   "composes": [],
+   "hasInvariant": [],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:votingDelay",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:votingPeriod",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:proposalThreshold",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:quorumVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:proposer",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:deadline",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:executed",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:canceled",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:forVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:againstVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:abstainVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:hasVoted"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/Governor#transition:propose",
+    "https://ontology.pflow.xyz/oz/net/Governor#transition:castVote",
+    "https://ontology.pflow.xyz/oz/net/Governor#transition:cancel",
+    "https://ontology.pflow.xyz/oz/net/Governor#transition:execute"
+   ],
+   "label": "pflow/Governor",
+   "oz:provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 governance/Governor.sol, extensions/GovernorCountingSimple.sol, GovernorSettings.sol, GovernorVotes.sol: state function, check order, errors"
+   ],
+   "schema:name": "pflow/Governor"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:votingDelay",
+   "@type": "oz:Place",
+   "label": "votingDelay",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:votingPeriod",
+   "@type": "oz:Place",
+   "label": "votingPeriod",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:proposalThreshold",
+   "@type": "oz:Place",
+   "label": "proposalThreshold",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:quorumVotes",
+   "@type": "oz:Place",
+   "label": "quorumVotes",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:proposer",
+   "@type": "oz:Place",
+   "label": "proposer",
+   "oz:type": "map[uint256]address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot",
+   "@type": "oz:Place",
+   "label": "snapshot",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:deadline",
+   "@type": "oz:Place",
+   "label": "deadline",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:executed",
+   "@type": "oz:Place",
+   "label": "executed",
+   "oz:type": "map[uint256]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:canceled",
+   "@type": "oz:Place",
+   "label": "canceled",
+   "oz:type": "map[uint256]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:forVotes",
+   "@type": "oz:Place",
+   "label": "forVotes",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:againstVotes",
+   "@type": "oz:Place",
+   "label": "againstVotes",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:abstainVotes",
+   "@type": "oz:Place",
+   "label": "abstainVotes",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#place:hasVoted",
+   "@type": "oz:Place",
+   "label": "hasVoted",
+   "oz:type": "map[uint256]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#transition:propose",
+   "@type": "oz:Transition",
+   "label": "propose",
+   "oz:guard": "(proposalThreshold == 0 || proposerVotes >= proposalThreshold) && snapshot[id] == 0 && snapNew == now + votingDelay && deadNew == snapNew + votingPeriod",
+   "oz:ozError": [
+    "GovernorInsufficientProposerVotes",
+    "GovernorUnexpectedProposalState"
+   ],
+   "oz:solidity": "pPropose(uint256,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:deadline",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:proposer",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#transition:castVote",
+   "@type": "oz:Transition",
+   "label": "castVote",
+   "oz:guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now > snapshot[id] && now <= deadline[id] && !hasVoted[id][caller] && support <= 2 && ((support == 0 && wAgainst == weight && wFor == 0 && wAbstain == 0) || (support == 1 && wFor == weight && wAgainst == 0 && wAbstain == 0) || (support == 2 && wAbstain == weight && wFor == 0 && wAgainst == 0))",
+   "oz:ozError": [
+    "GovernorAlreadyCastVote",
+    "GovernorInvalidVoteType",
+    "GovernorNonexistentProposal",
+    "GovernorUnexpectedProposalState"
+   ],
+   "oz:solidity": "pVote(uint256,uint8,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:abstainVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:againstVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:forVotes",
+    "https://ontology.pflow.xyz/oz/net/Governor#place:hasVoted"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#transition:cancel",
+   "@type": "oz:Transition",
+   "label": "cancel",
+   "oz:guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now <= snapshot[id] && caller == proposer[id]",
+   "oz:ozError": [
+    "GovernorNonexistentProposal",
+    "GovernorOnlyProposer",
+    "GovernorUnexpectedProposalState"
+   ],
+   "oz:solidity": "pCancel(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:canceled"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Governor#transition:execute",
+   "@type": "oz:Transition",
+   "label": "execute",
+   "oz:guard": "snapshot[id] > 0 && !executed[id] && !canceled[id] && now > deadline[id] && quorumVotes <= forVotes[id] + abstainVotes[id] && forVotes[id] > againstVotes[id]",
+   "oz:ozError": [
+    "GovernorNonexistentProposal",
+    "GovernorUnexpectedProposalState"
+   ],
+   "oz:solidity": "pExecute(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:snapshot"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/Governor#place:executed"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:support-wider-than-uint8",
+   "@type": "oz:Divergence",
+   "label": "support-wider-than-uint8",
+   "oz:ozBehaviour": "{\"empty_revert\": true}",
+   "oz:stepsExercised": 5,
+   "oz:what": "The net's `support` is an integer; OZ's castVote takes a uint8. A value above 255 does not fit: the ABI decoder reverts with no data before any check runs, where the net applies its own order and names an error (or accepts nothing). Any other value above 2 is GovernorInvalidVoteType in both."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 26,
+   "oz:what": "The net's propose and castVote carry values OZ computes itself (the snapshot and deadline, and the weight split into For / Against / Abstain) and the guard pins them; a wrong claim is refused. OZ's functions take none of them, so a wrong claim cannot be sent and the refusal has no OZ counterpart."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 9,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256 (uint48 / uint32 for the schedule). A vote weight past int64 max is the net's overflow, OZ's success. The trace ends here."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:int64-guard-arithmetic",
+   "@type": "oz:Divergence",
+   "label": "int64-guard-arithmetic",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 0,
+   "oz:what": "Guard arithmetic (now + votingDelay, snapshot + votingPeriod, forVotes + abstainVotes) leaves int64 in the net; OZ adds in uint256. The trace ends here."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/Governor.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "Governor.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/Governor.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorCountingSimple.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "GovernorCountingSimple.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorCountingSimple.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorSettings.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "GovernorSettings.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorSettings.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorVotes.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "GovernorVotes.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorVotes.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Governor",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:support-wider-than-uint8",
+    "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:stale-derived-binding",
+    "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:int64-bound",
+    "https://ontology.pflow.xyz/oz/formalization/Governor#divergence:int64-guard-arithmetic"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/Governor.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorCountingSimple.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorSettings.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/governance/extensions/GovernorVotes.sol"
+   ],
+   "label": "Governor: pflow net as the spec for OpenZeppelin Governor",
+   "models": "https://ontology.pflow.xyz/oz/net/Governor",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowGovernor.sol",
+   "oz:conformanceTraces": 70,
+   "oz:mutants": 9,
+   "oz:stepsInTraces": 488,
+   "oz:stepsReplayed": 476,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/Governor.md"
   }
  ]
 }

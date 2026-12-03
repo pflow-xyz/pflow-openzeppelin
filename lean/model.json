@@ -1,0 +1,14 @@
+{
+  "about": "What lean/PflowOz/Token.lean formalizes: the net's effect on `balances` and `totalSupply`, by transition. tools/check_lean_model.py checks it against the arcs in nets/<Name>.json, so the Lean model cannot drift from the net unnoticed. `move`: -v on balances[src] (arc balances->t keyed `src`), +v on balances[dst]. `mint`: +v on balances[dst] and on totalSupply. `burn`: -v on balances[src] and on totalSupply. Transitions not listed touch neither place.",
+  "places": ["balances", "totalSupply"],
+  "theorem": "PflowOz.sum_balances_eq_totalSupply",
+  "nets": ["ERC20", "ERC2612", "ERC1363"],
+  "transitions": {
+    "transfer":            {"kind": "move", "src": "caller", "dst": "to",  "v": "value"},
+    "transferFrom":        {"kind": "move", "src": "from",   "dst": "to",  "v": "value"},
+    "transferAndCall":     {"kind": "move", "src": "caller", "dst": "to",  "v": "value"},
+    "transferFromAndCall": {"kind": "move", "src": "from",   "dst": "to",  "v": "value"},
+    "mint":                {"kind": "mint", "dst": "to", "v": "amount"},
+    "burn":                {"kind": "burn", "src": "caller", "v": "value"}
+  }
+}

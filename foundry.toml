@@ -10,9 +10,11 @@ optimizer_runs = 200
 remappings = [
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
   "forge-std/=lib/forge-std/src/",
+  # PaymentSplitter was removed in OZ v5.0; it is modelled from v4.9.6, a second pinned submodule
+  "oz49/=lib/openzeppelin-contracts-4.9/contracts/",
 ]
 # The generated trace tests are deterministic; nothing is fuzzed.
-fs_permissions = [{ access = "read", path = "./conformance" }]
+fs_permissions = [{ access = "read", path = "./conformance" }, { access = "read", path = "./out" }]
 
 [fuzz]
 runs = 256

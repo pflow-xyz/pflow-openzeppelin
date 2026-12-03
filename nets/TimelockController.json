@@ -1,0 +1,552 @@
+{
+  "id": "pflow/TimelockController",
+  "includes": [
+    {
+      "links": [],
+      "standard": "pflow/AccessControl"
+    }
+  ],
+  "provenance": [
+    "OpenZeppelin Contracts v5.1.0 (MIT), commit 69c8def5f222ff96f2b5beff05dfba996368aa79 governance/TimelockController.sol: state machine, errors, check order"
+  ],
+  "refs": [
+    "https://docs.openzeppelin.com/contracts/5.x/api/governance#TimelockController"
+  ],
+  "schema": {
+    "actions": [
+      {
+        "access": "onlyRole(PROPOSER_ROLE)",
+        "bindings": [
+          {
+            "call": "block.timestamp",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "id",
+              "bytes32(1)"
+            ],
+            "clause": 1,
+            "error": "TimelockUnexpectedOperationState"
+          },
+          {
+            "args": [
+              "delay",
+              "minDelay"
+            ],
+            "clause": 2,
+            "error": "TimelockInsufficientDelay"
+          }
+        ],
+        "event_bindings": {
+          "delay": "delay",
+          "id": "id",
+          "index": "0",
+          "predecessor": "predecessor"
+        },
+        "event_id": "CallScheduled",
+        "guard": "timestamps[id] == 0 && delay >= minDelay && readyAt == now + delay",
+        "id": "schedule"
+      },
+      {
+        "bindings": [
+          {
+            "call": "block.timestamp",
+            "name": "now",
+            "source": "clock",
+            "type": "uint256"
+          }
+        ],
+        "errors": [
+          {
+            "args": [
+              "caller",
+              "EXECUTOR_ROLE"
+            ],
+            "clause": 1,
+            "error": "AccessControlUnauthorizedAccount"
+          },
+          {
+            "args": [
+              "id",
+              "bytes32(4)"
+            ],
+            "clause": 2,
+            "error": "TimelockUnexpectedOperationState"
+          },
+          {
+            "args": [
+              "id",
+              "bytes32(4)"
+            ],
+            "clause": 3,
+            "error": "TimelockUnexpectedOperationState"
+          },
+          {
+            "args": [
+              "predecessor"
+            ],
+            "clause": 4,
+            "error": "TimelockUnexecutedPredecessor"
+          }
+        ],
+        "event_bindings": {
+          "id": "id",
+          "index": "0"
+        },
+        "event_id": "CallExecuted",
+        "guard": "(hasRole(EXECUTOR_ROLE, address(0)) || hasRole(EXECUTOR_ROLE, caller)) && timestamps[id] > 1 && timestamps[id] <= now && (predecessor == \"0x0000000000000000000000000000000000000000000000000000000000000000\" || timestamps[predecessor] == 1) && current == timestamps[id]",
+        "id": "execute"
+      },
+      {
+        "access": "onlyRole(CANCELLER_ROLE)",
+        "errors": [
+          {
+            "args": [
+              "id",
+              "bytes32(6)"
+            ],
+            "clause": 1,
+            "error": "TimelockUnexpectedOperationState"
+          }
+        ],
+        "event_bindings": {
+          "id": "id"
+        },
+        "event_id": "Cancelled",
+        "guard": "timestamps[id] > 1 && current == timestamps[id]",
+        "id": "cancel"
+      },
+      {
+        "errors": [
+          {
+            "args": [
+              "caller"
+            ],
+            "clause": 1,
+            "error": "TimelockUnauthorizedCaller"
+          }
+        ],
+        "event_bindings": {
+          "newDuration": "newDelay",
+          "oldDuration": "current"
+        },
+        "event_id": "MinDelayChange",
+        "guard": "caller == timelock && current == minDelay",
+        "id": "updateDelay"
+      },
+      {
+        "access": "onlyRole(getRoleAdmin(role))",
+        "event_bindings": {
+          "account": "account",
+          "role": "role",
+          "sender": "caller"
+        },
+        "event_id": "RoleGranted",
+        "guard": "!hasRole(role, account)",
+        "id": "grantRole"
+      },
+      {
+        "access": "onlyRole(getRoleAdmin(role))",
+        "event_bindings": {
+          "account": "account",
+          "role": "role",
+          "sender": "caller"
+        },
+        "event_id": "RoleRevoked",
+        "guard": "hasRole(role, account)",
+        "id": "revokeRole"
+      },
+      {
+        "errors": [
+          {
+            "clause": 1,
+            "error": "AccessControlBadConfirmation"
+          }
+        ],
+        "event_bindings": {
+          "account": "callerConfirmation",
+          "role": "role",
+          "sender": "caller"
+        },
+        "event_id": "RoleRevoked",
+        "guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+        "id": "renounceRole"
+      }
+    ],
+    "arcs": [
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "schedule",
+        "target": "timestamps",
+        "value": "readyAt"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "timestamps",
+        "target": "execute",
+        "value": "current"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "execute",
+        "target": "timestamps",
+        "value": "1"
+      },
+      {
+        "keys": [
+          "predecessor"
+        ],
+        "source": "timestamps",
+        "target": "execute",
+        "value": "0"
+      },
+      {
+        "keys": [
+          "id"
+        ],
+        "source": "timestamps",
+        "target": "cancel",
+        "value": "current"
+      },
+      {
+        "source": "minDelay",
+        "target": "updateDelay",
+        "value": "current"
+      },
+      {
+        "source": "updateDelay",
+        "target": "minDelay",
+        "value": "newDelay"
+      },
+      {
+        "keys": [
+          "role",
+          "account"
+        ],
+        "source": "grantRole",
+        "target": "roles",
+        "value": "true"
+      },
+      {
+        "keys": [
+          "role",
+          "account"
+        ],
+        "source": "roles",
+        "target": "revokeRole"
+      },
+      {
+        "keys": [
+          "role",
+          "callerConfirmation"
+        ],
+        "source": "roles",
+        "target": "renounceRole"
+      }
+    ],
+    "errors": [
+      {
+        "id": "AccessControlUnauthorizedAccount",
+        "parameters": [
+          {
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "name": "neededRole",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "AccessControlUnauthorizedAccount(address,bytes32)"
+      },
+      {
+        "id": "AccessControlBadConfirmation",
+        "parameters": [],
+        "signature": "AccessControlBadConfirmation()"
+      },
+      {
+        "id": "TimelockUnexpectedOperationState",
+        "parameters": [
+          {
+            "name": "operationId",
+            "type": "bytes32"
+          },
+          {
+            "name": "expectedStates",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "TimelockUnexpectedOperationState(bytes32,bytes32)"
+      },
+      {
+        "id": "TimelockInsufficientDelay",
+        "parameters": [
+          {
+            "name": "delay",
+            "type": "uint256"
+          },
+          {
+            "name": "minDelay",
+            "type": "uint256"
+          }
+        ],
+        "signature": "TimelockInsufficientDelay(uint256,uint256)"
+      },
+      {
+        "id": "TimelockUnexecutedPredecessor",
+        "parameters": [
+          {
+            "name": "predecessorId",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "TimelockUnexecutedPredecessor(bytes32)"
+      },
+      {
+        "id": "TimelockUnauthorizedCaller",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "address"
+          }
+        ],
+        "signature": "TimelockUnauthorizedCaller(address)"
+      }
+    ],
+    "events": [
+      {
+        "id": "RoleGranted",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "signature": "RoleGranted(bytes32,address,address)"
+      },
+      {
+        "id": "RoleRevoked",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "sender",
+            "type": "address"
+          }
+        ],
+        "signature": "RoleRevoked(bytes32,address,address)"
+      },
+      {
+        "id": "RoleAdminChanged",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "role",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "previousAdminRole",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "newAdminRole",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+      },
+      {
+        "id": "CallScheduled",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "id",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "index",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "name": "predecessor",
+            "type": "bytes32"
+          },
+          {
+            "indexed": false,
+            "name": "delay",
+            "type": "uint256"
+          }
+        ],
+        "signature": "CallScheduled(bytes32,uint256,bytes32,uint256)"
+      },
+      {
+        "id": "CallExecuted",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "id",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "name": "index",
+            "type": "uint256"
+          }
+        ],
+        "signature": "CallExecuted(bytes32,uint256)"
+      },
+      {
+        "id": "Cancelled",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "id",
+            "type": "bytes32"
+          }
+        ],
+        "signature": "Cancelled(bytes32)"
+      },
+      {
+        "id": "MinDelayChange",
+        "parameters": [
+          {
+            "indexed": false,
+            "name": "oldDuration",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "name": "newDuration",
+            "type": "uint256"
+          }
+        ],
+        "signature": "MinDelayChange(uint256,uint256)"
+      }
+    ],
+    "genesis": [
+      {
+        "name": "minDelay",
+        "type": "uint256"
+      },
+      {
+        "name": "timelock",
+        "type": "address"
+      },
+      {
+        "name": "admin",
+        "type": "address"
+      },
+      {
+        "name": "proposer",
+        "type": "address"
+      },
+      {
+        "name": "executor",
+        "type": "address"
+      }
+    ],
+    "name": "TimelockController",
+    "roles": [
+      {
+        "id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "DEFAULT_ADMIN_ROLE"
+      },
+      {
+        "admin": "",
+        "id": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "name": "PROPOSER_ROLE"
+      },
+      {
+        "admin": "",
+        "id": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+        "name": "EXECUTOR_ROLE"
+      },
+      {
+        "admin": "",
+        "id": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+        "name": "CANCELLER_ROLE"
+      }
+    ],
+    "states": [
+      {
+        "exported": true,
+        "id": "roles",
+        "initial": {
+          "0x0000000000000000000000000000000000000000000000000000000000000000": {
+            "$admin": true,
+            "$timelock": true
+          },
+          "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1": {
+            "$proposer": true
+          },
+          "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63": {
+            "$executor": true
+          },
+          "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783": {
+            "$proposer": true
+          }
+        },
+        "type": "map[bytes32]map[address]bool"
+      },
+      {
+        "exported": true,
+        "id": "roleAdmin",
+        "type": "map[bytes32]bytes32"
+      },
+      {
+        "exported": true,
+        "id": "timestamps",
+        "type": "map[bytes32]uint256"
+      },
+      {
+        "exported": true,
+        "id": "minDelay",
+        "initial": "$minDelay",
+        "type": "uint256"
+      },
+      {
+        "exported": true,
+        "id": "timelock",
+        "initial": "$timelock",
+        "type": "address"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "title": "TimelockController: delayed, role-gated operations"
+}

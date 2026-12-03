@@ -1,0 +1,539 @@
+{
+ "genesis": {
+  "votingDelay": 1,
+  "votingPeriod": 3,
+  "proposalThreshold": 2,
+  "quorumVotes": 5
+ },
+ "tiers": [
+  {
+   "name": "small",
+   "callers": [
+    "0x00000000000000000000000000000000000000a1",
+    "0x00000000000000000000000000000000000000b0",
+    "0x00000000000000000000000000000000000000c3"
+   ],
+   "accounts": [
+    "0x00000000000000000000000000000000000000a1",
+    "0x00000000000000000000000000000000000000b0",
+    "0x00000000000000000000000000000000000000c3",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "ints": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "small_limit": 6,
+   "clocks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    100
+   ],
+   "depth": 4,
+   "beam": 24,
+   "cap": 80,
+   "budget": 80,
+   "maxlen": 40,
+   "prefix_budget": 30
+  },
+  {
+   "name": "edge",
+   "callers": [
+    "0x00000000000000000000000000000000000000a1",
+    "0x00000000000000000000000000000000000000b0",
+    "0x00000000000000000000000000000000000000c3"
+   ],
+   "accounts": [
+    "0x00000000000000000000000000000000000000a1",
+    "0x00000000000000000000000000000000000000b0",
+    "0x00000000000000000000000000000000000000c3",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "ints": [
+    0,
+    1,
+    2,
+    9223372036854775806,
+    9223372036854775807
+   ],
+   "small_limit": 6,
+   "clocks": [
+    1,
+    2,
+    100
+   ],
+   "depth": 3,
+   "beam": 16,
+   "cap": 60,
+   "budget": 60,
+   "maxlen": 40,
+   "prefix_budget": 30
+  }
+ ],
+ "prefixes": [
+  {
+   "name": "passes",
+   "steps": [
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 2,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    }
+   ],
+   "probes": [
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 3,
+      "support": 1,
+      "weight": 3,
+      "wFor": 3,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 4,
+      "support": 1,
+      "weight": 3,
+      "wFor": 3,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 4,
+      "support": 1,
+      "weight": 3,
+      "wFor": 3,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 4,
+      "support": 2,
+      "weight": 2,
+      "wFor": 0,
+      "wAgainst": 0,
+      "wAbstain": 2
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 5,
+      "support": 3,
+      "weight": 1,
+      "wFor": 0,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 6,
+      "support": 0,
+      "weight": 1,
+      "wFor": 0,
+      "wAgainst": 1,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 6
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 7,
+      "support": 1,
+      "weight": 1,
+      "wFor": 1,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 7
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 8
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 8
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 8,
+      "support": 1,
+      "weight": 1,
+      "wFor": 1,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 9,
+      "now": 8
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 9,
+      "now": 8,
+      "support": 1,
+      "weight": 1,
+      "wFor": 1,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 9,
+      "now": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "defeated",
+   "steps": [
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 2,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 4,
+      "support": 0,
+      "weight": 3,
+      "wFor": 0,
+      "wAgainst": 3,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 4,
+      "support": 1,
+      "weight": 2,
+      "wFor": 2,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    }
+   ],
+   "probes": [
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 7
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 7
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "quorum-but-not-majority",
+   "steps": [
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 2,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 4,
+      "support": 0,
+      "weight": 3,
+      "wFor": 0,
+      "wAgainst": 3,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 4,
+      "support": 1,
+      "weight": 3,
+      "wFor": 3,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 5,
+      "support": 2,
+      "weight": 2,
+      "wFor": 0,
+      "wAgainst": 0,
+      "wAbstain": 2
+     }
+    }
+   ],
+   "probes": [
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 1,
+      "now": 7
+     }
+    }
+   ]
+  },
+  {
+   "name": "cancel",
+   "steps": [
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 2,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 2,
+      "proposerVotes": 4,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    }
+   ],
+   "probes": [
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 3
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 4
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 3
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "now": 3
+     }
+    },
+    {
+     "transition": "castVote",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "now": 4,
+      "support": 1,
+      "weight": 3,
+      "wFor": 3,
+      "wAgainst": 0,
+      "wAbstain": 0
+     }
+    },
+    {
+     "transition": "cancel",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 2,
+      "now": 4
+     }
+    },
+    {
+     "transition": "execute",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "id": 2,
+      "now": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "threshold",
+   "steps": [],
+   "probes": [
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 1,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "id": 1,
+      "proposerVotes": 2,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 1,
+      "proposerVotes": 3,
+      "now": 2,
+      "snapNew": 3,
+      "deadNew": 6
+     }
+    },
+    {
+     "transition": "propose",
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "id": 2,
+      "proposerVotes": 2,
+      "now": 100,
+      "snapNew": 101,
+      "deadNew": 104
+     }
+    }
+   ]
+  }
+ ]
+}
