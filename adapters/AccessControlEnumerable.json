@@ -127,5 +127,19 @@
       "state": "unchanged",
       "what": "The enumerable net's transitions carry values it derives from the marking (index, count, shift, moved: where an EnumerableSet slot is). A refusal because one of them is stale has no OZ counterpart: OZ's grantRole/revokeRole/renounceRole take no such arguments, so OZ always computes them from its own storage. Not replayed."
     }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/access/extensions/AccessControlEnumerable.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/utils/structs/EnumerableSet.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
   ]
 }

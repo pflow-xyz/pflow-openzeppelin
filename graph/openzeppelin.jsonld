@@ -1,0 +1,2456 @@
+{
+ "@context": {
+  "composes": {
+   "@id": "oz:composes",
+   "@type": "@id"
+  },
+  "hasDivergence": {
+   "@id": "oz:hasDivergence",
+   "@type": "@id"
+  },
+  "hasInvariant": {
+   "@id": "oz:hasInvariant",
+   "@type": "@id"
+  },
+  "hasPlace": {
+   "@id": "oz:hasPlace",
+   "@type": "@id"
+  },
+  "hasTransition": {
+   "@id": "oz:hasTransition",
+   "@type": "@id"
+  },
+  "implementedBy": {
+   "@id": "oz:implementedBy",
+   "@type": "@id"
+  },
+  "label": "rdfs:label",
+  "mirrors": {
+   "@id": "oz:mirrors",
+   "@type": "@id"
+  },
+  "models": {
+   "@id": "oz:models",
+   "@type": "@id"
+  },
+  "ns": "https://ontology.pflow.xyz/ns#",
+  "oz": "https://ontology.pflow.xyz/oz/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "readsPlace": {
+   "@id": "oz:readsPlace",
+   "@type": "@id"
+  },
+  "schema": "https://schema.org/",
+  "url": {
+   "@id": "schema:url",
+   "@type": "@id"
+  },
+  "writesPlace": {
+   "@id": "oz:writesPlace",
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#invariant:totalSupply-balances"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:roles",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:totalSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:allowances"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:renounceRole",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:transfer",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:approve",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:transferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:mint",
+    "https://ontology.pflow.xyz/oz/net/ERC20#transition:burn"
+   ],
+   "label": "pflow/ERC20",
+   "oz:provenance": [
+    "EIP-20: functions, events",
+    "OpenZeppelin Contracts 5.x ERC20, ERC20Burnable, AccessControl wizard preset (MIT): parameter names, errors, minting by MINTER_ROLE",
+    "bitwrap-io erc/ @eac38b19 (MIT)",
+    "go-pflow examples/erc @2a9a0e5b (MIT)"
+   ],
+   "schema:name": "pflow/ERC20"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#place:totalSupply",
+   "@type": "oz:Place",
+   "label": "totalSupply",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#place:allowances",
+   "@type": "oz:Place",
+   "label": "allowances",
+   "oz:type": "map[address]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:transfer",
+   "@type": "oz:Transition",
+   "label": "transfer",
+   "oz:guard": "to != address(0) && balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transfer(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:approve",
+   "@type": "oz:Transition",
+   "label": "approve",
+   "oz:guard": "spender != address(0) && current == allowances[caller][spender]",
+   "oz:ozError": [
+    "ERC20InvalidSpender"
+   ],
+   "oz:solidity": "approve(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:allowances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:transferFrom",
+   "@type": "oz:Transition",
+   "label": "transferFrom",
+   "oz:guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidApprover",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:mint",
+   "@type": "oz:Transition",
+   "label": "mint",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0)",
+   "oz:ozError": [
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "mint(address,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:totalSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#transition:burn",
+   "@type": "oz:Transition",
+   "label": "burn",
+   "oz:guard": "balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance"
+   ],
+   "oz:solidity": "burn(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC20#place:totalSupply"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC20#invariant:totalSupply-balances",
+   "@type": "oz:Invariant",
+   "label": "sum(totalSupply) - sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "15 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:stale-read-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 3,
+   "oz:what": "The net's approve carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's approve(spender, value) has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 1,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC20.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC20Burnable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Burnable.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC20",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:stale-read-binding",
+    "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/ERC20#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "ERC20: pflow net as the spec for OpenZeppelin ERC20",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC20",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC20.sol",
+   "oz:conformanceTraces": 15,
+   "oz:mutants": 5,
+   "oz:stepsInTraces": 107,
+   "oz:stepsReplayed": 95,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC20.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Ownable",
+   "@type": "oz:Net",
+   "composes": [],
+   "hasInvariant": [],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/Ownable#place:owner"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/Ownable#transition:transferOwnership",
+    "https://ontology.pflow.xyz/oz/net/Ownable#transition:renounceOwnership"
+   ],
+   "label": "pflow/Ownable",
+   "oz:provenance": [
+    "OpenZeppelin Contracts 5.x access/Ownable.sol (MIT): names, events, errors"
+   ],
+   "schema:name": "pflow/Ownable"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Ownable#place:owner",
+   "@type": "oz:Place",
+   "label": "owner",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Ownable#transition:transferOwnership",
+   "@type": "oz:Transition",
+   "label": "transferOwnership",
+   "oz:access": "onlyOwner",
+   "oz:guard": "newOwner != address(0)",
+   "oz:ozError": [
+    "OwnableInvalidOwner"
+   ],
+   "oz:solidity": "transferOwnership(address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/Ownable#place:owner"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/Ownable#place:owner"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/Ownable#transition:renounceOwnership",
+   "@type": "oz:Transition",
+   "label": "renounceOwnership",
+   "oz:access": "onlyOwner",
+   "oz:ozError": [],
+   "oz:solidity": "renounceOwnership()",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/Ownable#place:owner"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "Ownable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/Ownable",
+   "@type": "oz:Formalization",
+   "hasDivergence": [],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+   ],
+   "label": "Ownable: pflow net as the spec for OpenZeppelin Ownable",
+   "models": "https://ontology.pflow.xyz/oz/net/Ownable",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowOwnable.sol",
+   "oz:conformanceTraces": 4,
+   "oz:mutants": 3,
+   "oz:stepsInTraces": 18,
+   "oz:stepsReplayed": 14,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/Ownable.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl",
+   "@type": "oz:Net",
+   "composes": [],
+   "hasInvariant": [],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl#place:roles",
+    "https://ontology.pflow.xyz/oz/net/AccessControl#place:roleAdmin"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/AccessControl#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/AccessControl#transition:renounceRole"
+   ],
+   "label": "pflow/AccessControl",
+   "oz:provenance": [
+    "OpenZeppelin Contracts 5.x access/AccessControl.sol (MIT): names, events, errors"
+   ],
+   "schema:name": "pflow/AccessControl"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControl#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControl",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/AccessControl#divergence:noop-renounce"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "AccessControl: pflow net as the spec for OpenZeppelin AccessControl",
+   "models": "https://ontology.pflow.xyz/oz/net/AccessControl",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowAccessControl.sol",
+   "oz:conformanceTraces": 6,
+   "oz:mutants": 3,
+   "oz:stepsInTraces": 36,
+   "oz:stepsReplayed": 30,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/AccessControl.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roles",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberCount",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberPositions"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:renounceRole"
+   ],
+   "label": "pflow/AccessControlEnumerable",
+   "oz:provenance": [
+    "OpenZeppelin Contracts 5.x access/AccessControl.sol (MIT): names, events, errors",
+    "OpenZeppelin Contracts 5.x access/extensions/AccessControlEnumerable.sol and utils/structs/EnumerableSet.sol (MIT): getRoleMember / getRoleMemberCount; members are kept in 1-based slots with a 1-based position per account (0: absent), and the last member moves into a revoked slot, as EnumerableSet does"
+   ],
+   "schema:name": "pflow/AccessControlEnumerable"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers",
+   "@type": "oz:Place",
+   "label": "roleMembers",
+   "oz:type": "map[bytes32]map[uint256]address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberCount",
+   "@type": "oz:Place",
+   "label": "roleMemberCount",
+   "oz:type": "map[bytes32]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberPositions",
+   "@type": "oz:Place",
+   "label": "roleMemberPositions",
+   "oz:type": "map[bytes32]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account) && index == roleMemberCount[role] + 1",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberCount",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberPositions",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account) && index == roleMemberPositions[role][account] && count == roleMemberCount[role] && shift == roleMemberCount[role] - index && ((index == count && moved == address(0)) || (index != count && moved == roleMembers[role][count]))",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberCount",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberPositions",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roles"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation) && index == roleMemberPositions[role][callerConfirmation] && count == roleMemberCount[role] && shift == roleMemberCount[role] - index && ((index == count && moved == address(0)) || (index != count && moved == roleMembers[role][count]))",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberCount",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMemberPositions",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers",
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roles"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable#place:roleMembers"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 6,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 9,
+   "oz:what": "The enumerable net's transitions carry values it derives from the marking (index, count, shift, moved: where an EnumerableSet slot is). A refusal because one of them is stale has no OZ counterpart: OZ's grantRole/revokeRole/renounceRole take no such arguments, so OZ always computes them from its own storage. Not replayed."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/extensions/AccessControlEnumerable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControlEnumerable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/extensions/AccessControlEnumerable.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/utils/structs/EnumerableSet.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "EnumerableSet.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/utils/structs/EnumerableSet.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/AccessControlEnumerable#divergence:stale-derived-binding"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/extensions/AccessControlEnumerable.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/utils/structs/EnumerableSet.sol"
+   ],
+   "label": "AccessControlEnumerable: pflow net as the spec for OpenZeppelin AccessControlEnumerable",
+   "models": "https://ontology.pflow.xyz/oz/net/AccessControlEnumerable",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowAccessControlEnumerable.sol",
+   "oz:conformanceTraces": 8,
+   "oz:mutants": 4,
+   "oz:stepsInTraces": 63,
+   "oz:stepsReplayed": 57,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/AccessControlEnumerable.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#invariant:count:owners-balances"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:roles",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:operatorApprovals"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:renounceRole",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:transferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:safeTransferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:approve",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:setApprovalForAll",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:safeMint",
+    "https://ontology.pflow.xyz/oz/net/ERC721#transition:burn"
+   ],
+   "label": "pflow/ERC721",
+   "oz:provenance": [
+    "EIP-721: functions, events",
+    "OpenZeppelin Contracts 5.x ERC721, ERC721Burnable, AccessControl wizard preset (MIT): parameter names, errors, safeMint by MINTER_ROLE",
+    "bitwrap-io erc/ @eac38b19 (MIT)",
+    "go-pflow examples/erc @2a9a0e5b (MIT)"
+   ],
+   "schema:name": "pflow/ERC721"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:owners",
+   "@type": "oz:Place",
+   "label": "owners",
+   "oz:type": "map[uint256]address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals",
+   "@type": "oz:Place",
+   "label": "tokenApprovals",
+   "oz:type": "map[uint256]address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#place:operatorApprovals",
+   "@type": "oz:Place",
+   "label": "operatorApprovals",
+   "oz:type": "map[address]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:transferFrom",
+   "@type": "oz:Transition",
+   "label": "transferFrom",
+   "oz:guard": "to != address(0) && owners[tokenId] != address(0) && (caller == owners[tokenId] || tokenApprovals[tokenId] == caller || operatorApprovals[owners[tokenId]][caller]) && owners[tokenId] == from",
+   "oz:ozError": [
+    "ERC721IncorrectOwner",
+    "ERC721InsufficientApproval",
+    "ERC721InvalidReceiver",
+    "ERC721NonexistentToken"
+   ],
+   "oz:solidity": "transferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:safeTransferFrom",
+   "@type": "oz:Transition",
+   "label": "safeTransferFrom",
+   "oz:guard": "to != address(0) && owners[tokenId] != address(0) && (caller == owners[tokenId] || tokenApprovals[tokenId] == caller || operatorApprovals[owners[tokenId]][caller]) && owners[tokenId] == from && receiverAccepted",
+   "oz:ozError": [
+    "ERC721IncorrectOwner",
+    "ERC721InsufficientApproval",
+    "ERC721InvalidReceiver",
+    "ERC721NonexistentToken"
+   ],
+   "oz:solidity": "safeTransferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:approve",
+   "@type": "oz:Transition",
+   "label": "approve",
+   "oz:guard": "owners[tokenId] != address(0) && (owners[tokenId] == caller || operatorApprovals[owners[tokenId]][caller])",
+   "oz:ozError": [
+    "ERC721InvalidApprover",
+    "ERC721NonexistentToken"
+   ],
+   "oz:solidity": "approve(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:setApprovalForAll",
+   "@type": "oz:Transition",
+   "label": "setApprovalForAll",
+   "oz:guard": "operator != address(0)",
+   "oz:ozError": [
+    "ERC721InvalidOperator"
+   ],
+   "oz:solidity": "setApprovalForAll(address,bool)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:operatorApprovals"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:operatorApprovals"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:safeMint",
+   "@type": "oz:Transition",
+   "label": "safeMint",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0) && owners[tokenId] == address(0) && receiverAccepted",
+   "oz:ozError": [
+    "ERC721InvalidReceiver",
+    "ERC721InvalidSender"
+   ],
+   "oz:solidity": "safeMint(address,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#transition:burn",
+   "@type": "oz:Transition",
+   "label": "burn",
+   "oz:guard": "owners[tokenId] != address(0) && (caller == owners[tokenId] || tokenApprovals[tokenId] == caller || operatorApprovals[owners[tokenId]][caller]) && owners[tokenId] == from",
+   "oz:ozError": [
+    "ERC721InsufficientApproval",
+    "ERC721NonexistentToken"
+   ],
+   "oz:solidity": "burn(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:owners",
+    "https://ontology.pflow.xyz/oz/net/ERC721#place:tokenApprovals"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC721#invariant:count:owners-balances",
+   "@type": "oz:Invariant",
+   "label": "count(owners) - sum(balances) == 0",
+   "oz:basis": "incidence, counting entries: assumes the guards make each set and clear change presence; held by every explored state",
+   "oz:evidence": "11 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 2,
+   "oz:what": "The net's burn carries `from`, the token's owner, and its last guard clause (owners[tokenId] == from, no custom error) refuses when the binding is stale. OZ's burn(tokenId) has no `from`: it reads the owner from its own storage, so a stale `from` cannot be sent. Not replayed."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/ERC721.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC721.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/ERC721.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/extensions/ERC721Burnable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC721Burnable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/extensions/ERC721Burnable.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC721",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/ERC721#divergence:stale-derived-binding"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/ERC721.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC721/extensions/ERC721Burnable.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "ERC721: pflow net as the spec for OpenZeppelin ERC721",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC721",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC721.sol",
+   "oz:conformanceTraces": 11,
+   "oz:mutants": 4,
+   "oz:stepsInTraces": 120,
+   "oz:stepsReplayed": 109,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC721.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#invariant:balances-tokenSupply"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:roles",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:operatorApprovals",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:renounceRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:safeTransferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:safeBatchTransferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:setApprovalForAll",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:mint",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:mintBatch",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:burn",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#transition:burnBatch"
+   ],
+   "label": "pflow/ERC1155",
+   "oz:provenance": [
+    "EIP-1155: functions, events, receiver acceptance",
+    "OpenZeppelin Contracts 5.x ERC1155, ERC1155Burnable, ERC1155Supply, AccessControl wizard preset (MIT): parameter names, errors, minting by MINTER_ROLE",
+    "bitwrap-io erc/ @eac38b19 (MIT)",
+    "go-pflow examples/erc @2a9a0e5b (MIT)"
+   ],
+   "schema:name": "pflow/ERC1155"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[uint256]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#place:operatorApprovals",
+   "@type": "oz:Place",
+   "label": "operatorApprovals",
+   "oz:type": "map[address]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply",
+   "@type": "oz:Place",
+   "label": "tokenSupply",
+   "oz:type": "map[uint256]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:safeTransferFrom",
+   "@type": "oz:Transition",
+   "label": "safeTransferFrom",
+   "oz:guard": "(caller == from || operatorApprovals[from][caller]) && to != address(0) && from != address(0) && balances[id][from] >= value && receiverAccepted",
+   "oz:ozError": [
+    "ERC1155InsufficientBalance",
+    "ERC1155InvalidReceiver",
+    "ERC1155InvalidSender",
+    "ERC1155MissingApprovalForAll"
+   ],
+   "oz:solidity": "safeTransferFrom(address,address,uint256,uint256,bytes)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:safeBatchTransferFrom",
+   "@type": "oz:Transition",
+   "label": "safeBatchTransferFrom",
+   "oz:guard": "(caller == from || operatorApprovals[from][caller]) && to != address(0) && from != address(0) && len(ids) == len(values) && receiverAccepted",
+   "oz:ozError": [
+    "ERC1155InvalidArrayLength",
+    "ERC1155InvalidReceiver",
+    "ERC1155InvalidSender",
+    "ERC1155MissingApprovalForAll"
+   ],
+   "oz:solidity": "safeBatchTransferFrom(address,address,uint256[],uint256[],bytes)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:setApprovalForAll",
+   "@type": "oz:Transition",
+   "label": "setApprovalForAll",
+   "oz:guard": "operator != address(0)",
+   "oz:ozError": [
+    "ERC1155InvalidOperator"
+   ],
+   "oz:solidity": "setApprovalForAll(address,bool)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:operatorApprovals"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:operatorApprovals"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:mint",
+   "@type": "oz:Transition",
+   "label": "mint",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0) && receiverAccepted",
+   "oz:ozError": [
+    "ERC1155InvalidReceiver"
+   ],
+   "oz:solidity": "mint(address,uint256,uint256,bytes)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:mintBatch",
+   "@type": "oz:Transition",
+   "label": "mintBatch",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0) && len(ids) == len(values) && receiverAccepted",
+   "oz:ozError": [
+    "ERC1155InvalidArrayLength",
+    "ERC1155InvalidReceiver"
+   ],
+   "oz:solidity": "mintBatch(address,uint256[],uint256[],bytes)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:burn",
+   "@type": "oz:Transition",
+   "label": "burn",
+   "oz:guard": "(caller == account || operatorApprovals[account][caller]) && account != address(0) && balances[id][account] >= value",
+   "oz:ozError": [
+    "ERC1155InsufficientBalance",
+    "ERC1155InvalidSender",
+    "ERC1155MissingApprovalForAll"
+   ],
+   "oz:solidity": "burn(address,uint256,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#transition:burnBatch",
+   "@type": "oz:Transition",
+   "label": "burnBatch",
+   "oz:guard": "(caller == account || operatorApprovals[account][caller]) && account != address(0) && len(ids) == len(values)",
+   "oz:ozError": [
+    "ERC1155InvalidArrayLength",
+    "ERC1155InvalidSender",
+    "ERC1155MissingApprovalForAll"
+   ],
+   "oz:solidity": "burnBatch(address,uint256[],uint256[])",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1155#place:tokenSupply"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1155#invariant:balances-tokenSupply",
+   "@type": "oz:Invariant",
+   "label": "sum(balances) - sum(tokenSupply) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "12 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:batch-balance-error",
+   "@type": "oz:Divergence",
+   "label": "batch-balance-error",
+   "oz:ozBehaviour": "{\"revert\": \"ERC1155InsufficientBalance\"}",
+   "oz:stepsExercised": 4,
+   "oz:what": "A batch transfer or burn whose balance is short: OZ reverts ERC1155InsufficientBalance from inside its loop; the net reverts with an underflow of the effect, because the guard grammar has no per-element clause (pflow-rs docs/standards.md, v2.1). Both refuse, state unchanged; the error differs."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 1,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint that takes a balance or a supply past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/ERC1155.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC1155.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/ERC1155.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Burnable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC1155Burnable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Burnable.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC1155Supply.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Supply.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1155",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:batch-balance-error",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1155#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/ERC1155.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Burnable.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "ERC1155: pflow net as the spec for OpenZeppelin ERC1155",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC1155",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC1155.sol",
+   "oz:conformanceTraces": 12,
+   "oz:mutants": 4,
+   "oz:stepsInTraces": 104,
+   "oz:stepsReplayed": 92,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC1155.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/Ownable",
+    "https://ontology.pflow.xyz/oz/net/ERC20"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#invariant:assetBalances-assetSupply+totalAssets",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#invariant:totalSupply-balances"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:owner",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transferOwnership",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:renounceOwnership",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transfer",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:approve",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:deposit",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:mint",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:withdraw",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:redeem",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:harvest",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#transition:fundAssets"
+   ],
+   "label": "pflow/ERC4626",
+   "oz:provenance": [
+    "EIP-4626: deposit, mint, withdraw, redeem, events; the vault's shares are an ERC-20 (pflow/ERC20's core, without mint and burn)",
+    "OpenZeppelin Contracts 5.x ERC4626 (MIT): conversions with virtual shares and assets (decimals offset 0), rounding, errors",
+    "bitwrap-io erc/ @eac38b19 (MIT)",
+    "the asset source fundAssets and the yield action harvest (onlyOwner) are this model's: the underlying asset token is outside the net"
+   ],
+   "schema:name": "pflow/ERC4626"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:owner",
+   "@type": "oz:Place",
+   "label": "owner",
+   "oz:type": "address"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances",
+   "@type": "oz:Place",
+   "label": "assetBalances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetSupply",
+   "@type": "oz:Place",
+   "label": "assetSupply",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply",
+   "@type": "oz:Place",
+   "label": "totalSupply",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances",
+   "@type": "oz:Place",
+   "label": "allowances",
+   "oz:type": "map[address]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets",
+   "@type": "oz:Place",
+   "label": "totalAssets",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transferOwnership",
+   "@type": "oz:Transition",
+   "label": "transferOwnership",
+   "oz:access": "onlyOwner",
+   "oz:guard": "newOwner != address(0)",
+   "oz:ozError": [
+    "OwnableInvalidOwner"
+   ],
+   "oz:solidity": "transferOwnership(address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:owner"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:owner"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:renounceOwnership",
+   "@type": "oz:Transition",
+   "label": "renounceOwnership",
+   "oz:access": "onlyOwner",
+   "oz:ozError": [],
+   "oz:solidity": "renounceOwnership()",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:owner"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transfer",
+   "@type": "oz:Transition",
+   "label": "transfer",
+   "oz:guard": "to != address(0) && balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transfer(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:approve",
+   "@type": "oz:Transition",
+   "label": "approve",
+   "oz:guard": "spender != address(0) && current == allowances[caller][spender]",
+   "oz:ozError": [
+    "ERC20InvalidSpender"
+   ],
+   "oz:solidity": "approve(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:transferFrom",
+   "@type": "oz:Transition",
+   "label": "transferFrom",
+   "oz:guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidApprover",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:deposit",
+   "@type": "oz:Transition",
+   "label": "deposit",
+   "oz:guard": "receiver != address(0) && shares == assets * (totalSupply + 1) / (totalAssets + 1)",
+   "oz:ozError": [
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "deposit(uint256,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:mint",
+   "@type": "oz:Transition",
+   "label": "mint",
+   "oz:guard": "receiver != address(0) && assets == (shares * (totalAssets + 1) + totalSupply) / (totalSupply + 1)",
+   "oz:ozError": [
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "mint(uint256,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:withdraw",
+   "@type": "oz:Transition",
+   "label": "withdraw",
+   "oz:guard": "assets <= maxWithdraw && shares == (assets * (totalSupply + 1) + totalAssets) / (totalAssets + 1) && (caller == shareOwner || allowances[shareOwner][caller] >= shares) && ((caller == shareOwner && allowanceSpent == 0) || (caller != shareOwner && allowanceSpent == shares)) && receiver != address(0)",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InvalidReceiver",
+    "ERC4626ExceededMaxWithdraw"
+   ],
+   "oz:solidity": "withdraw(uint256,address,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:redeem",
+   "@type": "oz:Transition",
+   "label": "redeem",
+   "oz:guard": "shares <= maxRedeem && assets == shares * (totalAssets + 1) / (totalSupply + 1) && (caller == shareOwner || allowances[shareOwner][caller] >= shares) && ((caller == shareOwner && allowanceSpent == 0) || (caller != shareOwner && allowanceSpent == shares)) && receiver != address(0)",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InvalidReceiver",
+    "ERC4626ExceededMaxRedeem"
+   ],
+   "oz:solidity": "redeem(uint256,address,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalSupply"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:harvest",
+   "@type": "oz:Transition",
+   "label": "harvest",
+   "oz:access": "onlyOwner",
+   "oz:ozError": [],
+   "oz:solidity": "harvest(uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:totalAssets"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#transition:fundAssets",
+   "@type": "oz:Transition",
+   "label": "fundAssets",
+   "oz:access": "onlyOwner",
+   "oz:guard": "to != address(0)",
+   "oz:ozError": [],
+   "oz:solidity": "fundAssets(address,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetBalances",
+    "https://ontology.pflow.xyz/oz/net/ERC4626#place:assetSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#invariant:assetBalances-assetSupply+totalAssets",
+   "@type": "oz:Invariant",
+   "label": "sum(assetBalances) - sum(assetSupply) + sum(totalAssets) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "9 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC4626#invariant:totalSupply-balances",
+   "@type": "oz:Invariant",
+   "label": "sum(totalSupply) - sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "9 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:stale-read-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 3,
+   "oz:what": "approve carries the allowance it read (`current`); a stale one is refused by the net. OZ's approve(spender, value) has no such argument. Not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:stale-derived-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-derived-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 16,
+   "oz:what": "deposit, mint, withdraw and redeem carry the shares/assets they derive and the allowance they spend (the net's guard fixes each by an equation over the marking, no custom error). A refusal because one is stale has no OZ counterpart: OZ's ERC4626 computes them from its own storage. Not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:int64-guard-arithmetic",
+   "@type": "oz:Divergence",
+   "label": "int64-guard-arithmetic",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 1,
+   "oz:what": "The net's guard does its share/asset arithmetic in int64 and evaluating it overflows (a guard error: shares or assets near int64 max times a large supply). OZ computes in uint256 (Math.mulDiv) and its outcome is success or an asset-balance revert depending on holdings, outside the region the net models. Not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-balance-error",
+   "@type": "oz:Divergence",
+   "label": "asset-balance-error",
+   "oz:ozBehaviour": "{\"revert\": \"ERC20InsufficientBalance\"}",
+   "oz:stepsExercised": 4,
+   "oz:what": "deposit or mint by a caller who lacks the assets: the net's effect underflows assetBalances; OZ reverts with the asset token's ERC20InsufficientBalance. Both refuse, state unchanged; the error differs (the asset is an ERC20 outside the vault)."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "The net's integers stop at int64; OZ's are uint256. fundAssets/harvest past int64 max is the net's overflow, OZ's success. The trace ends here."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:zero-address-share-owner",
+   "@type": "oz:Divergence",
+   "label": "zero-address-share-owner",
+   "oz:ozBehaviour": "{\"revert\": \"ERC20InvalidApprover\"}",
+   "oz:stepsExercised": 1,
+   "oz:what": "withdraw or redeem of 0 from shareOwner = the zero address: the net has no clause against it and fires (a no-op on every place); OZ's _spendAllowance writes the allowance back through _approve, which refuses ERC20InvalidApprover(address(0)). The net is weaker than OZ here; the marking does not change, so the trace continues."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:zero-address-share-owner-redeem",
+   "@type": "oz:Divergence",
+   "label": "zero-address-share-owner-redeem",
+   "oz:ozBehaviour": "{\"revert\": \"ERC20InvalidApprover\"}",
+   "oz:stepsExercised": 0,
+   "oz:what": "As zero-address-share-owner, for redeem."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-transfer-before-receiver-check",
+   "@type": "oz:Divergence",
+   "label": "asset-transfer-before-receiver-check",
+   "oz:ozBehaviour": "{\"revert_any\": [\"ERC20InvalidReceiver\", \"ERC20InsufficientBalance\"]}",
+   "oz:stepsExercised": 2,
+   "oz:what": "mint(shares, receiver = 0) by a caller who cannot pay: the net checks the receiver first (clause 1, ERC20InvalidReceiver); OZ pulls the assets from the caller before it mints and reverts with the asset's ERC20InsufficientBalance. Same refusal, state unchanged; which error depends on whether the caller can pay."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-transfer-before-receiver-check-deposit",
+   "@type": "oz:Divergence",
+   "label": "asset-transfer-before-receiver-check-deposit",
+   "oz:ozBehaviour": "{\"revert_any\": [\"ERC20InvalidReceiver\", \"ERC20InsufficientBalance\"]}",
+   "oz:stepsExercised": 2,
+   "oz:what": "As asset-transfer-before-receiver-check, for deposit."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC4626.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC4626.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC4626.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "Ownable.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC4626",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:stale-read-binding",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:stale-derived-binding",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:int64-guard-arithmetic",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-balance-error",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:int64-bound",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:zero-address-share-owner",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:zero-address-share-owner-redeem",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-transfer-before-receiver-check",
+    "https://ontology.pflow.xyz/oz/formalization/ERC4626#divergence:asset-transfer-before-receiver-check-deposit"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC4626.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/Ownable.sol"
+   ],
+   "label": "ERC4626: pflow net as the spec for OpenZeppelin ERC4626",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC4626",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC4626.sol",
+   "oz:conformanceTraces": 9,
+   "oz:mutants": 4,
+   "oz:stepsInTraces": 114,
+   "oz:stepsReplayed": 110,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC4626.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/ERC20",
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#invariant:totalSupply-balances"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:roles",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:totalSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:nonces"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:renounceRole",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:transfer",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:approve",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:transferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:mint",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:burn",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#transition:permit"
+   ],
+   "label": "pflow/ERC2612",
+   "oz:provenance": [
+    "EIP-2612: permit, nonces",
+    "OpenZeppelin Contracts 5.x ERC20Permit (MIT): errors",
+    "the ERC-20 here (pflow/ERC20)"
+   ],
+   "schema:name": "pflow/ERC2612"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:totalSupply",
+   "@type": "oz:Place",
+   "label": "totalSupply",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances",
+   "@type": "oz:Place",
+   "label": "allowances",
+   "oz:type": "map[address]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#place:nonces",
+   "@type": "oz:Place",
+   "label": "nonces",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:transfer",
+   "@type": "oz:Transition",
+   "label": "transfer",
+   "oz:guard": "to != address(0) && balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transfer(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:approve",
+   "@type": "oz:Transition",
+   "label": "approve",
+   "oz:guard": "spender != address(0) && current == allowances[caller][spender]",
+   "oz:ozError": [
+    "ERC20InvalidSpender"
+   ],
+   "oz:solidity": "approve(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:transferFrom",
+   "@type": "oz:Transition",
+   "label": "transferFrom",
+   "oz:guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidApprover",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:mint",
+   "@type": "oz:Transition",
+   "label": "mint",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0)",
+   "oz:ozError": [
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "mint(address,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:totalSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:burn",
+   "@type": "oz:Transition",
+   "label": "burn",
+   "oz:guard": "balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance"
+   ],
+   "oz:solidity": "burn(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:totalSupply"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#transition:permit",
+   "@type": "oz:Transition",
+   "label": "permit",
+   "oz:guard": "now <= deadline && signer == owner && owner != address(0) && spender != address(0) && current == allowances[owner][spender]",
+   "oz:ozError": [
+    "ERC20InvalidApprover",
+    "ERC20InvalidSpender",
+    "ERC2612ExpiredSignature",
+    "ERC2612InvalidSigner"
+   ],
+   "oz:solidity": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC2612#place:nonces"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC2612#invariant:totalSupply-balances",
+   "@type": "oz:Invariant",
+   "label": "sum(totalSupply) - sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "16 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:malformed-signature",
+   "@type": "oz:Divergence",
+   "label": "malformed-signature",
+   "oz:ozBehaviour": "{\"revert_any\": [\"ECDSAInvalidSignature\", \"ERC2612ExpiredSignature\"]}",
+   "oz:stepsExercised": 6,
+   "oz:what": "The net's `signer` binding is ecrecover's result with address(0) for a malformed signature, so its permit refuses with ERC2612InvalidSigner(0, owner) (or ERC20InvalidApprover when owner is 0). OZ's ECDSA.recover reverts ECDSAInvalidSignature on a malformed signature before it ever compares signer and owner. Both refuse, state unchanged; the error differs (an expired deadline is checked first on both sides)."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:stale-read-binding-permit",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding-permit",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 2,
+   "oz:what": "The net's permit carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's permit has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:stale-read-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 4,
+   "oz:what": "The net's approve carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's approve(spender, value) has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 4,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 1,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Permit.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC20Permit.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Permit.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC20.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC2612",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:malformed-signature",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:stale-read-binding-permit",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:stale-read-binding",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/ERC2612#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC20Permit.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "ERC2612: pflow net as the spec for OpenZeppelin ERC2612",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC2612",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC2612.sol",
+   "oz:conformanceTraces": 16,
+   "oz:mutants": 3,
+   "oz:stepsInTraces": 113,
+   "oz:stepsReplayed": 108,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC2612.md"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363",
+   "@type": "oz:Net",
+   "composes": [
+    "https://ontology.pflow.xyz/oz/net/ERC20",
+    "https://ontology.pflow.xyz/oz/net/AccessControl"
+   ],
+   "hasInvariant": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#invariant:totalSupply-balances"
+   ],
+   "hasPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:roles",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:roleAdmin",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:totalSupply",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances"
+   ],
+   "hasTransition": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:grantRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:revokeRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:renounceRole",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transfer",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:approve",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferFrom",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:mint",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:burn",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferAndCall",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferFromAndCall",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#transition:approveAndCall"
+   ],
+   "label": "pflow/ERC1363",
+   "oz:provenance": [
+    "EIP-1363: transferAndCall, transferFromAndCall, approveAndCall and the receiver/spender callbacks",
+    "the ERC-20 here (pflow/ERC20)"
+   ],
+   "schema:name": "pflow/ERC1363"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#place:roles",
+   "@type": "oz:Place",
+   "label": "roles",
+   "oz:type": "map[bytes32]map[address]bool"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#place:roleAdmin",
+   "@type": "oz:Place",
+   "label": "roleAdmin",
+   "oz:type": "map[bytes32]bytes32"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#place:totalSupply",
+   "@type": "oz:Place",
+   "label": "totalSupply",
+   "oz:type": "uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances",
+   "@type": "oz:Place",
+   "label": "balances",
+   "oz:type": "map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances",
+   "@type": "oz:Place",
+   "label": "allowances",
+   "oz:type": "map[address]map[address]uint256"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:grantRole",
+   "@type": "oz:Transition",
+   "label": "grantRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "!hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "grantRole(bytes32,address)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:roles"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:revokeRole",
+   "@type": "oz:Transition",
+   "label": "revokeRole",
+   "oz:access": "onlyRole(getRoleAdmin(role))",
+   "oz:guard": "hasRole(role, account)",
+   "oz:ozError": [],
+   "oz:solidity": "revokeRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:renounceRole",
+   "@type": "oz:Transition",
+   "label": "renounceRole",
+   "oz:guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+   "oz:ozError": [
+    "AccessControlBadConfirmation"
+   ],
+   "oz:solidity": "renounceRole(bytes32,address)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:roles"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transfer",
+   "@type": "oz:Transition",
+   "label": "transfer",
+   "oz:guard": "to != address(0) && balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transfer(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:approve",
+   "@type": "oz:Transition",
+   "label": "approve",
+   "oz:guard": "spender != address(0) && current == allowances[caller][spender]",
+   "oz:ozError": [
+    "ERC20InvalidSpender"
+   ],
+   "oz:solidity": "approve(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferFrom",
+   "@type": "oz:Transition",
+   "label": "transferFrom",
+   "oz:guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientAllowance",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidApprover",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferFrom(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:mint",
+   "@type": "oz:Transition",
+   "label": "mint",
+   "oz:access": "onlyRole(MINTER_ROLE)",
+   "oz:guard": "to != address(0)",
+   "oz:ozError": [
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "mint(address,uint256)",
+   "readsPlace": [],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:totalSupply"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:burn",
+   "@type": "oz:Transition",
+   "label": "burn",
+   "oz:guard": "balances[caller] >= value",
+   "oz:ozError": [
+    "ERC20InsufficientBalance"
+   ],
+   "oz:solidity": "burn(uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:totalSupply"
+   ],
+   "writesPlace": []
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferAndCall",
+   "@type": "oz:Transition",
+   "label": "transferAndCall",
+   "oz:guard": "to != address(0) && balances[caller] >= value && receiverAccepted",
+   "oz:ozError": [
+    "ERC1363InvalidReceiver",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferAndCall(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:transferFromAndCall",
+   "@type": "oz:Transition",
+   "label": "transferFromAndCall",
+   "oz:guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value && receiverAccepted",
+   "oz:ozError": [
+    "ERC1363InvalidReceiver",
+    "ERC20InsufficientAllowance",
+    "ERC20InsufficientBalance",
+    "ERC20InvalidApprover",
+    "ERC20InvalidReceiver"
+   ],
+   "oz:solidity": "transferFromAndCall(address,address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances",
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:balances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#transition:approveAndCall",
+   "@type": "oz:Transition",
+   "label": "approveAndCall",
+   "oz:guard": "spender != address(0) && current == allowances[caller][spender] && spenderAccepted",
+   "oz:ozError": [
+    "ERC1363InvalidSpender",
+    "ERC20InvalidSpender"
+   ],
+   "oz:solidity": "approveAndCall(address,uint256)",
+   "readsPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances"
+   ],
+   "writesPlace": [
+    "https://ontology.pflow.xyz/oz/net/ERC1363#place:allowances"
+   ]
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/net/ERC1363#invariant:totalSupply-balances",
+   "@type": "oz:Invariant",
+   "label": "sum(totalSupply) - sum(balances) == 0",
+   "oz:basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "oz:evidence": "15 conformance traces on real OpenZeppelin, every step",
+   "oz:status": "checked",
+   "oz:total": 0
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:stale-read-binding",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 3,
+   "oz:what": "The net's approve carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's approve(spender, value) has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:stale-read-binding-approveAndCall",
+   "@type": "oz:Divergence",
+   "label": "stale-read-binding-approveAndCall",
+   "oz:ozBehaviour": "skip",
+   "oz:stepsExercised": 4,
+   "oz:what": "The net's approveAndCall carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's approveAndCall has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-grant",
+   "@type": "oz:Divergence",
+   "label": "noop-grant",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-revoke",
+   "@type": "oz:Divergence",
+   "label": "noop-revoke",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 3,
+   "oz:what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-renounce",
+   "@type": "oz:Divergence",
+   "label": "noop-renounce",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 2,
+   "oz:what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:int64-bound",
+   "@type": "oz:Divergence",
+   "label": "int64-bound",
+   "oz:ozBehaviour": "success",
+   "oz:stepsExercised": 1,
+   "oz:what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC1363.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC1363.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC1363.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "ERC20.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol"
+  },
+  {
+   "@id": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol",
+   "@type": "oz:UpstreamContract",
+   "label": "AccessControl.sol",
+   "oz:commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+   "oz:tag": "v5.1.0",
+   "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+  },
+  {
+   "@id": "https://ontology.pflow.xyz/oz/formalization/ERC1363",
+   "@type": "oz:Formalization",
+   "hasDivergence": [
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:stale-read-binding",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:stale-read-binding-approveAndCall",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-grant",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-revoke",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:noop-renounce",
+    "https://ontology.pflow.xyz/oz/formalization/ERC1363#divergence:int64-bound"
+   ],
+   "implementedBy": [
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/extensions/ERC1363.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/token/ERC20/ERC20.sol",
+    "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v5.1.0/contracts/access/AccessControl.sol"
+   ],
+   "label": "ERC1363: pflow net as the spec for OpenZeppelin ERC1363",
+   "models": "https://ontology.pflow.xyz/oz/net/ERC1363",
+   "oz:adapter": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/src/PflowERC1363.sol",
+   "oz:conformanceTraces": 15,
+   "oz:mutants": 3,
+   "oz:stepsInTraces": 119,
+   "oz:stepsReplayed": 119,
+   "url": "https://github.com/pflow-xyz/pflow-openzeppelin/blob/main/docs/divergences/ERC1363.md"
+  }
+ ]
+}

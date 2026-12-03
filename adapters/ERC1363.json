@@ -219,5 +219,25 @@
     "spenderAccepted": {
       "arg": "spender"
     }
-  }
+  },
+  "upstream": [
+    {
+      "path": "contracts/token/ERC20/extensions/ERC1363.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/token/ERC20/ERC20.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/access/AccessControl.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
+  ]
 }

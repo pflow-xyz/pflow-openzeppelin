@@ -1,0 +1,4 @@
+{
+  "about": "Per net, per P-invariant (ids from conformance/<Name>.json): how far the claim is established. `checked` = held on every state of the bounded reachability graph the conformance traces were cut from and after every replayed step on real OpenZeppelin; `proved` = a Lean theorem, `lean` names it. Nothing is `proved` until a Lean file that builds says so; tools/export_graph.py refuses a `proved` entry whose theorem is not found in lean/.",
+  "invariants": {}
+}

@@ -171,5 +171,25 @@
       "truncate": true,
       "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
     }
+  ],
+  "upstream": [
+    {
+      "path": "contracts/token/ERC20/ERC20.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/token/ERC20/extensions/ERC20Burnable.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    },
+    {
+      "path": "contracts/access/AccessControl.sol",
+      "tag": "v5.1.0",
+      "commit": "69c8def5f222ff96f2b5beff05dfba996368aa79",
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts"
+    }
   ]
 }
