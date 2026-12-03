@@ -1,0 +1,193 @@
+{
+  "net": "pflow/ERC721",
+  "contract": "PflowERC721",
+  "constructor": [
+    {
+      "holder_of_role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "holder_of_role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+    }
+  ],
+  "calls": {
+    "grantRole": {
+      "sig": "grantRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "revokeRole": {
+      "sig": "revokeRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "renounceRole": {
+      "sig": "renounceRole(bytes32,address)",
+      "args": [
+        "role",
+        "callerConfirmation"
+      ]
+    },
+    "transferFrom": {
+      "sig": "transferFrom(address,address,uint256)",
+      "args": [
+        "from",
+        "to",
+        "tokenId"
+      ]
+    },
+    "safeTransferFrom": {
+      "sig": "safeTransferFrom(address,address,uint256)",
+      "args": [
+        "from",
+        "to",
+        "tokenId"
+      ]
+    },
+    "approve": {
+      "sig": "approve(address,uint256)",
+      "args": [
+        "to",
+        "tokenId"
+      ]
+    },
+    "setApprovalForAll": {
+      "sig": "setApprovalForAll(address,bool)",
+      "args": [
+        "operator",
+        "approved"
+      ]
+    },
+    "safeMint": {
+      "sig": "safeMint(address,uint256)",
+      "args": [
+        "to",
+        "tokenId"
+      ]
+    },
+    "burn": {
+      "sig": "burn(uint256)",
+      "args": [
+        "tokenId"
+      ]
+    }
+  },
+  "places": {
+    "roles": {
+      "getter": "hasRole",
+      "keys": [
+        "bytes32",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "roleAdmin": {
+      "getter": "getRoleAdmin",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "bytes32"
+    },
+    "owners": {
+      "getter": "ownerOrZero",
+      "keys": [
+        "uint256"
+      ],
+      "val": "address"
+    },
+    "balances": {
+      "getter": "balanceOrZero",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    },
+    "tokenApprovals": {
+      "getter": "approvedOrZero",
+      "keys": [
+        "uint256"
+      ],
+      "val": "address"
+    },
+    "operatorApprovals": {
+      "getter": "isApprovedForAll",
+      "keys": [
+        "address",
+        "address"
+      ],
+      "val": "bool"
+    }
+  },
+  "errors": {
+    "AccessControlUnauthorizedAccount": "IAccessControl",
+    "AccessControlBadConfirmation": "IAccessControl",
+    "ERC721InvalidOwner": "IERC721Errors",
+    "ERC721NonexistentToken": "IERC721Errors",
+    "ERC721IncorrectOwner": "IERC721Errors",
+    "ERC721InvalidSender": "IERC721Errors",
+    "ERC721InvalidReceiver": "IERC721Errors",
+    "ERC721InsufficientApproval": "IERC721Errors",
+    "ERC721InvalidApprover": "IERC721Errors",
+    "ERC721InvalidOperator": "IERC721Errors"
+  },
+  "imports": [
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "@openzeppelin/contracts/access/IAccessControl.sol"
+  ],
+  "divergences": [
+    {
+      "id": "noop-grant",
+      "when": {
+        "transition": "grantRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+    },
+    {
+      "id": "noop-revoke",
+      "when": {
+        "transition": "revokeRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "noop-renounce",
+      "when": {
+        "transition": "renounceRole",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "stale-derived-binding",
+      "when": {
+        "transition": "burn",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's burn carries `from`, the token's owner, and its last guard clause (owners[tokenId] == from, no custom error) refuses when the binding is stale. OZ's burn(tokenId) has no `from`: it reads the owner from its own storage, so a stale `from` cannot be sent. Not replayed."
+    }
+  ],
+  "src_imports": [
+    "ReceiverStub"
+  ],
+  "receiver_stub": "ReceiverStub",
+  "callbacks": {
+    "receiverAccepted": {
+      "arg": "to"
+    }
+  }
+}

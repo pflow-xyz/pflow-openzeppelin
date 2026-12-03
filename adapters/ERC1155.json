@@ -1,0 +1,230 @@
+{
+  "net": "pflow/ERC1155",
+  "contract": "PflowERC1155",
+  "constructor": [
+    {
+      "holder_of_role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "holder_of_role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+    }
+  ],
+  "calls": {
+    "grantRole": {
+      "sig": "grantRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "revokeRole": {
+      "sig": "revokeRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "renounceRole": {
+      "sig": "renounceRole(bytes32,address)",
+      "args": [
+        "role",
+        "callerConfirmation"
+      ]
+    },
+    "safeTransferFrom": {
+      "sig": "safeTransferFrom(address,address,uint256,uint256,bytes)",
+      "args": [
+        "from",
+        "to",
+        "id",
+        "value",
+        {
+          "const": "0x",
+          "type": "bytes"
+        }
+      ]
+    },
+    "safeBatchTransferFrom": {
+      "sig": "safeBatchTransferFrom(address,address,uint256[],uint256[],bytes)",
+      "args": [
+        "from",
+        "to",
+        "ids",
+        "values",
+        {
+          "const": "0x",
+          "type": "bytes"
+        }
+      ]
+    },
+    "setApprovalForAll": {
+      "sig": "setApprovalForAll(address,bool)",
+      "args": [
+        "operator",
+        "approved"
+      ]
+    },
+    "mint": {
+      "sig": "mint(address,uint256,uint256,bytes)",
+      "args": [
+        "to",
+        "id",
+        "value",
+        {
+          "const": "0x",
+          "type": "bytes"
+        }
+      ]
+    },
+    "mintBatch": {
+      "sig": "mintBatch(address,uint256[],uint256[],bytes)",
+      "args": [
+        "to",
+        "ids",
+        "values",
+        {
+          "const": "0x",
+          "type": "bytes"
+        }
+      ]
+    },
+    "burn": {
+      "sig": "burn(address,uint256,uint256)",
+      "args": [
+        "account",
+        "id",
+        "value"
+      ]
+    },
+    "burnBatch": {
+      "sig": "burnBatch(address,uint256[],uint256[])",
+      "args": [
+        "account",
+        "ids",
+        "values"
+      ]
+    }
+  },
+  "places": {
+    "roles": {
+      "getter": "hasRole",
+      "keys": [
+        "bytes32",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "roleAdmin": {
+      "getter": "getRoleAdmin",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "bytes32"
+    },
+    "balances": {
+      "getter": "balanceOf",
+      "keys": [
+        "uint256",
+        "address"
+      ],
+      "val": "uint256",
+      "perm": [
+        1,
+        0
+      ]
+    },
+    "operatorApprovals": {
+      "getter": "isApprovedForAll",
+      "keys": [
+        "address",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "tokenSupply": {
+      "getter": "totalSupply",
+      "keys": [
+        "uint256"
+      ],
+      "val": "uint256"
+    }
+  },
+  "errors": {
+    "AccessControlUnauthorizedAccount": "IAccessControl",
+    "AccessControlBadConfirmation": "IAccessControl",
+    "ERC1155InsufficientBalance": "IERC1155Errors",
+    "ERC1155InvalidSender": "IERC1155Errors",
+    "ERC1155InvalidReceiver": "IERC1155Errors",
+    "ERC1155MissingApprovalForAll": "IERC1155Errors",
+    "ERC1155InvalidApprover": "IERC1155Errors",
+    "ERC1155InvalidOperator": "IERC1155Errors",
+    "ERC1155InvalidArrayLength": "IERC1155Errors"
+  },
+  "imports": [
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "@openzeppelin/contracts/access/IAccessControl.sol"
+  ],
+  "divergences": [
+    {
+      "id": "noop-grant",
+      "when": {
+        "transition": "grantRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+    },
+    {
+      "id": "noop-revoke",
+      "when": {
+        "transition": "revokeRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "noop-renounce",
+      "when": {
+        "transition": "renounceRole",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "batch-balance-error",
+      "when": {
+        "violation": "underflow"
+      },
+      "oz": {
+        "revert": "ERC1155InsufficientBalance"
+      },
+      "state": "unchanged",
+      "what": "A batch transfer or burn whose balance is short: OZ reverts ERC1155InsufficientBalance from inside its loop; the net reverts with an underflow of the effect, because the guard grammar has no per-element clause (pflow-rs docs/standards.md, v2.1). Both refuse, state unchanged; the error differs."
+    },
+    {
+      "id": "int64-bound",
+      "when": {
+        "violation": "overflow"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint that takes a balance or a supply past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+    }
+  ],
+  "src_imports": [
+    "ReceiverStub"
+  ],
+  "receiver_stub": "ReceiverStub",
+  "callbacks": {
+    "receiverAccepted": {
+      "arg": "to"
+    }
+  }
+}
