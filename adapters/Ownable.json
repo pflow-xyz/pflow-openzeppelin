@@ -1,0 +1,36 @@
+{
+  "net": "pflow/Ownable",
+  "contract": "PflowOwnable",
+  "constructor": [
+    {
+      "value_of_place": "owner"
+    }
+  ],
+  "calls": {
+    "transferOwnership": {
+      "sig": "transferOwnership(address)",
+      "args": [
+        "newOwner"
+      ]
+    },
+    "renounceOwnership": {
+      "sig": "renounceOwnership()",
+      "args": []
+    }
+  },
+  "places": {
+    "owner": {
+      "getter": "owner",
+      "keys": [],
+      "val": "address"
+    }
+  },
+  "errors": {
+    "OwnableInvalidOwner": "Ownable",
+    "OwnableUnauthorizedAccount": "Ownable"
+  },
+  "imports": [
+    "@openzeppelin/contracts/access/Ownable.sol"
+  ],
+  "divergences": []
+}

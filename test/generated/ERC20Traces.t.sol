@@ -24,13 +24,13 @@ contract ERC20TracesTest is Test {
     }
 
     /// The device under test. Mutation tests override this with a deliberately broken copy.
-    function _newToken(address c0, address c1) internal virtual returns (PflowERC20) {
+    function _newDut(address c0, address c1) internal virtual returns (PflowERC20) {
         return new PflowERC20(c0, c1);
     }
 
     function _deploy(address[] memory ctor) internal {
         _universe();
-        t = _newToken(ctor[0], ctor[1]);
+        t = _newDut(ctor[0], ctor[1]);
     }
 
     function _send(address caller, bytes memory data) internal returns (bool ok, bytes memory ret) {
@@ -44,13 +44,6 @@ contract ERC20TracesTest is Test {
     function _sum_balances() internal view returns (int256 s) {
         for (uint256 i = 0; i < ADDR.length; i++) {
             s += int256(t.balanceOf(ADDR[i]));
-        }
-    }
-    function _sum_allowances() internal view returns (int256 s) {
-        for (uint256 i = 0; i < ADDR.length; i++) {
-        for (uint256 j = 0; j < ADDR.length; j++) {
-            s += int256(t.allowance(ADDR[i], ADDR[j]));
-        }
         }
     }
 
@@ -169,7 +162,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 genesis");
         _invariants("ERC20/small/00 genesis");
         // step 0: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/00 step 0 approve: net refuses (ERC20InvalidSpender), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidSpender.selector, address(uint160(0))), "ERC20/small/00 step 0 approve: revert data");
         }
@@ -177,105 +171,120 @@ contract ERC20TracesTest is Test {
         _invariants("ERC20/small/00 step 0 approve");
         // step 1 approve: RULED DIVERGENCE stale-read-binding, not replayed (no OZ call expresses it)
         // step 2: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(195)), address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(195)), address(uint160(0)), 0));
           assertFalse(ok, "ERC20/small/00 step 2 transferFrom: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/00 step 2 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 2 transferFrom");
         _invariants("ERC20/small/00 step 2 transferFrom");
         // step 3: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(176)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(176)), 0));
           assertFalse(ok, "ERC20/small/00 step 3 transferFrom: net refuses (ERC20InvalidApprover), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidApprover.selector, address(uint160(0))), "ERC20/small/00 step 3 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 3 transferFrom");
         _invariants("ERC20/small/00 step 3 transferFrom");
         // step 4: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(195)), address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(195)), address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/00 step 4 transferFrom: net refuses (ERC20InsufficientAllowance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(uint160(195)), 0, 1), "ERC20/small/00 step 4 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 4 transferFrom");
         _invariants("ERC20/small/00 step 4 transferFrom");
         // step 5: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 0));
           assertFalse(ok, "ERC20/small/00 step 5 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/00 step 5 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 5 transfer");
         _invariants("ERC20/small/00 step 5 transfer");
         // step 6: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(195)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(195)), 1));
           assertFalse(ok, "ERC20/small/00 step 6 transfer: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(195)), 0, 1), "ERC20/small/00 step 6 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 6 transfer");
         _invariants("ERC20/small/00 step 6 transfer");
         // step 7: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(195)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(195)), 0));
           assertFalse(ok, "ERC20/small/00 step 7 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(195)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/small/00 step 7 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 7 mint");
         _invariants("ERC20/small/00 step 7 mint");
         // step 8: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/00 step 8 mint: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/00 step 8 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 8 mint");
         _invariants("ERC20/small/00 step 8 mint");
         // step 9: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
-          // RULED DIVERGENCE noop-grant: grantRole of a role the account already holds: OZ succeeds and changes nothing; the net re
-          assertTrue(ok, "ERC20/small/00 step 9 grantRole: ruled divergence noop-grant expects OZ success");
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+          // RULED DIVERGENCE noop-grant: grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it s
+          assertTrue(ok, "ERC20/small/00 step 9 grantRole: ruled divergence noop-grant expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 9 grantRole");
         _invariants("ERC20/small/00 step 9 grantRole");
         // step 10: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
           assertFalse(ok, "ERC20/small/00 step 10 grantRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/small/00 step 10 grantRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 10 grantRole");
         _invariants("ERC20/small/00 step 10 grantRole");
         // step 11: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
           // RULED DIVERGENCE noop-revoke: revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it.
-          assertTrue(ok, "ERC20/small/00 step 11 revokeRole: ruled divergence noop-revoke expects OZ success");
+          assertTrue(ok, "ERC20/small/00 step 11 revokeRole: ruled divergence noop-revoke expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 11 revokeRole");
         _invariants("ERC20/small/00 step 11 revokeRole");
         // step 12: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
           assertFalse(ok, "ERC20/small/00 step 12 revokeRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/small/00 step 12 revokeRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 12 revokeRole");
         _invariants("ERC20/small/00 step 12 revokeRole");
         // step 13: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
-          // RULED DIVERGENCE noop-renounce: renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the 
-          assertTrue(ok, "ERC20/small/00 step 13 renounceRole: ruled divergence noop-renounce expects OZ success");
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+          // RULED DIVERGENCE noop-renounce: renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuse
+          assertTrue(ok, "ERC20/small/00 step 13 renounceRole: ruled divergence noop-renounce expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 13 renounceRole");
         _invariants("ERC20/small/00 step 13 renounceRole");
         // step 14: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/small/00 step 14 renounceRole: net refuses (AccessControlBadConfirmation), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlBadConfirmation.selector), "ERC20/small/00 step 14 renounceRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 14 renounceRole");
         _invariants("ERC20/small/00 step 14 renounceRole");
         // step 15: burn
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
           assertFalse(ok, "ERC20/small/00 step 15 burn: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(161)), 0, 1), "ERC20/small/00 step 15 burn: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 15 burn");
         _invariants("ERC20/small/00 step 15 burn");
         // step 16: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 1));
           assertTrue(ok, "ERC20/small/00 step 16 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "ERC20/small/00 step 16 approve");
@@ -290,25 +299,29 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/01 genesis");
         _invariants("ERC20/small/01 genesis");
         // step 0: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 0));
           assertTrue(ok, "ERC20/small/01 step 0 transfer: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/01 step 0 transfer");
         _invariants("ERC20/small/01 step 0 transfer");
         // step 1: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(195)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(195)), 0));
           assertTrue(ok, "ERC20/small/01 step 1 transferFrom: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/01 step 1 transferFrom");
         _invariants("ERC20/small/01 step 1 transferFrom");
         // step 2: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 0));
           assertTrue(ok, "ERC20/small/01 step 2 mint: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/01 step 2 mint");
         _invariants("ERC20/small/01 step 2 mint");
         // step 3: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
           assertTrue(ok, "ERC20/small/01 step 3 grantRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/01 step 3 grantRole");
@@ -323,7 +336,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/02 genesis");
         _invariants("ERC20/small/02 genesis");
         // step 0: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
           assertTrue(ok, "ERC20/small/02 step 0 revokeRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/02 step 0 revokeRole");
@@ -338,7 +352,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/03 genesis");
         _invariants("ERC20/small/03 genesis");
         // step 0: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
           assertTrue(ok, "ERC20/small/03 step 0 renounceRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/03 step 0 renounceRole");
@@ -353,19 +368,22 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/04 genesis");
         _invariants("ERC20/small/04 genesis");
         // step 0: burn
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 0));
           assertTrue(ok, "ERC20/small/04 step 0 burn: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/04 step 0 burn");
         _invariants("ERC20/small/04 step 0 burn");
         // step 1: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 3));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 3));
           assertTrue(ok, "ERC20/small/04 step 1 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/04 step 1 approve");
         _invariants("ERC20/small/04 step 1 approve");
         // step 2: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(161)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(161)), 1));
           assertFalse(ok, "ERC20/small/04 step 2 transferFrom: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(162)), 0, 1), "ERC20/small/04 step 2 transferFrom: revert data");
         }
@@ -381,75 +399,86 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 genesis");
         _invariants("ERC20/small/05 genesis");
         // step 0: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(195)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/05 step 0 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(195)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/small/05 step 0 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 0 mint");
         _invariants("ERC20/small/05 step 0 mint");
         // step 1: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/05 step 1 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/05 step 1 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 1 transfer");
         _invariants("ERC20/small/05 step 1 transfer");
         // step 2: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/small/05 step 2 grantRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/small/05 step 2 grantRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 2 grantRole");
         _invariants("ERC20/small/05 step 2 grantRole");
         // step 3: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           // RULED DIVERGENCE noop-revoke: revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it.
-          assertTrue(ok, "ERC20/small/05 step 3 revokeRole: ruled divergence noop-revoke expects OZ success");
+          assertTrue(ok, "ERC20/small/05 step 3 revokeRole: ruled divergence noop-revoke expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 3 revokeRole");
         _invariants("ERC20/small/05 step 3 revokeRole");
         // step 4: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/small/05 step 4 revokeRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/small/05 step 4 revokeRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 4 revokeRole");
         _invariants("ERC20/small/05 step 4 revokeRole");
         // step 5: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
           assertFalse(ok, "ERC20/small/05 step 5 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(161)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/small/05 step 5 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 5 mint");
         _invariants("ERC20/small/05 step 5 mint");
         // step 6: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(161)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(161)), 1));
           assertFalse(ok, "ERC20/small/05 step 6 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(161)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/small/05 step 6 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 6 mint");
         _invariants("ERC20/small/05 step 6 mint");
         // step 7: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 1));
           assertTrue(ok, "ERC20/small/05 step 7 mint: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 7 mint");
         _invariants("ERC20/small/05 step 7 mint");
         // step 8: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
           assertFalse(ok, "ERC20/small/05 step 8 mint: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/05 step 8 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 8 mint");
         _invariants("ERC20/small/05 step 8 mint");
         // step 9: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 1));
           assertTrue(ok, "ERC20/small/05 step 9 transfer: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 9 transfer");
         _invariants("ERC20/small/05 step 9 transfer");
         // step 10: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertTrue(ok, "ERC20/small/05 step 10 grantRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(1), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/05 step 10 grantRole");
@@ -464,69 +493,80 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 genesis");
         _invariants("ERC20/small/06 genesis");
         // step 0: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 3));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 3));
           assertTrue(ok, "ERC20/small/06 step 0 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 0 approve");
         _invariants("ERC20/small/06 step 0 approve");
         // step 1: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/06 step 1 transferFrom: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/06 step 1 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 1 transferFrom");
         _invariants("ERC20/small/06 step 1 transferFrom");
         // step 2: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 0));
           assertTrue(ok, "ERC20/small/06 step 2 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 2 approve");
         _invariants("ERC20/small/06 step 2 approve");
         // step 3: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 2));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 2));
           assertTrue(ok, "ERC20/small/06 step 3 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 3 approve");
         _invariants("ERC20/small/06 step 3 approve");
         // step 4: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(162)), address(uint160(0)), 1));
           assertFalse(ok, "ERC20/small/06 step 4 transferFrom: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/small/06 step 4 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 4 transferFrom");
         _invariants("ERC20/small/06 step 4 transferFrom");
         // step 5: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 3));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 3));
           assertTrue(ok, "ERC20/small/06 step 5 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 5 approve");
         _invariants("ERC20/small/06 step 5 approve");
         // step 6: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(162)), 0));
           assertTrue(ok, "ERC20/small/06 step 6 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 6 approve");
         _invariants("ERC20/small/06 step 6 approve");
         // step 7: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(161)), 2));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(161)), 2));
           assertTrue(ok, "ERC20/small/06 step 7 mint: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 7 mint");
         _invariants("ERC20/small/06 step 7 mint");
         // step 8: burn
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
           assertTrue(ok, "ERC20/small/06 step 8 burn: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 8 burn");
         _invariants("ERC20/small/06 step 8 burn");
         // step 9: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 2));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 2));
           assertTrue(ok, "ERC20/small/06 step 9 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 9 approve");
         _invariants("ERC20/small/06 step 9 approve");
         // step 10: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(195)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(195)), 1));
           assertTrue(ok, "ERC20/small/06 step 10 transferFrom: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/small/06 step 10 transferFrom");
@@ -541,7 +581,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 genesis");
         _invariants("ERC20/edge/00 genesis");
         // step 0: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/edge/00 step 0 approve: net refuses (ERC20InvalidSpender), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidSpender.selector, address(uint160(0))), "ERC20/edge/00 step 0 approve: revert data");
         }
@@ -549,105 +590,120 @@ contract ERC20TracesTest is Test {
         _invariants("ERC20/edge/00 step 0 approve");
         // step 1 approve: RULED DIVERGENCE stale-read-binding, not replayed (no OZ call expresses it)
         // step 2: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/00 step 2 transferFrom: net refuses (ERC20InsufficientAllowance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(uint160(176)), 0, 9223372036854775806), "ERC20/edge/00 step 2 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 2 transferFrom");
         _invariants("ERC20/edge/00 step 2 transferFrom");
         // step 3: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 0));
           assertFalse(ok, "ERC20/edge/00 step 3 transferFrom: net refuses (ERC20InvalidApprover), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidApprover.selector, address(uint160(0))), "ERC20/edge/00 step 3 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 3 transferFrom");
         _invariants("ERC20/edge/00 step 3 transferFrom");
         // step 4: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(0)), 0));
           assertFalse(ok, "ERC20/edge/00 step 4 transferFrom: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/00 step 4 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 4 transferFrom");
         _invariants("ERC20/edge/00 step 4 transferFrom");
         // step 5: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 0));
           assertFalse(ok, "ERC20/edge/00 step 5 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/00 step 5 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 5 transfer");
         _invariants("ERC20/edge/00 step 5 transfer");
         // step 6: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 1));
           assertFalse(ok, "ERC20/edge/00 step 6 transfer: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(162)), 0, 1), "ERC20/edge/00 step 6 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 6 transfer");
         _invariants("ERC20/edge/00 step 6 transfer");
         // step 7: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/00 step 7 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(176)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/00 step 7 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 7 mint");
         _invariants("ERC20/edge/00 step 7 mint");
         // step 8: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/00 step 8 mint: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/00 step 8 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 8 mint");
         _invariants("ERC20/edge/00 step 8 mint");
         // step 9: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
-          // RULED DIVERGENCE noop-grant: grantRole of a role the account already holds: OZ succeeds and changes nothing; the net re
-          assertTrue(ok, "ERC20/edge/00 step 9 grantRole: ruled divergence noop-grant expects OZ success");
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+          // RULED DIVERGENCE noop-grant: grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it s
+          assertTrue(ok, "ERC20/edge/00 step 9 grantRole: ruled divergence noop-grant expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 9 grantRole");
         _invariants("ERC20/edge/00 step 9 grantRole");
         // step 10: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
           assertFalse(ok, "ERC20/edge/00 step 10 grantRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/edge/00 step 10 grantRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 10 grantRole");
         _invariants("ERC20/edge/00 step 10 grantRole");
         // step 11: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
           // RULED DIVERGENCE noop-revoke: revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it.
-          assertTrue(ok, "ERC20/edge/00 step 11 revokeRole: ruled divergence noop-revoke expects OZ success");
+          assertTrue(ok, "ERC20/edge/00 step 11 revokeRole: ruled divergence noop-revoke expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 11 revokeRole");
         _invariants("ERC20/edge/00 step 11 revokeRole");
         // step 12: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(162))));
           assertFalse(ok, "ERC20/edge/00 step 12 revokeRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/edge/00 step 12 revokeRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 12 revokeRole");
         _invariants("ERC20/edge/00 step 12 revokeRole");
         // step 13: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
-          // RULED DIVERGENCE noop-renounce: renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the 
-          assertTrue(ok, "ERC20/edge/00 step 13 renounceRole: ruled divergence noop-renounce expects OZ success");
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+          // RULED DIVERGENCE noop-renounce: renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuse
+          assertTrue(ok, "ERC20/edge/00 step 13 renounceRole: ruled divergence noop-renounce expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 13 renounceRole");
         _invariants("ERC20/edge/00 step 13 renounceRole");
         // step 14: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/edge/00 step 14 renounceRole: net refuses (AccessControlBadConfirmation), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlBadConfirmation.selector), "ERC20/edge/00 step 14 renounceRole: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 14 renounceRole");
         _invariants("ERC20/edge/00 step 14 renounceRole");
         // step 15: burn
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 1));
           assertFalse(ok, "ERC20/edge/00 step 15 burn: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(161)), 0, 1), "ERC20/edge/00 step 15 burn: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 15 burn");
         _invariants("ERC20/edge/00 step 15 burn");
         // step 16: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(161)), 1));
           assertTrue(ok, "ERC20/edge/00 step 16 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/00 step 16 approve");
@@ -662,19 +718,22 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/01 genesis");
         _invariants("ERC20/edge/01 genesis");
         // step 0: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 0));
           assertTrue(ok, "ERC20/edge/01 step 0 transfer: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/01 step 0 transfer");
         _invariants("ERC20/edge/01 step 0 transfer");
         // step 1: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(176)), address(uint160(176)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(176)), address(uint160(176)), 0));
           assertTrue(ok, "ERC20/edge/01 step 1 transferFrom: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/01 step 1 transferFrom");
         _invariants("ERC20/edge/01 step 1 transferFrom");
         // step 2: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 1));
           assertTrue(ok, "ERC20/edge/01 step 2 mint: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/01 step 2 mint");
@@ -689,7 +748,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/02 genesis");
         _invariants("ERC20/edge/02 genesis");
         // step 0: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014)), address(uint160(161))));
           assertTrue(ok, "ERC20/edge/02 step 0 grantRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/02 step 0 grantRole");
@@ -704,7 +764,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/03 genesis");
         _invariants("ERC20/edge/03 genesis");
         // step 0: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
           assertTrue(ok, "ERC20/edge/03 step 0 revokeRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/03 step 0 revokeRole");
@@ -719,7 +780,8 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/04 genesis");
         _invariants("ERC20/edge/04 genesis");
         // step 0: renounceRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("renounceRole(bytes32,address)", bytes32(uint256(0)), address(uint160(161))));
           assertTrue(ok, "ERC20/edge/04 step 0 renounceRole: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/04 step 0 renounceRole");
@@ -734,19 +796,22 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/05 genesis");
         _invariants("ERC20/edge/05 genesis");
         // step 0: burn
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("burn(uint256)", 0));
           assertTrue(ok, "ERC20/edge/05 step 0 burn: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/05 step 0 burn");
         _invariants("ERC20/edge/05 step 0 burn");
         // step 1: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(176)), 9223372036854775806));
           assertTrue(ok, "ERC20/edge/05 step 1 approve: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9223372036854775806, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/05 step 1 approve");
         _invariants("ERC20/edge/05 step 1 approve");
         // step 2: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(161)), 9223372036854775805));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(161)), address(uint160(161)), 9223372036854775805));
           assertFalse(ok, "ERC20/edge/05 step 2 transferFrom: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(161)), 0, 9223372036854775805), "ERC20/edge/05 step 2 transferFrom: revert data");
         }
@@ -762,15 +827,17 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/06 genesis");
         _invariants("ERC20/edge/06 genesis");
         // step 0: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775806));
           assertTrue(ok, "ERC20/edge/06 step 0 mint: net says valid, OZ reverted"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9223372036854775806, 0, 0, 0, 9223372036854775806, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/06 step 0 mint");
         _invariants("ERC20/edge/06 step 0 mint");
         // step 1: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 9223372036854775807));
-          // RULED DIVERGENCE int64-bound: The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint p
-          assertTrue(ok, "ERC20/edge/06 step 1 mint: ruled divergence int64-bound expects OZ success");
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(162)), 9223372036854775807));
+          // RULED DIVERGENCE int64-bound: The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 
+          assertTrue(ok, "ERC20/edge/06 step 1 mint: ruled divergence int64-bound expects OZ success"); ret;
         }
         // trace ends: ruled divergence int64-bound leaves the modelled region
     }
@@ -783,63 +850,72 @@ contract ERC20TracesTest is Test {
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 genesis");
         _invariants("ERC20/edge/07 genesis");
         // step 0: approve
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("approve(address,uint256)", address(uint160(0)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/07 step 0 approve: net refuses (ERC20InvalidSpender), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidSpender.selector, address(uint160(0))), "ERC20/edge/07 step 0 approve: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 0 approve");
         _invariants("ERC20/edge/07 step 0 approve");
         // step 1: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(0)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/07 step 1 transferFrom: net refuses (ERC20InsufficientAllowance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(uint160(176)), 0, 9223372036854775807), "ERC20/edge/07 step 1 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 1 transferFrom");
         _invariants("ERC20/edge/07 step 1 transferFrom");
         // step 2: transferFrom
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(176)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transferFrom(address,address,uint256)", address(uint160(0)), address(uint160(176)), 1));
           assertFalse(ok, "ERC20/edge/07 step 2 transferFrom: net refuses (ERC20InsufficientAllowance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(uint160(176)), 0, 1), "ERC20/edge/07 step 2 transferFrom: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 2 transferFrom");
         _invariants("ERC20/edge/07 step 2 transferFrom");
         // step 3: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 1));
           assertFalse(ok, "ERC20/edge/07 step 3 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(176)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/07 step 3 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 3 mint");
         _invariants("ERC20/edge/07 step 3 mint");
         // step 4: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(162)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/07 step 4 transfer: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(162)), 0, 9223372036854775806), "ERC20/edge/07 step 4 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 4 transfer");
         _invariants("ERC20/edge/07 step 4 transfer");
         // step 5: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/07 step 5 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/07 step 5 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 5 transfer");
         _invariants("ERC20/edge/07 step 5 transfer");
         // step 6: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/edge/07 step 6 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/07 step 6 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 6 transfer");
         _invariants("ERC20/edge/07 step 6 transfer");
         // step 7: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(0)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/07 step 7 transfer: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/07 step 7 transfer: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 7 transfer");
         _invariants("ERC20/edge/07 step 7 transfer");
         // step 8: transfer
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(161)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("transfer(address,uint256)", address(uint160(161)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/07 step 8 transfer: net refuses (ERC20InsufficientBalance), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, address(uint160(161)), 0, 9223372036854775807), "ERC20/edge/07 step 8 transfer: revert data");
         }
@@ -847,35 +923,40 @@ contract ERC20TracesTest is Test {
         _invariants("ERC20/edge/07 step 8 transfer");
         // step 9 approve: RULED DIVERGENCE stale-read-binding, not replayed (no OZ call expresses it)
         // step 10: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 0));
           assertFalse(ok, "ERC20/edge/07 step 10 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(161)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/07 step 10 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 10 mint");
         _invariants("ERC20/edge/07 step 10 mint");
         // step 11: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/07 step 11 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(176)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/07 step 11 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 11 mint");
         _invariants("ERC20/edge/07 step 11 mint");
         // step 12: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/edge/07 step 12 mint: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/07 step 12 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 12 mint");
         _invariants("ERC20/edge/07 step 12 mint");
         // step 13: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775806));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 9223372036854775806));
           assertFalse(ok, "ERC20/edge/07 step 13 mint: net refuses (ERC20InvalidReceiver), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(uint160(0))), "ERC20/edge/07 step 13 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 13 mint");
         _invariants("ERC20/edge/07 step 13 mint");
         // step 14: grantRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("grantRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/edge/07 step 14 grantRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/edge/07 step 14 grantRole: revert data");
         }
@@ -883,14 +964,16 @@ contract ERC20TracesTest is Test {
         _invariants("ERC20/edge/07 step 14 grantRole");
         // step 15 grantRole: skipped, not a call (zero_caller)
         // step 16: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           // RULED DIVERGENCE noop-revoke: revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it.
-          assertTrue(ok, "ERC20/edge/07 step 16 revokeRole: ruled divergence noop-revoke expects OZ success");
+          assertTrue(ok, "ERC20/edge/07 step 16 revokeRole: ruled divergence noop-revoke expects OZ success"); ret;
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 16 revokeRole");
         _invariants("ERC20/edge/07 step 16 revokeRole");
         // step 17: revokeRole
-        { (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(162)), abi.encodeWithSignature("revokeRole(bytes32,address)", bytes32(uint256(0)), address(uint160(0))));
           assertFalse(ok, "ERC20/edge/07 step 17 revokeRole: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(162)), bytes32(uint256(0))), "ERC20/edge/07 step 17 revokeRole: revert data");
         }
@@ -907,14 +990,16 @@ contract ERC20TracesTest is Test {
         // step 26 transferFrom: skipped, not a call (zero_caller)
         // step 27 transferFrom: skipped, not a call (zero_caller)
         // step 28: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775807));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(176)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(176)), 9223372036854775807));
           assertFalse(ok, "ERC20/edge/07 step 28 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(176)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/07 step 28 mint: revert data");
         }
         _eq([uint256(0), 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ERC20/edge/07 step 28 mint");
         _invariants("ERC20/edge/07 step 28 mint");
         // step 29: mint
-        { (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
+        {
+          (bool ok, bytes memory ret) = _send(address(uint160(161)), abi.encodeWithSignature("mint(address,uint256)", address(uint160(0)), 1));
           assertFalse(ok, "ERC20/edge/07 step 29 mint: net refuses (AccessControlUnauthorizedAccount), OZ succeeded");
           assertEq(ret, abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, address(uint160(161)), bytes32(uint256(71998914331801701415977457805802827292338598818749192222732755537001613711014))), "ERC20/edge/07 step 29 mint: revert data");
         }

@@ -7,8 +7,8 @@ pragma solidity ^0.8.20;
 // every one of them MUST be caught (tools/mutants.sh requires the suite to
 // fail for each contract in this file).
 
-import {PflowERC20} from "../../src/PflowERC20.sol";
-import {ERC20TracesTest} from "../generated/ERC20Traces.t.sol";
+import {PflowERC20} from "../src/PflowERC20.sol";
+import {ERC20TracesTest} from "../test/generated/ERC20Traces.t.sol";
 
 contract M1TransferFee is PflowERC20 {
     constructor(address a, address m) PflowERC20(a, m) {}
@@ -47,8 +47,8 @@ contract M5MintWrongReceiver is PflowERC20 {
 }
 
 abstract contract Mutated is ERC20TracesTest {}
-contract MutantM1 is ERC20TracesTest { function _newToken(address a, address m) internal override returns (PflowERC20) { return new M1TransferFee(a, m); } }
-contract MutantM2 is ERC20TracesTest { function _newToken(address a, address m) internal override returns (PflowERC20) { return new M2MintOpen(a, m); } }
-contract MutantM3 is ERC20TracesTest { function _newToken(address a, address m) internal override returns (PflowERC20) { return new M3BurnExtra(a, m); } }
-contract MutantM4 is ERC20TracesTest { function _newToken(address a, address m) internal override returns (PflowERC20) { return new M4ApproveDropsOne(a, m); } }
-contract MutantM5 is ERC20TracesTest { function _newToken(address a, address m) internal override returns (PflowERC20) { return new M5MintWrongReceiver(a, m); } }
+contract MutantM1 is ERC20TracesTest { function _newDut(address a, address m) internal override returns (PflowERC20) { return new M1TransferFee(a, m); } }
+contract MutantM2 is ERC20TracesTest { function _newDut(address a, address m) internal override returns (PflowERC20) { return new M2MintOpen(a, m); } }
+contract MutantM3 is ERC20TracesTest { function _newDut(address a, address m) internal override returns (PflowERC20) { return new M3BurnExtra(a, m); } }
+contract MutantM4 is ERC20TracesTest { function _newDut(address a, address m) internal override returns (PflowERC20) { return new M4ApproveDropsOne(a, m); } }
+contract MutantM5 is ERC20TracesTest { function _newDut(address a, address m) internal override returns (PflowERC20) { return new M5MintWrongReceiver(a, m); } }

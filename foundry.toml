@@ -16,3 +16,8 @@ fs_permissions = [{ access = "read", path = "./conformance" }]
 
 [fuzz]
 runs = 256
+
+# `forge test` runs the conformance suite only. The mutants are the same suite
+# against deliberately broken devices and are EXPECTED to fail: tools/mutants.sh.
+[profile.mutants]
+test = "mutants"

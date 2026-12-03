@@ -1,0 +1,89 @@
+{
+  "net": "pflow/AccessControl",
+  "contract": "PflowAccessControl",
+  "constructor": [
+    {
+      "holder_of_role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "calls": {
+    "grantRole": {
+      "sig": "grantRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "revokeRole": {
+      "sig": "revokeRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "renounceRole": {
+      "sig": "renounceRole(bytes32,address)",
+      "args": [
+        "role",
+        "callerConfirmation"
+      ]
+    }
+  },
+  "places": {
+    "roles": {
+      "getter": "hasRole",
+      "keys": [
+        "bytes32",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "roleAdmin": {
+      "getter": "getRoleAdmin",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "bytes32"
+    }
+  },
+  "errors": {
+    "AccessControlUnauthorizedAccount": "IAccessControl",
+    "AccessControlBadConfirmation": "IAccessControl"
+  },
+  "imports": [
+    "@openzeppelin/contracts/access/IAccessControl.sol"
+  ],
+  "divergences": [
+    {
+      "id": "noop-grant",
+      "when": {
+        "transition": "grantRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+    },
+    {
+      "id": "noop-revoke",
+      "when": {
+        "transition": "revokeRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "noop-renounce",
+      "when": {
+        "transition": "renounceRole",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+    }
+  ]
+}
