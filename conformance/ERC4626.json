@@ -1,0 +1,2317 @@
+{
+ "conformance_version": 6,
+ "initial_markings": [
+  {
+   "marking": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "net": "pflow/ERC4626"
+  }
+ ],
+ "invariants": [
+  {
+   "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "id": "assetBalances-assetSupply+totalAssets",
+   "net": "pflow/ERC4626",
+   "terms": [
+    {
+     "agg": "sum",
+     "place": "assetBalances",
+     "weight": 1
+    },
+    {
+     "agg": "sum",
+     "place": "assetSupply",
+     "weight": -1
+    },
+    {
+     "agg": "sum",
+     "place": "totalAssets",
+     "weight": 1
+    }
+   ],
+   "text": "sum(assetBalances) - sum(assetSupply) + sum(totalAssets) == 0",
+   "total": 0
+  },
+  {
+   "basis": "incidence: the integer null space of the transitions' effects on the places' sums",
+   "id": "totalSupply-balances",
+   "net": "pflow/ERC4626",
+   "terms": [
+    {
+     "agg": "sum",
+     "place": "totalSupply",
+     "weight": 1
+    },
+    {
+     "agg": "sum",
+     "place": "balances",
+     "weight": -1
+    }
+   ],
+   "text": "sum(totalSupply) - sum(balances) == 0",
+   "total": 0
+  }
+ ],
+ "invariants_refuted": [],
+ "net": "pflow/ERC4626",
+ "trace_bounds": [
+  {
+   "complete": false,
+   "coverage_keys": 238,
+   "coverage_keys_hit": 203,
+   "edges": 80786,
+   "invariants_checked": 194,
+   "net": "pflow/ERC4626",
+   "outcomes": 39,
+   "outcomes_missing": [],
+   "states": 97,
+   "steps": 60,
+   "tier": "small",
+   "traces": 4,
+   "valid_edges": 16287,
+   "valid_edges_not_a_call": 707
+  },
+  {
+   "complete": false,
+   "coverage_keys": 443,
+   "coverage_keys_hit": 262,
+   "edges": 39347,
+   "invariants_checked": 98,
+   "net": "pflow/ERC4626",
+   "outcomes": 46,
+   "outcomes_missing": [],
+   "states": 49,
+   "steps": 60,
+   "tier": "edge",
+   "traces": 5,
+   "valid_edges": 4636,
+   "valid_edges_not_a_call": 1221
+  }
+ ],
+ "traces": [
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/small/00",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "allowanceSpent": 1,
+      "assets": 3,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 0
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC4626ExceededMaxWithdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 1
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC4626ExceededMaxRedeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "current": 1,
+      "spender": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC20InvalidSpender",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000c3",
+      "value": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InvalidApprover",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x00000000000000000000000000000000000000c3",
+      "shares": 0
+     },
+     "expect": {
+      "at": "deposit",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shares": 1
+     },
+     "expect": {
+      "at": "deposit",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x00000000000000000000000000000000000000c3",
+      "shares": 1
+     },
+     "expect": {
+      "at": "mint",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shares": 1
+     },
+     "expect": {
+      "at": "mint",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000c3",
+      "shares": 0
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 2,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 1
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000a1",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x00000000000000000000000000000000000000c3",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 1
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "value": 1
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "current": 3,
+      "spender": "0x00000000000000000000000000000000000000c3",
+      "value": 1
+     },
+     "expect": {
+      "at": "approve",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x00000000000000000000000000000000000000c3",
+      "shares": 1
+     },
+     "expect": {
+      "at": "assetBalances",
+      "valid": false,
+      "violation": "underflow"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x00000000000000000000000000000000000000c3",
+      "shares": 1
+     },
+     "expect": {
+      "at": "assetBalances",
+      "valid": false,
+      "violation": "underflow"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "harvest",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "renounceOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "current": 0,
+      "spender": "0x00000000000000000000000000000000000000c3",
+      "value": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000c3": {
+        "0x00000000000000000000000000000000000000c3": 1
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "approve"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/small/01",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "value": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "from": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "value": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "receiver": "0x00000000000000000000000000000000000000c3",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x00000000000000000000000000000000000000c3",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x0000000000000000000000000000000000000000",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "renounceOwnership"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/small/02",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 0,
+      "spender": "0x00000000000000000000000000000000000000a2",
+      "value": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a2": 2
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "value": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 2,
+      "spender": "0x00000000000000000000000000000000000000a2",
+      "value": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "assets": 3,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a2": 3
+      },
+      "assetSupply": 3,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 2,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "assetSupply": 3,
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 2
+      },
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 2,
+      "totalSupply": 2
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 1,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxRedeem": 2,
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 1
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 0,
+      "spender": "0x00000000000000000000000000000000000000a1",
+      "value": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 2
+       }
+      },
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "assetSupply": 3,
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 2
+      },
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 2,
+      "totalSupply": 2
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 4,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "maxWithdraw": 2,
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 1
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/small/03",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "allowanceSpent": 1,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "current": 2,
+      "spender": "0x00000000000000000000000000000000000000b0",
+      "value": 0
+     },
+     "expect": {
+      "at": "approve",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x00000000000000000000000000000000000000a2",
+      "shares": 3
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 2,
+      "caller": "0x0000000000000000000000000000000000000000",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 2
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC4626ExceededMaxWithdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x0000000000000000000000000000000000000000",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 0
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x0000000000000000000000000000000000000000",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 1,
+      "caller": "0x0000000000000000000000000000000000000000",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 1
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC4626ExceededMaxRedeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "harvest",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a1": 1
+      },
+      "assetSupply": 1,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 1,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/edge/00",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "allowanceSpent": 9223372036854775807,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC4626ExceededMaxWithdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 9223372036854775806,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 9223372036854775807
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC4626ExceededMaxRedeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 9223372036854775807,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000a1",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 1,
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 9223372036854775806,
+      "spender": "0x00000000000000000000000000000000000000a1",
+      "value": 9223372036854775807
+     },
+     "expect": {
+      "at": "approve",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "current": 0,
+      "spender": "0x0000000000000000000000000000000000000000",
+      "value": 9223372036854775806
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC20InvalidSpender",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 9223372036854775806
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InvalidApprover",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "from": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "at": "deposit",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "at": "deposit",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shares": 1
+     },
+     "expect": {
+      "at": "mint",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shares": 9223372036854775807
+     },
+     "expect": {
+      "at": "mint",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "maxWithdraw": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000a2",
+      "shares": 0
+     },
+     "expect": {
+      "at": "withdraw",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 0
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "value": 1
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shares": 1
+     },
+     "expect": {
+      "at": "assetBalances",
+      "valid": false,
+      "violation": "underflow"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shares": 1
+     },
+     "expect": {
+      "at": "assetBalances",
+      "valid": false,
+      "violation": "underflow"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "harvest",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "renounceOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 0,
+      "spender": "0x00000000000000000000000000000000000000a1",
+      "value": 9223372036854775807
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "value": 9223372036854775807
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "value": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "value": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x00000000000000000000000000000000000000a1",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": 9223372036854775807
+       }
+      },
+      "assetBalances": {},
+      "assetSupply": 0,
+      "balances": {},
+      "owner": "0x0000000000000000000000000000000000000000",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "renounceOwnership"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/edge/01",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 9223372036854775806,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 9223372036854775806,
+      "totalSupply": 0
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "at": "mint",
+      "valid": false,
+      "violation": "guard_error"
+     },
+     "transition": "mint"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "at": "assetSupply",
+      "valid": false,
+      "violation": "overflow"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "at": "totalAssets",
+      "valid": false,
+      "violation": "overflow"
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {},
+      "assetSupply": 9223372036854775807,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 9223372036854775807,
+      "totalSupply": 0
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 0
+     },
+     "expect": {
+      "at": "deposit",
+      "valid": false,
+      "violation": "guard_error"
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 1
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_error"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "maxRedeem": 0,
+      "receiver": "0x00000000000000000000000000000000000000a1",
+      "shareOwner": "0x00000000000000000000000000000000000000a1",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "valid": false,
+      "violation": "guard_error"
+     },
+     "transition": "redeem"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/edge/02",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000b0": 9223372036854775807
+      },
+      "assetSupply": 9223372036854775807,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "at": "assetSupply",
+      "valid": false,
+      "violation": "overflow"
+     },
+     "transition": "harvest"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "at": "assetBalances",
+      "valid": false,
+      "violation": "overflow"
+     },
+     "transition": "fundAssets"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/edge/03",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "assets": 9223372036854775807,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a1": 9223372036854775807
+      },
+      "assetSupply": 9223372036854775807,
+      "balances": {},
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 0,
+      "totalSupply": 0
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "assets": 9223372036854775806,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiver": "0x00000000000000000000000000000000000000b0",
+      "shares": 9223372036854775806
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "allowances": {},
+      "assetBalances": {
+       "0x00000000000000000000000000000000000000a1": 1
+      },
+      "assetSupply": 9223372036854775807,
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 9223372036854775806
+      },
+      "owner": "0x00000000000000000000000000000000000000a1",
+      "totalAssets": 9223372036854775806,
+      "totalSupply": 9223372036854775806
+     },
+     "transition": "deposit"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 9223372036854775807,
+      "assets": 1,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "maxRedeem": 9223372036854775806,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x00000000000000000000000000000000000000b0",
+      "shares": 1
+     },
+     "expect": {
+      "at": "redeem",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "allowances": {},
+    "assetBalances": {},
+    "assetSupply": 0,
+    "balances": {},
+    "owner": "0x00000000000000000000000000000000000000a1",
+    "totalAssets": 0,
+    "totalSupply": 0
+   },
+   "name": "ERC4626/edge/04",
+   "net": "pflow/ERC4626",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "current": 9223372036854775807,
+      "spender": "0x0000000000000000000000000000000000000000",
+      "value": 1
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC20InvalidSpender",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 9223372036854775806,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "maxRedeem": 0,
+      "receiver": "0x0000000000000000000000000000000000000000",
+      "shareOwner": "0x00000000000000000000000000000000000000a2",
+      "shares": 0
+     },
+     "expect": {
+      "at": "redeem",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "redeem"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC20InsufficientAllowance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "allowanceSpent": 0,
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "maxWithdraw": 0,
+      "receiver": "0x00000000000000000000000000000000000000a2",
+      "shareOwner": "0x0000000000000000000000000000000000000000",
+      "shares": 1
+     },
+     "expect": {
+      "at": "withdraw",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "withdraw"
+    },
+    {
+     "bindings": {
+      "assets": 0,
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "fundAssets",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "fundAssets"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 1
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "value": 9223372036854775806
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "value": 9223372036854775807
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "value": 9223372036854775806
+     },
+     "expect": {
+      "at": "transfer",
+      "error": "ERC20InsufficientBalance",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transfer"
+    }
+   ],
+   "tier": "edge"
+  }
+ ]
+}

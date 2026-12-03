@@ -1,0 +1,884 @@
+{
+ "element_refs": {
+  "pflow/ERC2612#acl:grantRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC2612#acl:mint/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC2612#acl:revokeRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC2612#clause:approve/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidSpender-address-"
+  ],
+  "pflow/ERC2612#clause:burn/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientBalance-address-uint256-uint256-"
+  ],
+  "pflow/ERC2612#clause:mint/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC2612#clause:permit/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Permit-ERC2612ExpiredSignature-uint256-"
+  ],
+  "pflow/ERC2612#clause:permit/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Permit-ERC2612InvalidSigner-address-address-"
+  ],
+  "pflow/ERC2612#clause:permit/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidApprover-address-"
+  ],
+  "pflow/ERC2612#clause:permit/4": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidSpender-address-"
+  ],
+  "pflow/ERC2612#clause:renounceRole/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-AccessControlBadConfirmation--"
+  ],
+  "pflow/ERC2612#clause:transfer/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC2612#clause:transfer/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientBalance-address-uint256-uint256-"
+  ],
+  "pflow/ERC2612#clause:transferFrom/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientAllowance-address-uint256-uint256-"
+  ],
+  "pflow/ERC2612#clause:transferFrom/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidApprover-address-"
+  ],
+  "pflow/ERC2612#clause:transferFrom/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC2612#clause:transferFrom/4": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientBalance-address-uint256-uint256-"
+  ],
+  "pflow/ERC2612#event:Approval": [
+   "https://eips.ethereum.org/EIPS/eip-20#approval"
+  ],
+  "pflow/ERC2612#event:RoleAdminChanged": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleAdminChanged-bytes32-bytes32-bytes32-"
+  ],
+  "pflow/ERC2612#event:RoleGranted": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleGranted-bytes32-address-address-"
+  ],
+  "pflow/ERC2612#event:RoleRevoked": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleRevoked-bytes32-address-address-"
+  ],
+  "pflow/ERC2612#event:Transfer": [
+   "https://eips.ethereum.org/EIPS/eip-20#transfer-1"
+  ],
+  "pflow/ERC2612#place:allowances": [
+   "https://eips.ethereum.org/EIPS/eip-20#allowance",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-allowance-address-address-"
+  ],
+  "pflow/ERC2612#place:balances": [
+   "https://eips.ethereum.org/EIPS/eip-20#balanceof",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-balanceOf-address-"
+  ],
+  "pflow/ERC2612#place:nonces": [
+   "https://eips.ethereum.org/EIPS/eip-2612#specification",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Permit-nonces-address-"
+  ],
+  "pflow/ERC2612#place:roleAdmin": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-getRoleAdmin-bytes32-"
+  ],
+  "pflow/ERC2612#place:roles": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-_roles",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-hasRole-bytes32-address-"
+  ],
+  "pflow/ERC2612#place:totalSupply": [
+   "https://eips.ethereum.org/EIPS/eip-20#totalsupply",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-totalSupply--"
+  ],
+  "pflow/ERC2612#role:DEFAULT_ADMIN_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-DEFAULT_ADMIN_ROLE-bytes32"
+  ],
+  "pflow/ERC2612#role:MINTER_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC2612#transition:approve": [
+   "https://eips.ethereum.org/EIPS/eip-20#approve",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-approve-address-uint256-"
+  ],
+  "pflow/ERC2612#transition:burn": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Burnable-burn-uint256-"
+  ],
+  "pflow/ERC2612#transition:grantRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-grantRole-bytes32-address-"
+  ],
+  "pflow/ERC2612#transition:mint": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-_mint-address-uint256-"
+  ],
+  "pflow/ERC2612#transition:permit": [
+   "https://eips.ethereum.org/EIPS/eip-2612#specification",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Permit-permit-address-address-uint256-uint256-uint8-bytes32-bytes32-"
+  ],
+  "pflow/ERC2612#transition:renounceRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-renounceRole-bytes32-address-"
+  ],
+  "pflow/ERC2612#transition:revokeRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-revokeRole-bytes32-address-"
+  ],
+  "pflow/ERC2612#transition:transfer": [
+   "https://eips.ethereum.org/EIPS/eip-20#transfer",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-transfer-address-uint256-"
+  ],
+  "pflow/ERC2612#transition:transferFrom": [
+   "https://eips.ethereum.org/EIPS/eip-20#transferfrom",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-transferFrom-address-address-uint256-"
+  ]
+ },
+ "id": "pflow/ERC2612",
+ "includes": [
+  {
+   "links": [],
+   "standard": "pflow/ERC20"
+  },
+  {
+   "links": [
+    {
+     "condition": "roles[roleAdmin[role]][caller]",
+     "from": "pflow/ERC2612#transition:grantRole",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    },
+    {
+     "condition": "roles[roleAdmin[role]][caller]",
+     "from": "pflow/ERC2612#transition:revokeRole",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    },
+    {
+     "condition": "roles[\"0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6\"][caller]",
+     "from": "pflow/ERC2612#transition:mint",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    }
+   ],
+   "standard": "pflow/AccessControl"
+  }
+ ],
+ "provenance": [
+  "EIP-2612: permit, nonces",
+  "OpenZeppelin Contracts 5.x ERC20Permit (MIT): errors",
+  "the ERC-20 here (pflow/ERC20)"
+ ],
+ "refs": [
+  "https://eips.ethereum.org/EIPS/eip-2612",
+  "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20Permit"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleGranted",
+    "guard": "!hasRole(role, account)",
+    "id": "grantRole"
+   },
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "hasRole(role, account)",
+    "id": "revokeRole"
+   },
+   {
+    "errors": [
+     {
+      "clause": 1,
+      "error": "AccessControlBadConfirmation"
+     }
+    ],
+    "event_bindings": {
+     "account": "callerConfirmation",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+    "id": "renounceRole"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidReceiver"
+     },
+     {
+      "args": [
+       "caller",
+       "balances[caller]",
+       "value"
+      ],
+      "clause": 2,
+      "error": "ERC20InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "caller",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "Transfer",
+    "guard": "to != address(0) && balances[caller] >= value",
+    "id": "transfer"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "spender"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidSpender"
+     }
+    ],
+    "event_bindings": {
+     "owner": "caller",
+     "spender": "spender",
+     "value": "value"
+    },
+    "event_id": "Approval",
+    "guard": "spender != address(0) && current == allowances[caller][spender]",
+    "id": "approve"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "allowances[from][caller]",
+       "value"
+      ],
+      "clause": 1,
+      "error": "ERC20InsufficientAllowance"
+     },
+     {
+      "args": [
+       "from"
+      ],
+      "clause": 2,
+      "error": "ERC20InvalidApprover"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 3,
+      "error": "ERC20InvalidReceiver"
+     },
+     {
+      "args": [
+       "from",
+       "balances[from]",
+       "value"
+      ],
+      "clause": 4,
+      "error": "ERC20InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "from",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "Transfer",
+    "guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+    "id": "transferFrom"
+   },
+   {
+    "access": "onlyRole(MINTER_ROLE)",
+    "errors": [
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "from": "address(0)",
+     "to": "to",
+     "value": "amount"
+    },
+    "event_id": "Transfer",
+    "guard": "to != address(0)",
+    "id": "mint"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "balances[caller]",
+       "value"
+      ],
+      "clause": 1,
+      "error": "ERC20InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "caller",
+     "to": "address(0)",
+     "value": "value"
+    },
+    "event_id": "Transfer",
+    "guard": "balances[caller] >= value",
+    "id": "burn"
+   },
+   {
+    "bindings": [
+     {
+      "call": "block.timestamp",
+      "name": "now",
+      "source": "clock",
+      "type": "uint256"
+     },
+     {
+      "call": "ecrecover(EIP-712 digest of Permit(owner, spender, value, nonces[owner], deadline), v, r, s), address(0) for a malformed signature or an s in the upper half",
+      "name": "signer",
+      "source": "signature",
+      "type": "address"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "deadline"
+      ],
+      "clause": 1,
+      "error": "ERC2612ExpiredSignature"
+     },
+     {
+      "args": [
+       "signer",
+       "owner"
+      ],
+      "clause": 2,
+      "error": "ERC2612InvalidSigner"
+     },
+     {
+      "args": [
+       "owner"
+      ],
+      "clause": 3,
+      "error": "ERC20InvalidApprover"
+     },
+     {
+      "args": [
+       "spender"
+      ],
+      "clause": 4,
+      "error": "ERC20InvalidSpender"
+     }
+    ],
+    "event_bindings": {
+     "owner": "owner",
+     "spender": "spender",
+     "value": "value"
+    },
+    "event_id": "Approval",
+    "guard": "now <= deadline && signer == owner && owner != address(0) && spender != address(0) && current == allowances[owner][spender]",
+    "id": "permit"
+   }
+  ],
+  "arcs": [
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "grantRole",
+    "target": "roles",
+    "value": "true"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "roles",
+    "target": "revokeRole"
+   },
+   {
+    "keys": [
+     "role",
+     "callerConfirmation"
+    ],
+    "source": "roles",
+    "target": "renounceRole"
+   },
+   {
+    "keys": [
+     "caller"
+    ],
+    "source": "balances",
+    "target": "transfer",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "transfer",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "caller",
+     "spender"
+    ],
+    "source": "allowances",
+    "target": "approve",
+    "value": "current"
+   },
+   {
+    "keys": [
+     "caller",
+     "spender"
+    ],
+    "source": "approve",
+    "target": "allowances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "from",
+     "caller"
+    ],
+    "source": "allowances",
+    "target": "transferFrom",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "from"
+    ],
+    "source": "balances",
+    "target": "transferFrom",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "transferFrom",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "mint",
+    "target": "balances",
+    "value": "amount"
+   },
+   {
+    "source": "mint",
+    "target": "totalSupply",
+    "value": "amount"
+   },
+   {
+    "keys": [
+     "caller"
+    ],
+    "source": "balances",
+    "target": "burn",
+    "value": "value"
+   },
+   {
+    "source": "totalSupply",
+    "target": "burn",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "owner"
+    ],
+    "source": "permit",
+    "target": "nonces",
+    "value": "1"
+   },
+   {
+    "keys": [
+     "owner",
+     "spender"
+    ],
+    "source": "allowances",
+    "target": "permit",
+    "value": "current"
+   },
+   {
+    "keys": [
+     "owner",
+     "spender"
+    ],
+    "source": "permit",
+    "target": "allowances",
+    "value": "value"
+   }
+  ],
+  "constraints": [
+   {
+    "expr": "sum(balances) == totalSupply",
+    "id": "conservation"
+   },
+   {
+    "expr": "forall a: balances[a] >= 0",
+    "id": "non_negative"
+   }
+  ],
+  "errors": [
+   {
+    "id": "AccessControlUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "neededRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "AccessControlUnauthorizedAccount(address,bytes32)"
+   },
+   {
+    "id": "AccessControlBadConfirmation",
+    "parameters": [],
+    "signature": "AccessControlBadConfirmation()"
+   },
+   {
+    "id": "ERC20InsufficientBalance",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "name": "balance",
+      "type": "uint256"
+     },
+     {
+      "name": "needed",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC20InsufficientBalance(address,uint256,uint256)"
+   },
+   {
+    "id": "ERC20InvalidReceiver",
+    "parameters": [
+     {
+      "name": "receiver",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidReceiver(address)"
+   },
+   {
+    "id": "ERC20InvalidSender",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidSender(address)"
+   },
+   {
+    "id": "ERC20InvalidSpender",
+    "parameters": [
+     {
+      "name": "spender",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidSpender(address)"
+   },
+   {
+    "id": "ERC20InvalidApprover",
+    "parameters": [
+     {
+      "name": "approver",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidApprover(address)"
+   },
+   {
+    "id": "ERC20InsufficientAllowance",
+    "parameters": [
+     {
+      "name": "spender",
+      "type": "address"
+     },
+     {
+      "name": "allowance",
+      "type": "uint256"
+     },
+     {
+      "name": "needed",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC20InsufficientAllowance(address,uint256,uint256)"
+   },
+   {
+    "id": "ERC2612ExpiredSignature",
+    "parameters": [
+     {
+      "name": "deadline",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC2612ExpiredSignature(uint256)"
+   },
+   {
+    "id": "ERC2612InvalidSigner",
+    "parameters": [
+     {
+      "name": "signer",
+      "type": "address"
+     },
+     {
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC2612InvalidSigner(address,address)"
+   }
+  ],
+  "events": [
+   {
+    "id": "RoleGranted",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleGranted(bytes32,address,address)"
+   },
+   {
+    "id": "RoleRevoked",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleRevoked(bytes32,address,address)"
+   },
+   {
+    "id": "RoleAdminChanged",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "previousAdminRole",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "newAdminRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+   },
+   {
+    "id": "Transfer",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Transfer(address,address,uint256)"
+   },
+   {
+    "id": "Approval",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "spender",
+      "type": "address"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Approval(address,address,uint256)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "defaultAdmin",
+    "type": "address"
+   },
+   {
+    "name": "minter",
+    "type": "address"
+   },
+   {
+    "name": "name",
+    "type": "string"
+   },
+   {
+    "name": "symbol",
+    "type": "string"
+   },
+   {
+    "name": "decimals",
+    "type": "uint8"
+   }
+  ],
+  "genesis_events": [
+   {
+    "bindings": {
+     "newAdminRole": "DEFAULT_ADMIN_ROLE",
+     "previousAdminRole": "DEFAULT_ADMIN_ROLE",
+     "role": "MINTER_ROLE"
+    },
+    "event": "RoleAdminChanged"
+   }
+  ],
+  "interfaces": [
+   {
+    "id": "0x01ffc9a7",
+    "name": "IERC165"
+   },
+   {
+    "id": "0x7965db0b",
+    "name": "IAccessControl"
+   }
+  ],
+  "name": "ERC2612",
+  "roles": [
+   {
+    "id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "name": "DEFAULT_ADMIN_ROLE"
+   },
+   {
+    "id": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+    "name": "MINTER_ROLE"
+   }
+  ],
+  "states": [
+   {
+    "exported": true,
+    "id": "roles",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "$defaultAdmin": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "$minter": true
+     }
+    },
+    "type": "map[bytes32]map[address]bool"
+   },
+   {
+    "exported": true,
+    "id": "roleAdmin",
+    "type": "map[bytes32]bytes32"
+   },
+   {
+    "exported": true,
+    "id": "totalSupply",
+    "type": "uint256"
+   },
+   {
+    "exported": true,
+    "id": "balances",
+    "type": "map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "allowances",
+    "type": "map[address]map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "nonces",
+    "type": "map[address]uint256"
+   }
+  ],
+  "version": "1.0.0",
+  "views": [
+   {
+    "name": "name",
+    "returns": "string",
+    "value": "$name"
+   },
+   {
+    "name": "symbol",
+    "returns": "string",
+    "value": "$symbol"
+   },
+   {
+    "name": "decimals",
+    "returns": "uint8",
+    "value": "$decimals"
+   }
+  ]
+ },
+ "title": "ERC-2612: Permit Extension for EIP-20 Signed Approvals"
+}

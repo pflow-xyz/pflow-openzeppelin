@@ -1,0 +1,175 @@
+{
+  "net": "pflow/ERC20",
+  "contract": "PflowERC20",
+  "constructor": [
+    {
+      "holder_of_role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "holder_of_role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+    }
+  ],
+  "calls": {
+    "grantRole": {
+      "sig": "grantRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "revokeRole": {
+      "sig": "revokeRole(bytes32,address)",
+      "args": [
+        "role",
+        "account"
+      ]
+    },
+    "renounceRole": {
+      "sig": "renounceRole(bytes32,address)",
+      "args": [
+        "role",
+        "callerConfirmation"
+      ]
+    },
+    "transfer": {
+      "sig": "transfer(address,uint256)",
+      "args": [
+        "to",
+        "value"
+      ]
+    },
+    "approve": {
+      "sig": "approve(address,uint256)",
+      "args": [
+        "spender",
+        "value"
+      ]
+    },
+    "transferFrom": {
+      "sig": "transferFrom(address,address,uint256)",
+      "args": [
+        "from",
+        "to",
+        "value"
+      ]
+    },
+    "mint": {
+      "sig": "mint(address,uint256)",
+      "args": [
+        "to",
+        "amount"
+      ]
+    },
+    "burn": {
+      "sig": "burn(uint256)",
+      "args": [
+        "value"
+      ]
+    }
+  },
+  "places": {
+    "roles": {
+      "getter": "hasRole",
+      "keys": [
+        "bytes32",
+        "address"
+      ],
+      "val": "bool"
+    },
+    "roleAdmin": {
+      "getter": "getRoleAdmin",
+      "keys": [
+        "bytes32"
+      ],
+      "val": "bytes32"
+    },
+    "totalSupply": {
+      "getter": "totalSupply",
+      "keys": [],
+      "val": "uint256"
+    },
+    "balances": {
+      "getter": "balanceOf",
+      "keys": [
+        "address"
+      ],
+      "val": "uint256"
+    },
+    "allowances": {
+      "getter": "allowance",
+      "keys": [
+        "address",
+        "address"
+      ],
+      "val": "uint256"
+    }
+  },
+  "errors": {
+    "ERC20InvalidReceiver": "IERC20Errors",
+    "ERC20InvalidSender": "IERC20Errors",
+    "ERC20InvalidSpender": "IERC20Errors",
+    "ERC20InvalidApprover": "IERC20Errors",
+    "ERC20InsufficientBalance": "IERC20Errors",
+    "ERC20InsufficientAllowance": "IERC20Errors",
+    "AccessControlUnauthorizedAccount": "IAccessControl",
+    "AccessControlBadConfirmation": "IAccessControl"
+  },
+  "imports": [
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+    "@openzeppelin/contracts/access/IAccessControl.sol"
+  ],
+  "divergences": [
+    {
+      "id": "stale-read-binding",
+      "when": {
+        "transition": "approve",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "skip",
+      "state": "unchanged",
+      "what": "The net's approve carries the allowance it read (`current`) and refuses when it is stale (a front-run guard). OZ's approve(spender, value) has no such argument, so a stale read cannot be sent; the net's refusal has no OZ counterpart and the step is not replayed."
+    },
+    {
+      "id": "noop-grant",
+      "when": {
+        "transition": "grantRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "grantRole of a role the account already holds: OZ succeeds and changes nothing; the net refuses it so no firing emits RoleGranted for nothing."
+    },
+    {
+      "id": "noop-revoke",
+      "when": {
+        "transition": "revokeRole",
+        "violation": "guard_false"
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "revokeRole of a role the account lacks: OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "noop-renounce",
+      "when": {
+        "transition": "renounceRole",
+        "violation": "guard_false",
+        "no_error": true
+      },
+      "oz": "success",
+      "state": "unchanged",
+      "what": "renounceRole of a role the caller lacks (confirmation matches): OZ succeeds silently; the net refuses it."
+    },
+    {
+      "id": "int64-bound",
+      "when": {
+        "violation": "overflow"
+      },
+      "oz": "success",
+      "state": "changed",
+      "truncate": true,
+      "what": "The net's integers stop at int64 (docs/standards.md, Integers); OZ's are uint256. A mint past int64 max is the net's overflow, OZ's success. The trace ends here: OZ has left the region the net models."
+    }
+  ]
+}

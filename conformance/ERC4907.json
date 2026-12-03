@@ -1,0 +1,2941 @@
+{
+ "conformance_version": 6,
+ "initial_markings": [
+  {
+   "marking": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "net": "pflow/ERC4907"
+  }
+ ],
+ "invariants": [
+  {
+   "basis": "incidence, counting entries: assumes the guards make each set and clear change presence; held by every explored state",
+   "id": "count:owners-balances",
+   "net": "pflow/ERC4907",
+   "terms": [
+    {
+     "agg": "count",
+     "place": "owners",
+     "weight": 1
+    },
+    {
+     "agg": "sum",
+     "place": "balances",
+     "weight": -1
+    }
+   ],
+   "text": "count(owners) - sum(balances) == 0",
+   "total": 0
+  }
+ ],
+ "invariants_refuted": [
+  {
+   "id": "count:tokenApprovals-count:users",
+   "net": "pflow/ERC4907",
+   "text": "count(tokenApprovals) - count(users) == 0",
+   "tier": "small",
+   "value_in_counterexample": -1
+  }
+ ],
+ "net": "pflow/ERC4907",
+ "trace_bounds": [
+  {
+   "complete": false,
+   "coverage_keys": 239,
+   "coverage_keys_hit": 184,
+   "edges": 81190,
+   "invariants_checked": 194,
+   "net": "pflow/ERC4907",
+   "outcomes": 36,
+   "outcomes_missing": [],
+   "states": 97,
+   "steps": 60,
+   "tier": "small",
+   "traces": 10,
+   "valid_edges": 7362,
+   "valid_edges_not_a_call": 0
+  },
+  {
+   "complete": false,
+   "coverage_keys": 379,
+   "coverage_keys_hit": 226,
+   "edges": 36519,
+   "invariants_checked": 98,
+   "net": "pflow/ERC4907",
+   "outcomes": 36,
+   "outcomes_missing": [],
+   "states": 49,
+   "steps": 60,
+   "tier": "edge",
+   "traces": 8,
+   "valid_edges": 2607,
+   "valid_edges_not_a_call": 534
+  }
+ ],
+ "traces": [
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/00",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": false,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "expires": 3,
+      "tokenId": 1,
+      "user": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "at": "setUser",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setUser"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a2",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a2",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "at": "renounceRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "renounceRole"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x0000000000000000000000000000000000000000",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "renounceRole",
+      "error": "AccessControlBadConfirmation",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "renounceRole"
+    },
+    {
+     "bindings": {
+      "approved": true,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "setApprovalForAll",
+      "error": "ERC721InvalidOperator",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a1": true,
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "grantRole"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/01",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "revokeRole"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/02",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "renounceRole"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/03",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "approved": true,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": true
+       }
+      },
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": true
+       }
+      },
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/04",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 2,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 2,
+      "from": "0x00000000000000000000000000000000000000c3",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 3,
+      "from": "0x00000000000000000000000000000000000000a1",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721IncorrectOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721InvalidApprover",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidSender",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 1,
+      "from": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "burn",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000c3",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "transferFrom"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/05",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000c3",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeTransferFrom"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/06",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "expires": 2,
+      "tokenId": 1,
+      "user": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {
+       "1": 2
+      },
+      "users": {}
+     },
+     "transition": "setUser"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/07",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {
+       "1": "0x00000000000000000000000000000000000000c3"
+      },
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "approve"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/08",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000c3": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "0": "0x00000000000000000000000000000000000000c3"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 3,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721IncorrectOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000c3",
+      "tokenId": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 1
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a1": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a1"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "expires": 1,
+      "tokenId": 1,
+      "user": "0x00000000000000000000000000000000000000b0"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a1": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a1"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {
+       "1": 1
+      },
+      "users": {
+       "1": "0x00000000000000000000000000000000000000b0"
+      }
+     },
+     "transition": "setUser"
+    },
+    {
+     "bindings": {
+      "approved": true,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a1": 1
+      },
+      "operatorApprovals": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": true
+       }
+      },
+      "owners": {
+       "1": "0x00000000000000000000000000000000000000a1"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {
+       "1": 1
+      },
+      "users": {
+       "1": "0x00000000000000000000000000000000000000b0"
+      }
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 3,
+      "from": "0x00000000000000000000000000000000000000a1",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/small/09",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000c3",
+      "currentExpires": 0,
+      "expires": 1,
+      "tokenId": 2,
+      "user": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "setUser",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setUser"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 1,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 3
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 2
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/00",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 1,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 9223372036854775806,
+      "expires": 0,
+      "tokenId": 1,
+      "user": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "at": "setUser",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setUser"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775806
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775806
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a2",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a2",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "at": "renounceRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "renounceRole"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x0000000000000000000000000000000000000000",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "renounceRole",
+      "error": "AccessControlBadConfirmation",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "renounceRole"
+    },
+    {
+     "bindings": {
+      "approved": true,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "setApprovalForAll",
+      "error": "ERC721InvalidOperator",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "9223372036854775807": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721IncorrectOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721InsufficientApproval",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 1,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "burn",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721InvalidApprover",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidSender",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "expires": 1,
+      "tokenId": 9223372036854775807,
+      "user": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "9223372036854775807": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {
+       "9223372036854775807": 1
+      },
+      "users": {}
+     },
+     "transition": "setUser"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/01",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a1": true,
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "grantRole"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/02",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "revokeRole"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/03",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "callerConfirmation": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "renounceRole"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/04",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "approved": true,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {
+       "0x00000000000000000000000000000000000000a1": {
+        "0x00000000000000000000000000000000000000a1": true
+       }
+      },
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "approved": false,
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "operator": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "setApprovalForAll"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 9223372036854775807,
+      "from": "0x00000000000000000000000000000000000000a1",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721IncorrectOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000a2": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000a2"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeTransferFrom"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/05",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 0,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {},
+      "operatorApprovals": {},
+      "owners": {},
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 2
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {
+       "2": "0x00000000000000000000000000000000000000b0"
+      },
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "approve"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/06",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 0
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "balances": {
+       "0x00000000000000000000000000000000000000b0": 1
+      },
+      "operatorApprovals": {},
+      "owners": {
+       "0": "0x00000000000000000000000000000000000000b0"
+      },
+      "roleAdmin": {},
+      "roles": {
+       "0x0000000000000000000000000000000000000000000000000000000000000000": {
+        "0x00000000000000000000000000000000000000a1": true
+       },
+       "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+        "0x00000000000000000000000000000000000000a2": true
+       }
+      },
+      "tokenApprovals": {},
+      "userExpires": {},
+      "users": {}
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 9223372036854775807,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "transferFrom",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "balances": {},
+    "operatorApprovals": {},
+    "owners": {},
+    "roleAdmin": {},
+    "roles": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "0x00000000000000000000000000000000000000a1": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "0x00000000000000000000000000000000000000a2": true
+     }
+    },
+    "tokenApprovals": {},
+    "userExpires": {},
+    "users": {}
+   },
+   "name": "ERC4907/edge/07",
+   "net": "pflow/ERC4907",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 9223372036854775806
+     },
+     "expect": {
+      "at": "safeTransferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeTransferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "currentExpires": 1,
+      "from": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775806
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "currentExpires": 0,
+      "expires": 9223372036854775807,
+      "tokenId": 9223372036854775806,
+      "user": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "setUser",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "setUser"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x00000000000000000000000000000000000000b0",
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "receiverAccepted": false,
+      "to": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "ERC721InvalidReceiver",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 9223372036854775806,
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "transferFrom",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferFrom"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "to": "0x00000000000000000000000000000000000000a2",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000b0",
+      "to": "0x00000000000000000000000000000000000000b0",
+      "tokenId": 0
+     },
+     "expect": {
+      "at": "approve",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "approve"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiverAccepted": false,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 1
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "receiverAccepted": true,
+      "to": "0x00000000000000000000000000000000000000a1",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "safeMint",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "safeMint"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "currentExpires": 0,
+      "from": "0x0000000000000000000000000000000000000000",
+      "tokenId": 9223372036854775807
+     },
+     "expect": {
+      "at": "burn",
+      "error": "ERC721NonexistentToken",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "burn"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x00000000000000000000000000000000000000a1",
+      "caller": "0x0000000000000000000000000000000000000000",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "grantRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "grantRole"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "revokeRole"
+    },
+    {
+     "bindings": {
+      "account": "0x0000000000000000000000000000000000000000",
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "revokeRole",
+      "error": "AccessControlUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "revokeRole"
+    }
+   ],
+   "tier": "edge"
+  }
+ ]
+}

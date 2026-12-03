@@ -1,0 +1,1051 @@
+{
+ "element_refs": {
+  "pflow/ERC1155#acl:grantRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC1155#acl:mint/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC1155#acl:mintBatch/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC1155#acl:revokeRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC1155#clause:burn/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155MissingApprovalForAll-address-address-"
+  ],
+  "pflow/ERC1155#clause:burn/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidSender-address-"
+  ],
+  "pflow/ERC1155#clause:burn/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InsufficientBalance-address-uint256-uint256-uint256-"
+  ],
+  "pflow/ERC1155#clause:burnBatch/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155MissingApprovalForAll-address-address-"
+  ],
+  "pflow/ERC1155#clause:burnBatch/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidSender-address-"
+  ],
+  "pflow/ERC1155#clause:burnBatch/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidArrayLength-uint256-uint256-"
+  ],
+  "pflow/ERC1155#clause:mint/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:mint/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:mintBatch/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:mintBatch/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidArrayLength-uint256-uint256-"
+  ],
+  "pflow/ERC1155#clause:mintBatch/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:renounceRole/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-AccessControlBadConfirmation--"
+  ],
+  "pflow/ERC1155#clause:safeBatchTransferFrom/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155MissingApprovalForAll-address-address-"
+  ],
+  "pflow/ERC1155#clause:safeBatchTransferFrom/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:safeBatchTransferFrom/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidSender-address-"
+  ],
+  "pflow/ERC1155#clause:safeBatchTransferFrom/4": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidArrayLength-uint256-uint256-"
+  ],
+  "pflow/ERC1155#clause:safeBatchTransferFrom/5": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:safeTransferFrom/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155MissingApprovalForAll-address-address-"
+  ],
+  "pflow/ERC1155#clause:safeTransferFrom/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:safeTransferFrom/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidSender-address-"
+  ],
+  "pflow/ERC1155#clause:safeTransferFrom/4": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InsufficientBalance-address-uint256-uint256-uint256-"
+  ],
+  "pflow/ERC1155#clause:safeTransferFrom/5": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidReceiver-address-"
+  ],
+  "pflow/ERC1155#clause:setApprovalForAll/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-ERC1155InvalidOperator-address-"
+  ],
+  "pflow/ERC1155#event:ApprovalForAll": [
+   "https://eips.ethereum.org/EIPS/eip-1155#approvalforall"
+  ],
+  "pflow/ERC1155#event:RoleAdminChanged": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleAdminChanged-bytes32-bytes32-bytes32-"
+  ],
+  "pflow/ERC1155#event:RoleGranted": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleGranted-bytes32-address-address-"
+  ],
+  "pflow/ERC1155#event:RoleRevoked": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleRevoked-bytes32-address-address-"
+  ],
+  "pflow/ERC1155#event:TransferBatch": [
+   "https://eips.ethereum.org/EIPS/eip-1155#transferbatch"
+  ],
+  "pflow/ERC1155#event:TransferSingle": [
+   "https://eips.ethereum.org/EIPS/eip-1155#transfersingle"
+  ],
+  "pflow/ERC1155#place:balances": [
+   "https://eips.ethereum.org/EIPS/eip-1155#balanceof",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-balanceOf-address-uint256-"
+  ],
+  "pflow/ERC1155#place:operatorApprovals": [
+   "https://eips.ethereum.org/EIPS/eip-1155#isapprovedforall"
+  ],
+  "pflow/ERC1155#place:roleAdmin": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-getRoleAdmin-bytes32-"
+  ],
+  "pflow/ERC1155#place:roles": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-_roles",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-hasRole-bytes32-address-"
+  ],
+  "pflow/ERC1155#place:tokenSupply": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155Supply-totalSupply-uint256-"
+  ],
+  "pflow/ERC1155#role:DEFAULT_ADMIN_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-DEFAULT_ADMIN_ROLE-bytes32"
+  ],
+  "pflow/ERC1155#role:MINTER_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/ERC1155#transition:burn": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155Burnable-burn-address-uint256-uint256-"
+  ],
+  "pflow/ERC1155#transition:burnBatch": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155Burnable-burnBatch-address-uint256---uint256---"
+  ],
+  "pflow/ERC1155#transition:grantRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-grantRole-bytes32-address-"
+  ],
+  "pflow/ERC1155#transition:mint": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-_mint-address-uint256-uint256-bytes-"
+  ],
+  "pflow/ERC1155#transition:mintBatch": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-_mintBatch-address-uint256---uint256---bytes-"
+  ],
+  "pflow/ERC1155#transition:renounceRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-renounceRole-bytes32-address-"
+  ],
+  "pflow/ERC1155#transition:revokeRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-revokeRole-bytes32-address-"
+  ],
+  "pflow/ERC1155#transition:safeBatchTransferFrom": [
+   "https://eips.ethereum.org/EIPS/eip-1155#safebatchtransferfrom",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-safeBatchTransferFrom-address-address-uint256---uint256---bytes-"
+  ],
+  "pflow/ERC1155#transition:safeTransferFrom": [
+   "https://eips.ethereum.org/EIPS/eip-1155#safetransferfrom",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-safeTransferFrom-address-address-uint256-uint256-bytes-"
+  ],
+  "pflow/ERC1155#transition:setApprovalForAll": [
+   "https://eips.ethereum.org/EIPS/eip-1155#setapprovalforall",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155-setApprovalForAll-address-bool-"
+  ]
+ },
+ "id": "pflow/ERC1155",
+ "includes": [
+  {
+   "links": [
+    {
+     "condition": "roles[roleAdmin[role]][caller]",
+     "from": "pflow/ERC1155#transition:grantRole",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    },
+    {
+     "condition": "roles[roleAdmin[role]][caller]",
+     "from": "pflow/ERC1155#transition:revokeRole",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    },
+    {
+     "condition": "roles[\"0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6\"][caller]",
+     "from": "pflow/ERC1155#transition:mint",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    },
+    {
+     "condition": "roles[\"0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6\"][caller]",
+     "from": "pflow/ERC1155#transition:mintBatch",
+     "kind": "guard",
+     "to": "pflow/AccessControl#place:roles"
+    }
+   ],
+   "standard": "pflow/AccessControl"
+  }
+ ],
+ "provenance": [
+  "EIP-1155: functions, events, receiver acceptance",
+  "OpenZeppelin Contracts 5.x ERC1155, ERC1155Burnable, ERC1155Supply, AccessControl wizard preset (MIT): parameter names, errors, minting by MINTER_ROLE",
+  "bitwrap-io erc/ @eac38b19 (MIT)",
+  "go-pflow examples/erc @2a9a0e5b (MIT)"
+ ],
+ "refs": [
+  "https://eips.ethereum.org/EIPS/eip-1155",
+  "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC1155#ERC1155"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleGranted",
+    "guard": "!hasRole(role, account)",
+    "id": "grantRole"
+   },
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "hasRole(role, account)",
+    "id": "revokeRole"
+   },
+   {
+    "errors": [
+     {
+      "clause": 1,
+      "error": "AccessControlBadConfirmation"
+     }
+    ],
+    "event_bindings": {
+     "account": "callerConfirmation",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+    "id": "renounceRole"
+   },
+   {
+    "bindings": [
+     {
+      "call": "to.code.length == 0 || IERC1155Receiver(to).onERC1155Received(caller, from, id, value, data) == IERC1155Receiver.onERC1155Received.selector",
+      "name": "receiverAccepted",
+      "receiver": "to",
+      "source": "callback",
+      "type": "bool"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "from"
+      ],
+      "clause": 1,
+      "error": "ERC1155MissingApprovalForAll"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidReceiver"
+     },
+     {
+      "args": [
+       "from"
+      ],
+      "clause": 3,
+      "error": "ERC1155InvalidSender"
+     },
+     {
+      "args": [
+       "from",
+       "balances[id][from]",
+       "value",
+       "id"
+      ],
+      "clause": 4,
+      "error": "ERC1155InsufficientBalance"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 5,
+      "error": "ERC1155InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "from": "from",
+     "id": "id",
+     "operator": "caller",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "TransferSingle",
+    "guard": "(caller == from || operatorApprovals[from][caller]) && to != address(0) && from != address(0) && balances[id][from] >= value && receiverAccepted",
+    "id": "safeTransferFrom"
+   },
+   {
+    "bindings": [
+     {
+      "call": "to.code.length == 0 || IERC1155Receiver(to).onERC1155BatchReceived(caller, from, ids, values, data) == IERC1155Receiver.onERC1155BatchReceived.selector",
+      "name": "receiverAccepted",
+      "receiver": "to",
+      "source": "callback",
+      "type": "bool"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "from"
+      ],
+      "clause": 1,
+      "error": "ERC1155MissingApprovalForAll"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidReceiver"
+     },
+     {
+      "args": [
+       "from"
+      ],
+      "clause": 3,
+      "error": "ERC1155InvalidSender"
+     },
+     {
+      "args": [
+       "len(ids)",
+       "len(values)"
+      ],
+      "clause": 4,
+      "error": "ERC1155InvalidArrayLength"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 5,
+      "error": "ERC1155InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "from": "from",
+     "ids": "ids",
+     "operator": "caller",
+     "to": "to",
+     "values": "values"
+    },
+    "event_id": "TransferBatch",
+    "guard": "(caller == from || operatorApprovals[from][caller]) && to != address(0) && from != address(0) && len(ids) == len(values) && receiverAccepted",
+    "id": "safeBatchTransferFrom"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "operator"
+      ],
+      "clause": 1,
+      "error": "ERC1155InvalidOperator"
+     }
+    ],
+    "event_bindings": {
+     "account": "caller",
+     "approved": "approved",
+     "operator": "operator"
+    },
+    "event_id": "ApprovalForAll",
+    "guard": "operator != address(0)",
+    "id": "setApprovalForAll"
+   },
+   {
+    "access": "onlyRole(MINTER_ROLE)",
+    "bindings": [
+     {
+      "call": "to.code.length == 0 || IERC1155Receiver(to).onERC1155Received(caller, from, id, value, data) == IERC1155Receiver.onERC1155Received.selector",
+      "name": "receiverAccepted",
+      "receiver": "to",
+      "source": "callback",
+      "type": "bool"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 1,
+      "error": "ERC1155InvalidReceiver"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "from": "address(0)",
+     "id": "id",
+     "operator": "caller",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "TransferSingle",
+    "guard": "to != address(0) && receiverAccepted",
+    "id": "mint"
+   },
+   {
+    "access": "onlyRole(MINTER_ROLE)",
+    "bindings": [
+     {
+      "call": "to.code.length == 0 || IERC1155Receiver(to).onERC1155BatchReceived(caller, from, ids, values, data) == IERC1155Receiver.onERC1155BatchReceived.selector",
+      "name": "receiverAccepted",
+      "receiver": "to",
+      "source": "callback",
+      "type": "bool"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 1,
+      "error": "ERC1155InvalidReceiver"
+     },
+     {
+      "args": [
+       "len(ids)",
+       "len(values)"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidArrayLength"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 3,
+      "error": "ERC1155InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "from": "address(0)",
+     "ids": "ids",
+     "operator": "caller",
+     "to": "to",
+     "values": "values"
+    },
+    "event_id": "TransferBatch",
+    "guard": "to != address(0) && len(ids) == len(values) && receiverAccepted",
+    "id": "mintBatch"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "account"
+      ],
+      "clause": 1,
+      "error": "ERC1155MissingApprovalForAll"
+     },
+     {
+      "args": [
+       "account"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidSender"
+     },
+     {
+      "args": [
+       "account",
+       "balances[id][account]",
+       "value",
+       "id"
+      ],
+      "clause": 3,
+      "error": "ERC1155InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "account",
+     "id": "id",
+     "operator": "caller",
+     "to": "address(0)",
+     "value": "value"
+    },
+    "event_id": "TransferSingle",
+    "guard": "(caller == account || operatorApprovals[account][caller]) && account != address(0) && balances[id][account] >= value",
+    "id": "burn"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "account"
+      ],
+      "clause": 1,
+      "error": "ERC1155MissingApprovalForAll"
+     },
+     {
+      "args": [
+       "account"
+      ],
+      "clause": 2,
+      "error": "ERC1155InvalidSender"
+     },
+     {
+      "args": [
+       "len(ids)",
+       "len(values)"
+      ],
+      "clause": 3,
+      "error": "ERC1155InvalidArrayLength"
+     }
+    ],
+    "event_bindings": {
+     "from": "account",
+     "ids": "ids",
+     "operator": "caller",
+     "to": "address(0)",
+     "values": "values"
+    },
+    "event_id": "TransferBatch",
+    "guard": "(caller == account || operatorApprovals[account][caller]) && account != address(0) && len(ids) == len(values)",
+    "id": "burnBatch"
+   }
+  ],
+  "arcs": [
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "grantRole",
+    "target": "roles",
+    "value": "true"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "roles",
+    "target": "revokeRole"
+   },
+   {
+    "keys": [
+     "role",
+     "callerConfirmation"
+    ],
+    "source": "roles",
+    "target": "renounceRole"
+   },
+   {
+    "keys": [
+     "id",
+     "from"
+    ],
+    "source": "balances",
+    "target": "safeTransferFrom",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "id",
+     "to"
+    ],
+    "source": "safeTransferFrom",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids",
+     "from"
+    ],
+    "source": "balances",
+    "target": "safeBatchTransferFrom",
+    "value": "values"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids",
+     "to"
+    ],
+    "source": "safeBatchTransferFrom",
+    "target": "balances",
+    "value": "values"
+   },
+   {
+    "keys": [
+     "caller",
+     "operator"
+    ],
+    "source": "operatorApprovals",
+    "target": "setApprovalForAll"
+   },
+   {
+    "keys": [
+     "caller",
+     "operator"
+    ],
+    "source": "setApprovalForAll",
+    "target": "operatorApprovals",
+    "value": "approved"
+   },
+   {
+    "keys": [
+     "id",
+     "to"
+    ],
+    "source": "mint",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "id"
+    ],
+    "source": "mint",
+    "target": "tokenSupply",
+    "value": "value"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids",
+     "to"
+    ],
+    "source": "mintBatch",
+    "target": "balances",
+    "value": "values"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids"
+    ],
+    "source": "mintBatch",
+    "target": "tokenSupply",
+    "value": "values"
+   },
+   {
+    "keys": [
+     "id",
+     "account"
+    ],
+    "source": "balances",
+    "target": "burn",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "id"
+    ],
+    "source": "tokenSupply",
+    "target": "burn",
+    "value": "value"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids",
+     "account"
+    ],
+    "source": "balances",
+    "target": "burnBatch",
+    "value": "values"
+   },
+   {
+    "batch": true,
+    "keys": [
+     "ids"
+    ],
+    "source": "tokenSupply",
+    "target": "burnBatch",
+    "value": "values"
+   }
+  ],
+  "constraints": [
+   {
+    "expr": "forall t: sum(balances[t]) == tokenSupply[t]",
+    "id": "tokenSupply"
+   }
+  ],
+  "errors": [
+   {
+    "id": "AccessControlUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "neededRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "AccessControlUnauthorizedAccount(address,bytes32)"
+   },
+   {
+    "id": "AccessControlBadConfirmation",
+    "parameters": [],
+    "signature": "AccessControlBadConfirmation()"
+   },
+   {
+    "id": "ERC1155InsufficientBalance",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "name": "balance",
+      "type": "uint256"
+     },
+     {
+      "name": "needed",
+      "type": "uint256"
+     },
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC1155InsufficientBalance(address,uint256,uint256,uint256)"
+   },
+   {
+    "id": "ERC1155InvalidSender",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC1155InvalidSender(address)"
+   },
+   {
+    "id": "ERC1155InvalidReceiver",
+    "parameters": [
+     {
+      "name": "receiver",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC1155InvalidReceiver(address)"
+   },
+   {
+    "id": "ERC1155MissingApprovalForAll",
+    "parameters": [
+     {
+      "name": "operator",
+      "type": "address"
+     },
+     {
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC1155MissingApprovalForAll(address,address)"
+   },
+   {
+    "id": "ERC1155InvalidOperator",
+    "parameters": [
+     {
+      "name": "operator",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC1155InvalidOperator(address)"
+   },
+   {
+    "id": "ERC1155InvalidArrayLength",
+    "parameters": [
+     {
+      "name": "idsLength",
+      "type": "uint256"
+     },
+     {
+      "name": "valuesLength",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC1155InvalidArrayLength(uint256,uint256)"
+   }
+  ],
+  "events": [
+   {
+    "id": "RoleGranted",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleGranted(bytes32,address,address)"
+   },
+   {
+    "id": "RoleRevoked",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleRevoked(bytes32,address,address)"
+   },
+   {
+    "id": "RoleAdminChanged",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "previousAdminRole",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "newAdminRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+   },
+   {
+    "id": "TransferSingle",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "operator",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "id",
+      "type": "uint256"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     }
+    ],
+    "signature": "TransferSingle(address,address,address,uint256,uint256)"
+   },
+   {
+    "id": "TransferBatch",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "operator",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "ids",
+      "type": "uint256[]"
+     },
+     {
+      "name": "values",
+      "type": "uint256[]"
+     }
+    ],
+    "signature": "TransferBatch(address,address,address,uint256[],uint256[])"
+   },
+   {
+    "id": "ApprovalForAll",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "operator",
+      "type": "address"
+     },
+     {
+      "name": "approved",
+      "type": "bool"
+     }
+    ],
+    "signature": "ApprovalForAll(address,address,bool)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "defaultAdmin",
+    "type": "address"
+   },
+   {
+    "name": "minter",
+    "type": "address"
+   },
+   {
+    "name": "uri",
+    "type": "string"
+   }
+  ],
+  "genesis_events": [
+   {
+    "bindings": {
+     "newAdminRole": "DEFAULT_ADMIN_ROLE",
+     "previousAdminRole": "DEFAULT_ADMIN_ROLE",
+     "role": "MINTER_ROLE"
+    },
+    "event": "RoleAdminChanged"
+   }
+  ],
+  "interfaces": [
+   {
+    "id": "0x01ffc9a7",
+    "name": "IERC165"
+   },
+   {
+    "id": "0x7965db0b",
+    "name": "IAccessControl"
+   },
+   {
+    "id": "0xd9b67a26",
+    "name": "IERC1155"
+   },
+   {
+    "id": "0x0e89341c",
+    "name": "IERC1155MetadataURI"
+   }
+  ],
+  "name": "ERC1155",
+  "roles": [
+   {
+    "id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "name": "DEFAULT_ADMIN_ROLE"
+   },
+   {
+    "id": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+    "name": "MINTER_ROLE"
+   }
+  ],
+  "states": [
+   {
+    "exported": true,
+    "id": "roles",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "$defaultAdmin": true
+     },
+     "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6": {
+      "$minter": true
+     }
+    },
+    "type": "map[bytes32]map[address]bool"
+   },
+   {
+    "exported": true,
+    "id": "roleAdmin",
+    "type": "map[bytes32]bytes32"
+   },
+   {
+    "exported": true,
+    "id": "balances",
+    "type": "map[uint256]map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "operatorApprovals",
+    "type": "map[address]map[address]bool"
+   },
+   {
+    "exported": true,
+    "id": "tokenSupply",
+    "type": "map[uint256]uint256"
+   }
+  ],
+  "version": "1.0.0",
+  "views": [
+   {
+    "name": "uri",
+    "params": [
+     {
+      "name": "id",
+      "type": "uint256"
+     }
+    ],
+    "returns": "string",
+    "value": "$uri"
+   }
+  ]
+ },
+ "title": "ERC-1155: Multi Token Standard"
+}

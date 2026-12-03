@@ -1,0 +1,246 @@
+{
+ "element_refs": {
+  "pflow/AccessControl#acl:grantRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/AccessControl#acl:revokeRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/AccessControl#clause:renounceRole/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-AccessControlBadConfirmation--"
+  ],
+  "pflow/AccessControl#event:RoleAdminChanged": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleAdminChanged-bytes32-bytes32-bytes32-"
+  ],
+  "pflow/AccessControl#event:RoleGranted": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleGranted-bytes32-address-address-"
+  ],
+  "pflow/AccessControl#event:RoleRevoked": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleRevoked-bytes32-address-address-"
+  ],
+  "pflow/AccessControl#place:roleAdmin": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-getRoleAdmin-bytes32-"
+  ],
+  "pflow/AccessControl#place:roles": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-_roles",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-hasRole-bytes32-address-"
+  ],
+  "pflow/AccessControl#role:DEFAULT_ADMIN_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-DEFAULT_ADMIN_ROLE-bytes32"
+  ],
+  "pflow/AccessControl#transition:grantRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-grantRole-bytes32-address-"
+  ],
+  "pflow/AccessControl#transition:renounceRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-renounceRole-bytes32-address-"
+  ],
+  "pflow/AccessControl#transition:revokeRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-revokeRole-bytes32-address-"
+  ]
+ },
+ "id": "pflow/AccessControl",
+ "includes": [],
+ "provenance": [
+  "OpenZeppelin Contracts 5.x access/AccessControl.sol (MIT): names, events, errors"
+ ],
+ "refs": [
+  "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleGranted",
+    "guard": "!hasRole(role, account)",
+    "id": "grantRole"
+   },
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "hasRole(role, account)",
+    "id": "revokeRole"
+   },
+   {
+    "errors": [
+     {
+      "clause": 1,
+      "error": "AccessControlBadConfirmation"
+     }
+    ],
+    "event_bindings": {
+     "account": "callerConfirmation",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "callerConfirmation == caller && hasRole(role, callerConfirmation)",
+    "id": "renounceRole"
+   }
+  ],
+  "arcs": [
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "grantRole",
+    "target": "roles",
+    "value": "true"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "roles",
+    "target": "revokeRole"
+   },
+   {
+    "keys": [
+     "role",
+     "callerConfirmation"
+    ],
+    "source": "roles",
+    "target": "renounceRole"
+   }
+  ],
+  "errors": [
+   {
+    "id": "AccessControlUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "neededRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "AccessControlUnauthorizedAccount(address,bytes32)"
+   },
+   {
+    "id": "AccessControlBadConfirmation",
+    "parameters": [],
+    "signature": "AccessControlBadConfirmation()"
+   }
+  ],
+  "events": [
+   {
+    "id": "RoleGranted",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleGranted(bytes32,address,address)"
+   },
+   {
+    "id": "RoleRevoked",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleRevoked(bytes32,address,address)"
+   },
+   {
+    "id": "RoleAdminChanged",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "previousAdminRole",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "newAdminRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "defaultAdmin",
+    "type": "address"
+   }
+  ],
+  "interfaces": [
+   {
+    "id": "0x01ffc9a7",
+    "name": "IERC165"
+   },
+   {
+    "id": "0x7965db0b",
+    "name": "IAccessControl"
+   }
+  ],
+  "name": "AccessControl",
+  "roles": [
+   {
+    "id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "name": "DEFAULT_ADMIN_ROLE"
+   }
+  ],
+  "states": [
+   {
+    "exported": true,
+    "id": "roles",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "$defaultAdmin": true
+     }
+    },
+    "type": "map[bytes32]map[address]bool"
+   },
+   {
+    "exported": true,
+    "id": "roleAdmin",
+    "type": "map[bytes32]bytes32"
+   }
+  ],
+  "version": "1.0.0"
+ },
+ "title": "AccessControl: role-based access control"
+}

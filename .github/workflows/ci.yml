@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: foundry-rs/foundry-toolchain@v1
+        with: { version: stable }
+      - name: generated tests are current
+        run: make check-gen
+      - name: conformance traces on real OpenZeppelin
+        run: forge test
+      - name: mutation check
+        run: tools/mutants.sh
+  lean:
+    runs-on: ubuntu-latest
+    if: hashFiles('lean/lakefile.toml') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with: { lake-package-directory: lean }

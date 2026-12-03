@@ -1,0 +1,408 @@
+{
+ "element_refs": {
+  "pflow/AccessControlEnumerable#acl:grantRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/AccessControlEnumerable#acl:revokeRole/onlyRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-onlyRole-bytes32-"
+  ],
+  "pflow/AccessControlEnumerable#clause:renounceRole/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-AccessControlBadConfirmation--"
+  ],
+  "pflow/AccessControlEnumerable#event:RoleAdminChanged": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleAdminChanged-bytes32-bytes32-bytes32-"
+  ],
+  "pflow/AccessControlEnumerable#event:RoleGranted": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleGranted-bytes32-address-address-"
+  ],
+  "pflow/AccessControlEnumerable#event:RoleRevoked": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl-RoleRevoked-bytes32-address-address-"
+  ],
+  "pflow/AccessControlEnumerable#place:roleAdmin": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-getRoleAdmin-bytes32-"
+  ],
+  "pflow/AccessControlEnumerable#place:roleMemberCount": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControlEnumerable-getRoleMemberCount-bytes32-"
+  ],
+  "pflow/AccessControlEnumerable#place:roleMemberPositions": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControlEnumerable-_roleMembers",
+   "https://docs.openzeppelin.com/contracts/5.x/api/utils#EnumerableSet-_positions"
+  ],
+  "pflow/AccessControlEnumerable#place:roleMembers": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControlEnumerable-getRoleMember-bytes32-uint256-",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControlEnumerable-_roleMembers"
+  ],
+  "pflow/AccessControlEnumerable#place:roles": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-_roles",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-hasRole-bytes32-address-"
+  ],
+  "pflow/AccessControlEnumerable#role:DEFAULT_ADMIN_ROLE": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-DEFAULT_ADMIN_ROLE-bytes32"
+  ],
+  "pflow/AccessControlEnumerable#transition:grantRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-grantRole-bytes32-address-"
+  ],
+  "pflow/AccessControlEnumerable#transition:renounceRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-renounceRole-bytes32-address-"
+  ],
+  "pflow/AccessControlEnumerable#transition:revokeRole": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl-revokeRole-bytes32-address-"
+  ]
+ },
+ "id": "pflow/AccessControlEnumerable",
+ "includes": [
+  {
+   "links": [],
+   "standard": "pflow/AccessControl"
+  }
+ ],
+ "provenance": [
+  "OpenZeppelin Contracts 5.x access/AccessControl.sol (MIT): names, events, errors",
+  "OpenZeppelin Contracts 5.x access/extensions/AccessControlEnumerable.sol and utils/structs/EnumerableSet.sol (MIT): getRoleMember / getRoleMemberCount; members are kept in 1-based slots with a 1-based position per account (0: absent), and the last member moves into a revoked slot, as EnumerableSet does"
+ ],
+ "refs": [
+  "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControl",
+  "https://docs.openzeppelin.com/contracts/5.x/api/access#AccessControlEnumerable"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleGranted",
+    "guard": "!hasRole(role, account) && index == roleMemberCount[role] + 1",
+    "id": "grantRole"
+   },
+   {
+    "access": "onlyRole(getRoleAdmin(role))",
+    "event_bindings": {
+     "account": "account",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "hasRole(role, account) && index == roleMemberPositions[role][account] && count == roleMemberCount[role] && shift == roleMemberCount[role] - index && ((index == count && moved == address(0)) || (index != count && moved == roleMembers[role][count]))",
+    "id": "revokeRole"
+   },
+   {
+    "errors": [
+     {
+      "clause": 1,
+      "error": "AccessControlBadConfirmation"
+     }
+    ],
+    "event_bindings": {
+     "account": "callerConfirmation",
+     "role": "role",
+     "sender": "caller"
+    },
+    "event_id": "RoleRevoked",
+    "guard": "callerConfirmation == caller && hasRole(role, callerConfirmation) && index == roleMemberPositions[role][callerConfirmation] && count == roleMemberCount[role] && shift == roleMemberCount[role] - index && ((index == count && moved == address(0)) || (index != count && moved == roleMembers[role][count]))",
+    "id": "renounceRole"
+   }
+  ],
+  "arcs": [
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "grantRole",
+    "target": "roles",
+    "value": "true"
+   },
+   {
+    "keys": [
+     "role",
+     "index"
+    ],
+    "source": "grantRole",
+    "target": "roleMembers",
+    "value": "account"
+   },
+   {
+    "keys": [
+     "role"
+    ],
+    "source": "grantRole",
+    "target": "roleMemberCount",
+    "value": "1"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "grantRole",
+    "target": "roleMemberPositions",
+    "value": "index"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "roles",
+    "target": "revokeRole"
+   },
+   {
+    "keys": [
+     "role",
+     "count"
+    ],
+    "source": "roleMembers",
+    "target": "revokeRole"
+   },
+   {
+    "keys": [
+     "role"
+    ],
+    "source": "roleMemberCount",
+    "target": "revokeRole",
+    "value": "1"
+   },
+   {
+    "keys": [
+     "role",
+     "account"
+    ],
+    "source": "roleMemberPositions",
+    "target": "revokeRole",
+    "value": "index"
+   },
+   {
+    "keys": [
+     "role",
+     "moved"
+    ],
+    "source": "roleMemberPositions",
+    "target": "revokeRole",
+    "value": "shift"
+   },
+   {
+    "keys": [
+     "role",
+     "index"
+    ],
+    "source": "revokeRole",
+    "target": "roleMembers",
+    "value": "moved"
+   },
+   {
+    "keys": [
+     "role",
+     "callerConfirmation"
+    ],
+    "source": "roles",
+    "target": "renounceRole"
+   },
+   {
+    "keys": [
+     "role",
+     "count"
+    ],
+    "source": "roleMembers",
+    "target": "renounceRole"
+   },
+   {
+    "keys": [
+     "role"
+    ],
+    "source": "roleMemberCount",
+    "target": "renounceRole",
+    "value": "1"
+   },
+   {
+    "keys": [
+     "role",
+     "callerConfirmation"
+    ],
+    "source": "roleMemberPositions",
+    "target": "renounceRole",
+    "value": "index"
+   },
+   {
+    "keys": [
+     "role",
+     "moved"
+    ],
+    "source": "roleMemberPositions",
+    "target": "renounceRole",
+    "value": "shift"
+   },
+   {
+    "keys": [
+     "role",
+     "index"
+    ],
+    "source": "renounceRole",
+    "target": "roleMembers",
+    "value": "moved"
+   }
+  ],
+  "errors": [
+   {
+    "id": "AccessControlUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "neededRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "AccessControlUnauthorizedAccount(address,bytes32)"
+   },
+   {
+    "id": "AccessControlBadConfirmation",
+    "parameters": [],
+    "signature": "AccessControlBadConfirmation()"
+   }
+  ],
+  "events": [
+   {
+    "id": "RoleGranted",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleGranted(bytes32,address,address)"
+   },
+   {
+    "id": "RoleRevoked",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "RoleRevoked(bytes32,address,address)"
+   },
+   {
+    "id": "RoleAdminChanged",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "previousAdminRole",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "name": "newAdminRole",
+      "type": "bytes32"
+     }
+    ],
+    "signature": "RoleAdminChanged(bytes32,bytes32,bytes32)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "defaultAdmin",
+    "type": "address"
+   }
+  ],
+  "interfaces": [
+   {
+    "id": "0x01ffc9a7",
+    "name": "IERC165"
+   },
+   {
+    "id": "0x7965db0b",
+    "name": "IAccessControl"
+   },
+   {
+    "id": "0x5a05180f",
+    "name": "IAccessControlEnumerable"
+   }
+  ],
+  "name": "AccessControlEnumerable",
+  "roles": [
+   {
+    "id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "name": "DEFAULT_ADMIN_ROLE"
+   }
+  ],
+  "states": [
+   {
+    "exported": true,
+    "id": "roles",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "$defaultAdmin": true
+     }
+    },
+    "type": "map[bytes32]map[address]bool"
+   },
+   {
+    "exported": true,
+    "id": "roleAdmin",
+    "type": "map[bytes32]bytes32"
+   },
+   {
+    "exported": true,
+    "id": "roleMembers",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "1": "$defaultAdmin"
+     }
+    },
+    "type": "map[bytes32]map[uint256]address"
+   },
+   {
+    "exported": true,
+    "id": "roleMemberCount",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": 1
+    },
+    "type": "map[bytes32]uint256"
+   },
+   {
+    "exported": true,
+    "id": "roleMemberPositions",
+    "initial": {
+     "0x0000000000000000000000000000000000000000000000000000000000000000": {
+      "$defaultAdmin": 1
+     }
+    },
+    "type": "map[bytes32]map[address]uint256"
+   }
+  ],
+  "version": "1.0.0"
+ },
+ "title": "AccessControlEnumerable: role-based access control with member enumeration"
+}

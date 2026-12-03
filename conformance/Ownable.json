@@ -1,0 +1,329 @@
+{
+ "conformance_version": 6,
+ "initial_markings": [
+  {
+   "marking": {
+    "owner": "0x00000000000000000000000000000000000000a1"
+   },
+   "net": "pflow/Ownable"
+  }
+ ],
+ "invariants": [],
+ "invariants_refuted": [],
+ "net": "pflow/Ownable",
+ "trace_bounds": [
+  {
+   "complete": true,
+   "coverage_keys": 10,
+   "coverage_keys_hit": 10,
+   "edges": 121,
+   "invariants_checked": 0,
+   "net": "pflow/Ownable",
+   "outcomes": 5,
+   "outcomes_missing": [],
+   "states": 5,
+   "steps": 8,
+   "tier": "small",
+   "traces": 2,
+   "valid_edges": 20,
+   "valid_edges_not_a_call": 5
+  },
+  {
+   "complete": true,
+   "coverage_keys": 12,
+   "coverage_keys_hit": 12,
+   "edges": 76,
+   "invariants_checked": 0,
+   "net": "pflow/Ownable",
+   "outcomes": 5,
+   "outcomes_missing": [],
+   "states": 4,
+   "steps": 10,
+   "tier": "edge",
+   "traces": 2,
+   "valid_edges": 12,
+   "valid_edges_not_a_call": 4
+  }
+ ],
+ "traces": [
+  {
+   "initial": {
+    "owner": "0x00000000000000000000000000000000000000a1"
+   },
+   "name": "Ownable/small/00",
+   "net": "pflow/Ownable",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "renounceOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x00000000000000000000000000000000000000a1"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x0000000000000000000000000000000000000000"
+     },
+     "transition": "renounceOwnership"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "owner": "0x00000000000000000000000000000000000000a1"
+   },
+   "name": "Ownable/small/01",
+   "net": "pflow/Ownable",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x0000000000000000000000000000000000000000"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "transferOwnership"
+    }
+   ],
+   "tier": "small"
+  },
+  {
+   "initial": {
+    "owner": "0x00000000000000000000000000000000000000a1"
+   },
+   "name": "Ownable/edge/00",
+   "net": "pflow/Ownable",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2"
+     },
+     "expect": {
+      "at": "renounceOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1",
+      "newOwner": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x00000000000000000000000000000000000000a1"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x0000000000000000000000000000000000000000"
+     },
+     "transition": "renounceOwnership"
+    }
+   ],
+   "tier": "edge"
+  },
+  {
+   "initial": {
+    "owner": "0x00000000000000000000000000000000000000a1"
+   },
+   "name": "Ownable/edge/01",
+   "net": "pflow/Ownable",
+   "steps": [
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a2",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "newOwner": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "transferOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "renounceOwnership",
+      "error": "OwnableUnauthorizedAccount",
+      "valid": false,
+      "violation": "unauthorized"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x00000000000000000000000000000000000000a1"
+     },
+     "expect": {
+      "valid": true
+     },
+     "marking": {
+      "owner": "0x0000000000000000000000000000000000000000"
+     },
+     "transition": "renounceOwnership"
+    },
+    {
+     "bindings": {
+      "caller": "0x0000000000000000000000000000000000000000",
+      "newOwner": "0x0000000000000000000000000000000000000000"
+     },
+     "expect": {
+      "at": "transferOwnership",
+      "error": "OwnableInvalidOwner",
+      "valid": false,
+      "violation": "guard_false"
+     },
+     "not_a_call": [
+      "zero_caller"
+     ],
+     "transition": "transferOwnership"
+    }
+   ],
+   "tier": "edge"
+  }
+ ]
+}

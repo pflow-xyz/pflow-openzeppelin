@@ -1,0 +1,11 @@
+ERC20
+Ownable
+AccessControl
+AccessControlEnumerable
+ERC721
+ERC1155
+ERC4626
+ERC2612
+ERC1363
+ERC4907
+ERC5192

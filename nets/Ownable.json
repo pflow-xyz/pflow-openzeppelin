@@ -1,0 +1,138 @@
+{
+ "element_refs": {
+  "pflow/Ownable#acl:renounceOwnership/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/Ownable#acl:transferOwnership/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/Ownable#clause:transferOwnership/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-OwnableInvalidOwner-address-"
+  ],
+  "pflow/Ownable#event:OwnershipTransferred": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-OwnershipTransferred-address-address-"
+  ],
+  "pflow/Ownable#place:owner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-owner--",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-_owner"
+  ],
+  "pflow/Ownable#transition:renounceOwnership": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-renounceOwnership--"
+  ],
+  "pflow/Ownable#transition:transferOwnership": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-transferOwnership-address-"
+  ]
+ },
+ "id": "pflow/Ownable",
+ "includes": [],
+ "provenance": [
+  "OpenZeppelin Contracts 5.x access/Ownable.sol (MIT): names, events, errors"
+ ],
+ "refs": [
+  "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyOwner",
+    "errors": [
+     {
+      "args": [
+       "address(0)"
+      ],
+      "clause": 1,
+      "error": "OwnableInvalidOwner"
+     }
+    ],
+    "event_bindings": {
+     "newOwner": "newOwner",
+     "previousOwner": "caller"
+    },
+    "event_id": "OwnershipTransferred",
+    "guard": "newOwner != address(0)",
+    "id": "transferOwnership"
+   },
+   {
+    "access": "onlyOwner",
+    "event_bindings": {
+     "newOwner": "address(0)",
+     "previousOwner": "caller"
+    },
+    "event_id": "OwnershipTransferred",
+    "id": "renounceOwnership"
+   }
+  ],
+  "arcs": [
+   {
+    "source": "owner",
+    "target": "transferOwnership"
+   },
+   {
+    "source": "transferOwnership",
+    "target": "owner",
+    "value": "newOwner"
+   },
+   {
+    "source": "owner",
+    "target": "renounceOwnership"
+   }
+  ],
+  "errors": [
+   {
+    "id": "OwnableUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnableUnauthorizedAccount(address)"
+   },
+   {
+    "id": "OwnableInvalidOwner",
+    "parameters": [
+     {
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnableInvalidOwner(address)"
+   }
+  ],
+  "events": [
+   {
+    "id": "OwnershipTransferred",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "previousOwner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "newOwner",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnershipTransferred(address,address)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "initialOwner",
+    "type": "address"
+   }
+  ],
+  "name": "Ownable",
+  "states": [
+   {
+    "exported": true,
+    "id": "owner",
+    "initial": "$initialOwner",
+    "type": "address"
+   }
+  ],
+  "version": "1.0.0"
+ },
+ "title": "Ownable: single-owner access control"
+}

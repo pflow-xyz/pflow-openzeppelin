@@ -1,0 +1,998 @@
+{
+ "element_refs": {
+  "pflow/ERC4626#acl:fundAssets/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/ERC4626#acl:harvest/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/ERC4626#acl:renounceOwnership/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/ERC4626#acl:transferOwnership/onlyOwner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-onlyOwner--"
+  ],
+  "pflow/ERC4626#clause:approve/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidSpender-address-"
+  ],
+  "pflow/ERC4626#clause:deposit/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#clause:mint/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#clause:redeem/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-ERC4626ExceededMaxRedeem-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:redeem/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientAllowance-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:redeem/5": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#clause:transfer/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#clause:transfer/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientBalance-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:transferFrom/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientAllowance-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:transferFrom/2": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidApprover-address-"
+  ],
+  "pflow/ERC4626#clause:transferFrom/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#clause:transferFrom/4": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientBalance-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:transferOwnership/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-OwnableInvalidOwner-address-"
+  ],
+  "pflow/ERC4626#clause:withdraw/1": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-ERC4626ExceededMaxWithdraw-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:withdraw/3": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InsufficientAllowance-address-uint256-uint256-"
+  ],
+  "pflow/ERC4626#clause:withdraw/5": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-ERC20InvalidReceiver-address-"
+  ],
+  "pflow/ERC4626#event:Approval": [
+   "https://eips.ethereum.org/EIPS/eip-20#approval"
+  ],
+  "pflow/ERC4626#event:Deposit": [
+   "https://eips.ethereum.org/EIPS/eip-4626#deposit-1"
+  ],
+  "pflow/ERC4626#event:OwnershipTransferred": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-OwnershipTransferred-address-address-"
+  ],
+  "pflow/ERC4626#event:Transfer": [
+   "https://eips.ethereum.org/EIPS/eip-20#transfer-1"
+  ],
+  "pflow/ERC4626#event:Withdraw": [
+   "https://eips.ethereum.org/EIPS/eip-4626#withdraw-1"
+  ],
+  "pflow/ERC4626#place:allowances": [
+   "https://eips.ethereum.org/EIPS/eip-20#allowance",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-allowance-address-address-"
+  ],
+  "pflow/ERC4626#place:assetBalances": [
+   "https://eips.ethereum.org/EIPS/eip-4626#asset"
+  ],
+  "pflow/ERC4626#place:balances": [
+   "https://eips.ethereum.org/EIPS/eip-20#balanceof",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-balanceOf-address-"
+  ],
+  "pflow/ERC4626#place:owner": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-owner--",
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-_owner"
+  ],
+  "pflow/ERC4626#place:totalAssets": [
+   "https://eips.ethereum.org/EIPS/eip-4626#totalassets",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-totalAssets--"
+  ],
+  "pflow/ERC4626#place:totalSupply": [
+   "https://eips.ethereum.org/EIPS/eip-20#totalsupply",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-totalSupply--"
+  ],
+  "pflow/ERC4626#transition:approve": [
+   "https://eips.ethereum.org/EIPS/eip-20#approve",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-approve-address-uint256-"
+  ],
+  "pflow/ERC4626#transition:deposit": [
+   "https://eips.ethereum.org/EIPS/eip-4626#deposit",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-deposit-uint256-address-"
+  ],
+  "pflow/ERC4626#transition:mint": [
+   "https://eips.ethereum.org/EIPS/eip-4626#mint",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-mint-uint256-address-"
+  ],
+  "pflow/ERC4626#transition:redeem": [
+   "https://eips.ethereum.org/EIPS/eip-4626#redeem",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-redeem-uint256-address-address-"
+  ],
+  "pflow/ERC4626#transition:renounceOwnership": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-renounceOwnership--"
+  ],
+  "pflow/ERC4626#transition:transfer": [
+   "https://eips.ethereum.org/EIPS/eip-20#transfer",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-transfer-address-uint256-"
+  ],
+  "pflow/ERC4626#transition:transferFrom": [
+   "https://eips.ethereum.org/EIPS/eip-20#transferfrom",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC20-transferFrom-address-address-uint256-"
+  ],
+  "pflow/ERC4626#transition:transferOwnership": [
+   "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable-transferOwnership-address-"
+  ],
+  "pflow/ERC4626#transition:withdraw": [
+   "https://eips.ethereum.org/EIPS/eip-4626#withdraw",
+   "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626-withdraw-uint256-address-address-"
+  ]
+ },
+ "id": "pflow/ERC4626",
+ "includes": [
+  {
+   "links": [
+    {
+     "condition": "(caller == owner)",
+     "from": "pflow/ERC4626#transition:transferOwnership",
+     "kind": "guard",
+     "to": "pflow/Ownable#place:owner"
+    },
+    {
+     "condition": "(caller == owner)",
+     "from": "pflow/ERC4626#transition:renounceOwnership",
+     "kind": "guard",
+     "to": "pflow/Ownable#place:owner"
+    },
+    {
+     "condition": "(caller == owner)",
+     "from": "pflow/ERC4626#transition:harvest",
+     "kind": "guard",
+     "to": "pflow/Ownable#place:owner"
+    },
+    {
+     "condition": "(caller == owner)",
+     "from": "pflow/ERC4626#transition:fundAssets",
+     "kind": "guard",
+     "to": "pflow/Ownable#place:owner"
+    }
+   ],
+   "standard": "pflow/Ownable"
+  },
+  {
+   "links": [],
+   "standard": "pflow/ERC20"
+  }
+ ],
+ "provenance": [
+  "EIP-4626: deposit, mint, withdraw, redeem, events; the vault's shares are an ERC-20 (pflow/ERC20's core, without mint and burn)",
+  "OpenZeppelin Contracts 5.x ERC4626 (MIT): conversions with virtual shares and assets (decimals offset 0), rounding, errors",
+  "bitwrap-io erc/ @eac38b19 (MIT)",
+  "the asset source fundAssets and the yield action harvest (onlyOwner) are this model's: the underlying asset token is outside the net"
+ ],
+ "refs": [
+  "https://eips.ethereum.org/EIPS/eip-4626",
+  "https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20#ERC4626"
+ ],
+ "schema": {
+  "actions": [
+   {
+    "access": "onlyOwner",
+    "errors": [
+     {
+      "args": [
+       "address(0)"
+      ],
+      "clause": 1,
+      "error": "OwnableInvalidOwner"
+     }
+    ],
+    "event_bindings": {
+     "newOwner": "newOwner",
+     "previousOwner": "caller"
+    },
+    "event_id": "OwnershipTransferred",
+    "guard": "newOwner != address(0)",
+    "id": "transferOwnership"
+   },
+   {
+    "access": "onlyOwner",
+    "event_bindings": {
+     "newOwner": "address(0)",
+     "previousOwner": "caller"
+    },
+    "event_id": "OwnershipTransferred",
+    "id": "renounceOwnership"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidReceiver"
+     },
+     {
+      "args": [
+       "caller",
+       "balances[caller]",
+       "value"
+      ],
+      "clause": 2,
+      "error": "ERC20InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "caller",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "Transfer",
+    "guard": "to != address(0) && balances[caller] >= value",
+    "id": "transfer"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "spender"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidSpender"
+     }
+    ],
+    "event_bindings": {
+     "owner": "caller",
+     "spender": "spender",
+     "value": "value"
+    },
+    "event_id": "Approval",
+    "guard": "spender != address(0) && current == allowances[caller][spender]",
+    "id": "approve"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "caller",
+       "allowances[from][caller]",
+       "value"
+      ],
+      "clause": 1,
+      "error": "ERC20InsufficientAllowance"
+     },
+     {
+      "args": [
+       "from"
+      ],
+      "clause": 2,
+      "error": "ERC20InvalidApprover"
+     },
+     {
+      "args": [
+       "to"
+      ],
+      "clause": 3,
+      "error": "ERC20InvalidReceiver"
+     },
+     {
+      "args": [
+       "from",
+       "balances[from]",
+       "value"
+      ],
+      "clause": 4,
+      "error": "ERC20InsufficientBalance"
+     }
+    ],
+    "event_bindings": {
+     "from": "from",
+     "to": "to",
+     "value": "value"
+    },
+    "event_id": "Transfer",
+    "guard": "allowances[from][caller] >= value && from != address(0) && to != address(0) && balances[from] >= value",
+    "id": "transferFrom"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "receiver"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "assets": "assets",
+     "owner": "receiver",
+     "sender": "caller",
+     "shares": "shares"
+    },
+    "event_id": "Deposit",
+    "guard": "receiver != address(0) && shares == assets * (totalSupply + 1) / (totalAssets + 1)",
+    "id": "deposit"
+   },
+   {
+    "errors": [
+     {
+      "args": [
+       "receiver"
+      ],
+      "clause": 1,
+      "error": "ERC20InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "assets": "assets",
+     "owner": "receiver",
+     "sender": "caller",
+     "shares": "shares"
+    },
+    "event_id": "Deposit",
+    "guard": "receiver != address(0) && assets == (shares * (totalAssets + 1) + totalSupply) / (totalSupply + 1)",
+    "id": "mint"
+   },
+   {
+    "bindings": [
+     {
+      "call": "maxWithdraw(shareOwner)",
+      "name": "maxWithdraw",
+      "source": "view",
+      "type": "uint256"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "shareOwner",
+       "assets",
+       "maxWithdraw"
+      ],
+      "clause": 1,
+      "error": "ERC4626ExceededMaxWithdraw"
+     },
+     {
+      "args": [
+       "caller",
+       "allowances[shareOwner][caller]",
+       "shares"
+      ],
+      "clause": 3,
+      "error": "ERC20InsufficientAllowance"
+     },
+     {
+      "args": [
+       "receiver"
+      ],
+      "clause": 5,
+      "error": "ERC20InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "assets": "assets",
+     "owner": "shareOwner",
+     "receiver": "receiver",
+     "sender": "caller",
+     "shares": "shares"
+    },
+    "event_id": "Withdraw",
+    "guard": "assets <= maxWithdraw && shares == (assets * (totalSupply + 1) + totalAssets) / (totalAssets + 1) && (caller == shareOwner || allowances[shareOwner][caller] >= shares) && ((caller == shareOwner && allowanceSpent == 0) || (caller != shareOwner && allowanceSpent == shares)) && receiver != address(0)",
+    "id": "withdraw"
+   },
+   {
+    "bindings": [
+     {
+      "call": "maxRedeem(shareOwner)",
+      "name": "maxRedeem",
+      "source": "view",
+      "type": "uint256"
+     }
+    ],
+    "errors": [
+     {
+      "args": [
+       "shareOwner",
+       "shares",
+       "maxRedeem"
+      ],
+      "clause": 1,
+      "error": "ERC4626ExceededMaxRedeem"
+     },
+     {
+      "args": [
+       "caller",
+       "allowances[shareOwner][caller]",
+       "shares"
+      ],
+      "clause": 3,
+      "error": "ERC20InsufficientAllowance"
+     },
+     {
+      "args": [
+       "receiver"
+      ],
+      "clause": 5,
+      "error": "ERC20InvalidReceiver"
+     }
+    ],
+    "event_bindings": {
+     "assets": "assets",
+     "owner": "shareOwner",
+     "receiver": "receiver",
+     "sender": "caller",
+     "shares": "shares"
+    },
+    "event_id": "Withdraw",
+    "guard": "shares <= maxRedeem && assets == shares * (totalAssets + 1) / (totalSupply + 1) && (caller == shareOwner || allowances[shareOwner][caller] >= shares) && ((caller == shareOwner && allowanceSpent == 0) || (caller != shareOwner && allowanceSpent == shares)) && receiver != address(0)",
+    "id": "redeem"
+   },
+   {
+    "access": "onlyOwner",
+    "id": "harvest"
+   },
+   {
+    "access": "onlyOwner",
+    "guard": "to != address(0)",
+    "id": "fundAssets"
+   }
+  ],
+  "arcs": [
+   {
+    "source": "owner",
+    "target": "transferOwnership"
+   },
+   {
+    "source": "transferOwnership",
+    "target": "owner",
+    "value": "newOwner"
+   },
+   {
+    "source": "owner",
+    "target": "renounceOwnership"
+   },
+   {
+    "keys": [
+     "caller"
+    ],
+    "source": "balances",
+    "target": "transfer",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "transfer",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "caller",
+     "spender"
+    ],
+    "source": "allowances",
+    "target": "approve",
+    "value": "current"
+   },
+   {
+    "keys": [
+     "caller",
+     "spender"
+    ],
+    "source": "approve",
+    "target": "allowances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "from",
+     "caller"
+    ],
+    "source": "allowances",
+    "target": "transferFrom",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "from"
+    ],
+    "source": "balances",
+    "target": "transferFrom",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "transferFrom",
+    "target": "balances",
+    "value": "value"
+   },
+   {
+    "keys": [
+     "caller"
+    ],
+    "source": "assetBalances",
+    "target": "deposit",
+    "value": "assets"
+   },
+   {
+    "source": "deposit",
+    "target": "totalAssets",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "receiver"
+    ],
+    "source": "deposit",
+    "target": "balances",
+    "value": "shares"
+   },
+   {
+    "source": "deposit",
+    "target": "totalSupply",
+    "value": "shares"
+   },
+   {
+    "keys": [
+     "caller"
+    ],
+    "source": "assetBalances",
+    "target": "mint",
+    "value": "assets"
+   },
+   {
+    "source": "mint",
+    "target": "totalAssets",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "receiver"
+    ],
+    "source": "mint",
+    "target": "balances",
+    "value": "shares"
+   },
+   {
+    "source": "mint",
+    "target": "totalSupply",
+    "value": "shares"
+   },
+   {
+    "keys": [
+     "shareOwner",
+     "caller"
+    ],
+    "source": "allowances",
+    "target": "withdraw",
+    "value": "allowanceSpent"
+   },
+   {
+    "keys": [
+     "shareOwner"
+    ],
+    "source": "balances",
+    "target": "withdraw",
+    "value": "shares"
+   },
+   {
+    "source": "totalSupply",
+    "target": "withdraw",
+    "value": "shares"
+   },
+   {
+    "source": "totalAssets",
+    "target": "withdraw",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "receiver"
+    ],
+    "source": "withdraw",
+    "target": "assetBalances",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "shareOwner",
+     "caller"
+    ],
+    "source": "allowances",
+    "target": "redeem",
+    "value": "allowanceSpent"
+   },
+   {
+    "keys": [
+     "shareOwner"
+    ],
+    "source": "balances",
+    "target": "redeem",
+    "value": "shares"
+   },
+   {
+    "source": "totalSupply",
+    "target": "redeem",
+    "value": "shares"
+   },
+   {
+    "source": "totalAssets",
+    "target": "redeem",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "receiver"
+    ],
+    "source": "redeem",
+    "target": "assetBalances",
+    "value": "assets"
+   },
+   {
+    "source": "harvest",
+    "target": "totalAssets",
+    "value": "assets"
+   },
+   {
+    "source": "harvest",
+    "target": "assetSupply",
+    "value": "assets"
+   },
+   {
+    "keys": [
+     "to"
+    ],
+    "source": "fundAssets",
+    "target": "assetBalances",
+    "value": "assets"
+   },
+   {
+    "source": "fundAssets",
+    "target": "assetSupply",
+    "value": "assets"
+   }
+  ],
+  "constraints": [
+   {
+    "expr": "sum(balances) == totalSupply",
+    "id": "shares"
+   },
+   {
+    "expr": "sum(assetBalances) + totalAssets == assetSupply",
+    "id": "assets"
+   }
+  ],
+  "errors": [
+   {
+    "id": "OwnableUnauthorizedAccount",
+    "parameters": [
+     {
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnableUnauthorizedAccount(address)"
+   },
+   {
+    "id": "OwnableInvalidOwner",
+    "parameters": [
+     {
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnableInvalidOwner(address)"
+   },
+   {
+    "id": "ERC20InsufficientBalance",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "name": "balance",
+      "type": "uint256"
+     },
+     {
+      "name": "needed",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC20InsufficientBalance(address,uint256,uint256)"
+   },
+   {
+    "id": "ERC20InvalidReceiver",
+    "parameters": [
+     {
+      "name": "receiver",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidReceiver(address)"
+   },
+   {
+    "id": "ERC20InvalidSender",
+    "parameters": [
+     {
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidSender(address)"
+   },
+   {
+    "id": "ERC20InvalidSpender",
+    "parameters": [
+     {
+      "name": "spender",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidSpender(address)"
+   },
+   {
+    "id": "ERC20InvalidApprover",
+    "parameters": [
+     {
+      "name": "approver",
+      "type": "address"
+     }
+    ],
+    "signature": "ERC20InvalidApprover(address)"
+   },
+   {
+    "id": "ERC20InsufficientAllowance",
+    "parameters": [
+     {
+      "name": "spender",
+      "type": "address"
+     },
+     {
+      "name": "allowance",
+      "type": "uint256"
+     },
+     {
+      "name": "needed",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC20InsufficientAllowance(address,uint256,uint256)"
+   },
+   {
+    "id": "ERC4626ExceededMaxWithdraw",
+    "parameters": [
+     {
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "assets",
+      "type": "uint256"
+     },
+     {
+      "name": "max",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC4626ExceededMaxWithdraw(address,uint256,uint256)"
+   },
+   {
+    "id": "ERC4626ExceededMaxRedeem",
+    "parameters": [
+     {
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "shares",
+      "type": "uint256"
+     },
+     {
+      "name": "max",
+      "type": "uint256"
+     }
+    ],
+    "signature": "ERC4626ExceededMaxRedeem(address,uint256,uint256)"
+   }
+  ],
+  "events": [
+   {
+    "id": "OwnershipTransferred",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "previousOwner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "newOwner",
+      "type": "address"
+     }
+    ],
+    "signature": "OwnershipTransferred(address,address)"
+   },
+   {
+    "id": "Transfer",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Transfer(address,address,uint256)"
+   },
+   {
+    "id": "Approval",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "spender",
+      "type": "address"
+     },
+     {
+      "name": "value",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Approval(address,address,uint256)"
+   },
+   {
+    "id": "Deposit",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "assets",
+      "type": "uint256"
+     },
+     {
+      "name": "shares",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Deposit(address,address,uint256,uint256)"
+   },
+   {
+    "id": "Withdraw",
+    "parameters": [
+     {
+      "indexed": true,
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "receiver",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "assets",
+      "type": "uint256"
+     },
+     {
+      "name": "shares",
+      "type": "uint256"
+     }
+    ],
+    "signature": "Withdraw(address,address,address,uint256,uint256)"
+   }
+  ],
+  "genesis": [
+   {
+    "name": "initialOwner",
+    "type": "address"
+   },
+   {
+    "name": "name",
+    "type": "string"
+   },
+   {
+    "name": "symbol",
+    "type": "string"
+   },
+   {
+    "name": "decimals",
+    "type": "uint8"
+   }
+  ],
+  "name": "ERC4626",
+  "states": [
+   {
+    "exported": true,
+    "id": "owner",
+    "initial": "$initialOwner",
+    "type": "address"
+   },
+   {
+    "exported": true,
+    "id": "assetBalances",
+    "type": "map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "assetSupply",
+    "type": "uint256"
+   },
+   {
+    "exported": true,
+    "id": "totalSupply",
+    "type": "uint256"
+   },
+   {
+    "exported": true,
+    "id": "balances",
+    "type": "map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "allowances",
+    "type": "map[address]map[address]uint256"
+   },
+   {
+    "exported": true,
+    "id": "totalAssets",
+    "type": "uint256"
+   }
+  ],
+  "version": "1.0.0",
+  "views": [
+   {
+    "name": "name",
+    "returns": "string",
+    "value": "$name"
+   },
+   {
+    "name": "symbol",
+    "returns": "string",
+    "value": "$symbol"
+   },
+   {
+    "name": "decimals",
+    "returns": "uint8",
+    "value": "$decimals"
+   }
+  ]
+ },
+ "title": "ERC-4626: Tokenized Vaults"
+}

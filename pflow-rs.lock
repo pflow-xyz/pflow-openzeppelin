@@ -1,0 +1,6 @@
+{
+ "conformance_json_sha256": "6b276b4b42dba30fae6e6e90dd75993dd3f214cbb8acec53c393c327a7d52f8d",
+ "conformance_version": 6,
+ "pflow_rs_commit": "0c8015773ce066813b50d6b3ff0d8abf34c5b1d9",
+ "standards_json_sha256": "3cfc6873e032b305712ae7dc91fccfd1a74bca5c60eccbf85aec8975b8843a10"
+}
