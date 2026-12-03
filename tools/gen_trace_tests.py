@@ -49,6 +49,7 @@ ZERO20 = "0x" + "00" * 20
 HEX40 = re.compile(r"^0x[0-9a-fA-F]{40}$")
 HEX64 = re.compile(r"^0x[0-9a-fA-F]{64}$")
 KEYARR = {"address": "ADDR", "bytes32": "B32"}
+REMAP = False   # adapters with remap_addresses: trace address N is vm.addr(N), so a step can be signed
 
 def die(m): print("gen_trace_tests: " + m, file=sys.stderr); sys.exit(1)
 def karr(ty): return KEYARR.get(ty, "IDS")
@@ -56,6 +57,7 @@ def karr(ty): return KEYARR.get(ty, "IDS")
 def sol_lit(v, ty):
     if ty == "address":
         if not (isinstance(v, str) and HEX40.match(v)): die(f"bad address {v!r}")
+        if REMAP: return "address(0)" if int(v, 16) == 0 else "_a(%d)" % int(v, 16)
         return "address(uint160(%d))" % int(v, 16)
     if ty == "bytes32": return "bytes32(uint256(%d))" % int(v, 16)
     if ty == "bool": return "true" if v else "false"
@@ -119,6 +121,8 @@ def main(name):
     ad = json.loads((root / "adapters" / f"{name}.json").read_text())
     schema = net["schema"]
     actions = {a["id"]: a for a in schema["actions"]}
+    global REMAP
+    REMAP = bool(ad.get("remap_addresses"))
     P = ad["places"]
     dut = ad["contract"]
 
@@ -200,6 +204,27 @@ def main(name):
     w(f"        t = _newDut({', '.join('ctor[%d]' % i for i in range(nctor))});")
     w("    }")
     w("")
+    if REMAP:
+        w("    /// trace address N is the account of private key N (zero stays zero): steps can be signed")
+        w("    function _a(uint256 n) internal pure returns (address) {")
+        w("        return vm.addr(n);")
+        w("    }")
+        w("")
+    if any(c.get("kind") == "permit" for c in ad["calls"].values()):
+        w("    bytes32 internal constant PERMIT_TYPEHASH = keccak256(\"Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)\");")
+        w("")
+        w("    /// permit calldata signed by key `signerKey` over the token's own EIP-712 domain and the owner's current")
+        w("    /// nonce; signerKey 0 is the net's malformed signature (v = r = s = 0, which recovers address(0)).")
+        w("    function _permitData(address owner, address spender, uint256 value, uint256 deadline, uint256 signerKey) internal returns (bytes memory) {")
+        w("        uint8 v; bytes32 r; bytes32 s;")
+        w("        if (signerKey != 0) {")
+        w("            bytes32 structHash = keccak256(abi.encode(PERMIT_TYPEHASH, owner, spender, value, t.nonces(owner), deadline));")
+        w("            bytes32 digest = keccak256(abi.encodePacked(\"\\x19\\x01\", t.DOMAIN_SEPARATOR(), structHash));")
+        w("            (v, r, s) = vm.sign(signerKey, digest);")
+        w("        }")
+        w("        return abi.encodeWithSignature(\"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\", owner, spender, value, deadline, v, r, s);")
+        w("    }")
+        w("")
     w("    function _send(address caller, bytes memory data) internal returns (bool ok, bytes memory ret) {")
     w("        vm.prank(caller);")
     w("        (ok, ret) = address(t).call(data);")
@@ -291,7 +316,8 @@ def main(name):
         vals = []
         for p, combo in enum:
             ps = P[p]; v = read(mk, p, combo, ps)
-            vals.append(("1" if v else "0") if ps["val"] == "bool" else str(int(v, 16)) if ps["val"] in ("bytes32", "address") else str(int(v)))
+            if ps["val"] == "address" and REMAP: vals.append(f"uint256(uint160({sol_lit(v, 'address')}))")
+            else: vals.append(("1" if v else "0") if ps["val"] == "bool" else str(int(v, 16)) if ps["val"] in ("bytes32", "address") else str(int(v)))
         return "[uint256(" + vals[0] + ")" + "".join(", " + x for x in vals[1:]) + "]"
 
     tally = collections.OrderedDict(); skipped = 0; total = 0; exercised = collections.Counter(); tests = []
@@ -342,6 +368,9 @@ def main(name):
                     recv = b[cb["arg"]]
                     body.append(f"          _etchReceiver({sol_lit(recv,'address')}, {'true' if b[bname] else 'false'});")
             data = f'abi.encodeWithSignature("{call["sig"]}"' + "".join(", " + a for a in args) + ")"
+            if call.get("kind") == "permit":
+                body.append(f"          vm.warp({int(b['now'])});")
+                data = f"_permitData({sol_lit(b['owner'],'address')}, {sol_lit(b['spender'],'address')}, {int(b['value'])}, {int(b['deadline'])}, {int(b['signer'], 16)})"
             body.append(f"          (bool ok, bytes memory ret) = _send({sol_lit(b['caller'],'address')}, {data});")
             if e["valid"] and dv and isinstance(dv["oz"], dict):
                 tally.setdefault(dv["id"], []).append(tag)
